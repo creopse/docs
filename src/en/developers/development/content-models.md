@@ -41,15 +41,17 @@ creopse content-model add service editorial-content internal \
 
 ## Data structure
 
-A content model's structure only follows the "singletons" part of the format used by sections: an array of fields, with no nested `index` key (a content model generally has no collections, only flat fields).
+A content model's structure uses the same format as a section's: an object whose `index` key lists the single fields. A content model generally has no collections, so `index` is usually its only key.
 
 ```json
-[
-  { "key": "name", "type": "i18n-text", "label": "{\"en\":\"Name\",\"fr\":\"Nom\"}", "options": [], "required": true, "settings": {} },
-  { "key": "content", "type": "i18n-editor", "label": "{\"en\":\"Content\",\"fr\":\"Contenu\"}", "options": [], "required": false, "settings": {} },
-  { "key": "image", "type": "image", "label": "{\"en\":\"Image\",\"fr\":\"Image\"}", "options": [], "required": true, "settings": {} },
-  { "key": "parentService", "type": "content-model-item", "label": "{\"en\":\"Parent service\",\"fr\":\"Service parent\"}", "options": [], "required": false, "settings": {} }
-]
+{
+  "index": [
+    { "key": "name", "type": "i18n-text", "label": "{\"en\":\"Name\",\"fr\":\"Nom\"}", "options": [], "required": true, "settings": {} },
+    { "key": "content", "type": "i18n-editor", "label": "{\"en\":\"Content\",\"fr\":\"Contenu\"}", "options": [], "required": false, "settings": {} },
+    { "key": "image", "type": "image", "label": "{\"en\":\"Image\",\"fr\":\"Image\"}", "options": [], "required": true, "settings": {} },
+    { "key": "parentService", "type": "content-model-item", "label": "{\"en\":\"Parent service\",\"fr\":\"Service parent\"}", "options": [], "required": false, "settings": {} }
+  ]
+}
 ```
 
 The same [field types](./sections-widgets#field-types) and choice rules that apply to sections apply here (`i18n-editor` for any description, `text` for proper names and URLs, etc.).
@@ -61,7 +63,7 @@ creopse content-model item-add service --title "en:Energy Audit" --data @.creops
 creopse content-model item-edit 12 --title "en:Renamed"
 ```
 
-The `--data` file follows the same `index` nesting as a section's fake data (an `{"index": {...}}` object), even though the structure itself is flat:
+The `--data` file follows the same `index` nesting as a section's fake data (an `{"index": {...}}` object):
 
 ```json
 {

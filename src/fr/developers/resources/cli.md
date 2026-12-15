@@ -47,7 +47,7 @@ Installe le package Creopse dans votre projet Laravel ou Adonis. Si `--template`
 **Options :**
 
 - `-t, --template <template>` – Sélectionne le template frontend (vue ou react).
-- `--no-force` – Désactive le mode force (activé par défaut).
+- `--no-force` – Conserve tous les fichiers existants et n'ajoute que ceux qui manquent (par défaut, ils sont remplacés).
 
 ---
 

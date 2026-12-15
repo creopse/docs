@@ -26,8 +26,10 @@ composer update creopse/creopse
 - les fichiers de `database/migrations` et `database/seeders`
 
 ::: warning
-Toute modification personnalisée dans ces emplacements doit être committée, sauvegardée ou stashée avant de relancer la commande — sans quoi elle est perdue. L'option `--no-force` désactive ce comportement si nécessaire.
+Toute modification personnalisée dans ces emplacements doit être committée, sauvegardée ou stashée avant de relancer la commande — sans quoi elle est perdue. La commande demande une confirmation quand Creopse est déjà installé (sauf avec `--no-interaction`). L'option `--no-force` conserve tous les fichiers existants et n'ajoute que ceux qui manquent.
 :::
+
+Sur un site où Creopse est déjà installé, `.env` (y compris son `APP_KEY`), `.env.production`, `.npmrc`, `composer.json` et `README.md` ne sont jamais remplacés. `package.json` l'est.
 
 ## 3. Relancer l'installation
 
