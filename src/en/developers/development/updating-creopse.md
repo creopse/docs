@@ -7,13 +7,19 @@ layout: doc
 The `creopse/creopse` package is versioned through Git tags (currently the `v0.x` series — the API may still evolve) and updates like any other Composer dependency, with one particularity: the files published into the host application at install time don't update themselves.
 
 ::: tip
-There is no published changelog yet, nor a dedicated `creopse:update` command — updating goes through a controlled reinstall (`creopse:install`) rather than an automated migration path.
+There is no dedicated `creopse:update` command yet — updating goes through a controlled reinstall (`creopse:install`) rather than an automated migration path.
 :::
 
 ## 1. Update the package
 
 ```bash
 composer update creopse/creopse
+```
+
+This command stays within the same series: a site that requires `^0.1` does not receive 0.2. To move to another series, read the [changelog](https://github.com/creopse/laravel-package/blob/master/CHANGELOG.md) first, then require the new version:
+
+```bash
+composer require "creopse/creopse:^0.2" -W
 ```
 
 ## 2. Back up your customized files

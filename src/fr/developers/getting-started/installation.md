@@ -41,8 +41,10 @@ composer create-project laravel/laravel:^13.0 nom-du-projet
 Ajoutez le package Creopse via Composer :
 
 ```bash
-composer require creopse/creopse
+composer require creopse/creopse -W
 ```
+
+L'option `-W` laisse Composer ramener Guzzle en version 7 : les nouveaux projets Laravel arrivent avec la version 8, que certaines dépendances de Creopse ne prennent pas encore en charge.
 
 ---
 
