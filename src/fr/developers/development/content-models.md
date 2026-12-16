@@ -41,15 +41,17 @@ creopse content-model add service editorial-content internal \
 
 ## Structure de données
 
-La structure d'un modèle de contenu suit uniquement la partie « singletons » du format utilisé par les sections : un tableau de champs, sans clé `index` imbriquée (un modèle de contenu n'a généralement pas de collections, seulement des champs plats).
+La structure d'un modèle de contenu suit le même format que celle d'une section : un objet dont la clé `index` liste les champs simples. Un modèle de contenu n'a généralement pas de collections, `index` est donc le plus souvent sa seule clé.
 
 ```json
-[
-  { "key": "name", "type": "i18n-text", "label": "{\"en\":\"Name\",\"fr\":\"Nom\"}", "options": [], "required": true, "settings": {} },
-  { "key": "content", "type": "i18n-editor", "label": "{\"en\":\"Content\",\"fr\":\"Contenu\"}", "options": [], "required": false, "settings": {} },
-  { "key": "image", "type": "image", "label": "{\"en\":\"Image\",\"fr\":\"Image\"}", "options": [], "required": true, "settings": {} },
-  { "key": "parentService", "type": "content-model-item", "label": "{\"en\":\"Parent service\",\"fr\":\"Service parent\"}", "options": [], "required": false, "settings": {} }
-]
+{
+  "index": [
+    { "key": "name", "type": "i18n-text", "label": "{\"en\":\"Name\",\"fr\":\"Nom\"}", "options": [], "required": true, "settings": {} },
+    { "key": "content", "type": "i18n-editor", "label": "{\"en\":\"Content\",\"fr\":\"Contenu\"}", "options": [], "required": false, "settings": {} },
+    { "key": "image", "type": "image", "label": "{\"en\":\"Image\",\"fr\":\"Image\"}", "options": [], "required": true, "settings": {} },
+    { "key": "parentService", "type": "content-model-item", "label": "{\"en\":\"Parent service\",\"fr\":\"Service parent\"}", "options": [], "required": false, "settings": {} }
+  ]
+}
 ```
 
 Les mêmes [types de champs](./sections-widgets#types-de-champs) et règles de choix que pour une section s'appliquent (`i18n-editor` pour toute description, `text` pour les noms propres et URLs, etc.).
@@ -61,7 +63,7 @@ creopse content-model item-add service --title "en:Energy Audit" --data @.creops
 creopse content-model item-edit 12 --title "en:Renamed"
 ```
 
-Le fichier `--data` suit la même imbrication `index` qu'une fake data de section (un objet `{"index": {...}}`), même si la structure elle-même est plate :
+Le fichier `--data` suit la même imbrication `index` qu'une fake data de section (un objet `{"index": {...}}`) :
 
 ```json
 {
