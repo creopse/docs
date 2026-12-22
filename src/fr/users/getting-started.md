@@ -23,6 +23,10 @@ Une fois connecté, Creopse vous donne accès à tout ce dont vous avez besoin p
 - **[Extensions](sections/plugins)** — Découvrez les fonctionnalités supplémentaires disponibles sur votre site.
 - **[Paramètres](sections/settings)** — Configurez les options générales de votre site : langue, navigation, et autres réglages de base.
 
+## Remplir un contenu en plusieurs langues
+
+Les champs traduisibles ont un texte par langue. La langue se choisit une seule fois pour tout le formulaire, avec **Langue du contenu** : en haut du formulaire, ou dans l'en-tête des formulaires en plein écran. Les textes déjà saisis dans l'autre langue sont conservés. Un formulaire qui n'a qu'un champ traduisible a ce choix sur le champ.
+
 ## En cas de doute
 
 Si quelque chose ne s'affiche pas comme prévu après une modification, contactez votre administrateur avant de faire d'autres changements.

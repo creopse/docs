@@ -23,6 +23,10 @@ Once logged in, Creopse gives you access to everything you need to keep your sit
 - **[Extensions](sections/plugins)** — Discover additional features available on your site.
 - **[Settings](sections/settings)** — Configure your site's general options: language, navigation, and other basic settings.
 
+## Filling in content in several languages
+
+Translatable fields have one text per language. The language is chosen once for the whole form, with **Content language**: at the top of the form, or in the header of full-screen forms. What was already typed in the other language is kept. A form with a single translatable field has this choice on the field.
+
 ## When in doubt
 
 If something does not display as expected after a change, contact your administrator before making any further modifications.
