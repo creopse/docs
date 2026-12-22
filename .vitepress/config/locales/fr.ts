@@ -242,6 +242,7 @@ function userGuide(): DefaultTheme.SidebarItem[] {
         { text: "Gestion d'accès", link: 'sections/access-management' },
         { text: 'Informations du compte', link: 'sections/account-info' },
         { text: 'Extensions', link: 'sections/plugins' },
+        { text: 'Sauvegardes', link: 'sections/backups' },
         { text: 'Paramètres', link: 'sections/settings' },
       ],
     },
