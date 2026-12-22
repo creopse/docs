@@ -27,6 +27,12 @@ Once logged in, Creopse gives you access to everything you need to keep your sit
 
 Translatable fields have one text per language. The language is chosen once for the whole form, with **Content language**: at the top of the form, or in the header of full-screen forms. What was already typed in the other language is kept. A form with a single translatable field has this choice on the field.
 
+## Finding content or a screen
+
+Press `Ctrl` + `K` (`Cmd` + `K` on a Mac), or click **Search** at the top of the screen. Type part of the name: the search offers the screens, pages, articles, items, menus, files and users you can open. Accents and capitals do not matter.
+
+Choose with the arrow keys, then press `Enter`. The search looks at names and titles, not at the text of the articles.
+
 ## When in doubt
 
 If something does not display as expected after a change, contact your administrator before making any further modifications.

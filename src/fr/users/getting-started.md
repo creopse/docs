@@ -27,6 +27,12 @@ Une fois connecté, Creopse vous donne accès à tout ce dont vous avez besoin p
 
 Les champs traduisibles ont un texte par langue. La langue se choisit une seule fois pour tout le formulaire, avec **Langue du contenu** : en haut du formulaire, ou dans l'en-tête des formulaires en plein écran. Les textes déjà saisis dans l'autre langue sont conservés. Un formulaire qui n'a qu'un champ traduisible a ce choix sur le champ.
 
+## Trouver un contenu ou un écran
+
+Appuyez sur `Ctrl` + `K` (`Cmd` + `K` sur Mac), ou cliquez sur **Rechercher** en haut de l'écran. Tapez une partie du nom : la recherche propose les écrans, les pages, les articles, les éléments, les menus, les fichiers et les utilisateurs que vous pouvez ouvrir. Les accents et les majuscules n'ont pas d'importance.
+
+Choisissez avec les flèches du clavier, puis validez avec `Entrée`. La recherche porte sur les noms et les titres, pas sur le texte des articles.
+
 ## En cas de doute
 
 Si quelque chose ne s'affiche pas comme prévu après une modification, contactez votre administrateur avant de faire d'autres changements.
