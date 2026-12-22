@@ -14,7 +14,8 @@ L'éditeur visuel permet de prévisualiser et modifier les sections d'une page d
 - Sélecteur de page — bascule l'éditeur sur une autre page sans quitter l'éditeur.
 - Icônes de prévisualisation responsive — bureau, ordinateur portable, tablette, mobile.
 - Icône de repli du panneau latéral.
-- **Publier** — publie les modifications en cours.
+- **Enregistrer le brouillon** — garde les modifications de la page et de ses sections sans changer le site. Voir [Brouillons](./pages#brouillons).
+- **Publier** — publie les modifications en cours et les brouillons de la page.
 - **Aperçu** — ouvre un aperçu du rendu public.
 - Icône de réglages.
 
@@ -27,6 +28,10 @@ L'éditeur visuel permet de prévisualiser et modifier les sections d'une page d
 Affiche le rendu réel de la page pour le mode d'affichage sélectionné (ex. « Bureau — Pleine largeur »), avec des contrôles d'historique (annuler, rétablir, rafraîchir) en haut à droite de la zone. Cliquer sur une section dans la prévisualisation ou dans le panneau de gauche la sélectionne pour édition.
 
 En bas de l'écran : le nombre de sections sur la page, et l'horodatage de la dernière sauvegarde.
+
+S'il existe un brouillon, la prévisualisation le montre. Un point le signale sur les sections concernées, et le bas de l'écran indique son auteur et sa date, avec **Supprimer le brouillon**, qui supprime tous ceux de la page.
+
+L'icône d'horloge ouvre l'historique : vos modifications depuis l'ouverture de l'éditeur, puis les versions publiées de la section sélectionnée et de la page. Publiez ou annulez vos modifications en cours avant d'en restaurer une. Voir [Historique](./pages#historique).
 
 ::: tip
 L'éditeur visuel modifie les mêmes données que la page **Sections de page** — voir [Pages](./pages) — les deux interfaces restent synchronisées.

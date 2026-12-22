@@ -32,6 +32,16 @@ La liste de gauche affiche toutes les pages du site (recherche, ajout, réorgani
 ![Gestion des pages](/images/screenshots/fr/light/page-management.png#light-only)
 ![Gestion des pages](/images/screenshots/fr/dark/page-management.png#dark-only)
 
+## Historique
+
+Le bouton **Historique** d'une page, d'une section, d'un article ou d'un élément de modèle de contenu liste ses dernières versions : qui l'a modifié, quand, et quoi. **Différences** montre ce qui reviendrait, **Restaurer** remet la version en place. Vous pouvez annuler depuis la même liste.
+
+Si quelqu'un d'autre a enregistré le même contenu pendant que vous le modifiiez, Creopse vous prévient avant d'écraser quoi que ce soit.
+
+## Brouillons
+
+**Enregistrer le brouillon** garde vos modifications sans changer le site. Vous pouvez y revenir plus tard, même depuis un autre appareil, puis choisir **Publier**. **Supprimer le brouillon** revient à la version publiée. Les autres personnes qui peuvent modifier le contenu voient le même brouillon.
+
 ::: tip Vous êtes développeur ?
 Une version technique de cette rubrique (avec les commandes CLI associées) existe dans la [Documentation Développeur](../../developers/admin-panel/content-management/getting-started).
 :::

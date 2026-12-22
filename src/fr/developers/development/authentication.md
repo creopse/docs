@@ -69,6 +69,36 @@ Un compte désactivé — y compris un compte tout juste inscrit en attente de v
 
 La connexion vérifie le statut avant d'ouvrir une session. La désactivation d'un compte, par un administrateur ou par son propriétaire, révoque ses tokens et, avec le driver de session `database`, ses sessions web.
 
+## Code reçu par e-mail
+
+Depuis la version 0.3, l'onglet **Sécurité** des paramètres de l'interface d'administration permet de demander, après le mot de passe, un code reçu par e-mail. Ce réglage est **désactivé** par défaut.
+
+- Il concerne tous les comptes qui gèrent le site : ceux qui ont un profil administrateur, ou une permission de plus que le rôle `user`. Pour eux, le code est demandé partout : interface d'administration, site, application mobile, connexion par mot de passe, Google, Apple ou téléphone.
+- L'activer demande de saisir un code reçu par e-mail, ce qui prouve que les e-mails du site arrivent. Le désactiver demande le mot de passe.
+- Le code compte 6 chiffres. Il est valable 15 minutes, ne sert qu'une fois et accepte 5 essais. Un nouveau code peut être demandé au bout d'une minute, dans la limite de 10 par heure et par compte.
+- Un navigateur peut être mémorisé pendant 30 jours. La page du compte liste ces appareils et permet de les oublier. Un changement de mot de passe les oublie tous.
+
+::: warning
+Vérifiez avant l'activation que chaque compte concerné a une adresse e-mail valide. Si les e-mails n'arrivent plus, cette commande, sur le serveur, désactive le code :
+
+```bash
+php artisan creopse:admin-two-factor off
+```
+:::
+
+Quand un code est nécessaire, la connexion répond `403` avec le code d'erreur `auth/code_required`. Les données de la réponse contiennent `token` et `email` (l'adresse, masquée). Il faut alors appeler :
+
+| Méthode | Route | Description |
+| --- | --- | --- |
+| `POST` | `/auth/login/code` | Termine la connexion avec `token` et `code`. `rememberDevice: true` mémorise le navigateur. La réponse est celle de `/auth/login`. |
+| `POST` | `/auth/login/code/resend` | Envoie un nouveau code pour ce `token`. |
+
+Un site ou une application où ces comptes se connectent doit gérer cette étape avant l'activation du réglage.
+
+## Journal des connexions
+
+Le même onglet affiche le journal des comptes qui gèrent le site : connexions réussies et refusées, codes, appareils mémorisés, changements de mot de passe et d'adresse e-mail. Il est aussi lisible par `GET /login-logs`, avec la permission `manage-app-settings`. Les événements sont conservés un an, puis supprimés par le [planificateur de Laravel](https://laravel.com/docs/scheduling), qui doit donc être actif sur le serveur.
+
 ## Connexion via un fournisseur tiers
 
 Ces méthodes sont destinées aux sites construits sur un template ; l'interface d'administration n'utilise que la connexion par email/identifiant.
@@ -153,8 +183,10 @@ Les valeurs d'`errorCode` propres à l'authentification :
 | `auth/method_disabled` | La connexion Google, Apple ou téléphone n'est pas configurée. |
 | `auth/wrong_password` | Mot de passe actuel incorrect (changement de mot de passe ou d'email). |
 | `auth/invalid_token` | Token du fournisseur invalide, ou lien de vérification d'email invalide. |
-| `auth/code_verification_failed` | Code téléphone incorrect. |
-| `auth/code_expired` | Code téléphone invalidé après trop d'essais — en demander un nouveau. |
+| `auth/code_verification_failed` | Code incorrect, reçu par SMS ou par e-mail. |
+| `auth/code_expired` | Code expiré, déjà utilisé ou invalidé après trop d'essais — en demander un nouveau. |
+| `auth/code_required` | Un code reçu par e-mail est nécessaire pour terminer la connexion. |
+| `auth/too_many_codes` | Trop de codes demandés, ou nouveau code demandé trop tôt. |
 
 ## Configuration
 

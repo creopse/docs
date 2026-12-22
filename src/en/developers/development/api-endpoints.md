@@ -65,13 +65,39 @@ The core of the API — consumed both by the admin interface (writes) and by fro
 | `POST` `PUT` `DELETE` | `/content-models`, `/content-models/{content_model}` | `manage-content` |
 | `GET` | `/content-model/items`, `/content-model/items/{contentModelItem}` | Public |
 | `POST` `PUT` `DELETE` | `/content-model/items`, `/content-model/items/{contentModelItem}` | `manage-content` |
-| `POST` `PUT` `DELETE` | `/content-model/user-items` (+ `/{id}`) | Public — visitor submission (forms) |
+| `POST` | `/content-model/user-items` | Public — visitor submission (forms) |
+| `PUT` `DELETE` | `/content-model/user-items/{id}` | The signed-in user who submitted the item, or `manage-content` |
 | `PUT` | `/content-model-items/position` | `manage-content` |
 | `POST` | `/content-model-items/list` | `manage-content` |
 | `GET` | `/content-model-items/search/{query?}/{contentModelId?}` | `manage-content` |
 | `PUT` | `/content-model-items/related/{contentModelItem}` | `manage-content` |
 | `GET` | `/permalinks`, `/permalinks/{permalink}` | Public |
 | `POST` `PUT` `DELETE` | `/permalinks`, `/permalinks/{permalink}` | `manage-content` |
+
+### Versions
+
+| Method | Route | Access |
+| --- | --- | --- |
+| `GET` | `/content-versions/{type}/{key}` | `manage-news` for articles, `manage-content` for the rest |
+| `GET` | `/content-versions/{type}/{key}/{version}` — what restoring it would change | same |
+| `POST` | `/content-versions/{type}/{key}/{version}/restore` | same |
+
+`type` is `article`, `item`, `page` or `section`. `key` is the id of the content, or `{pageId}:{sectionId}:{linkId}` for a section.
+
+The updates of articles, items, pages and sections accept `base_updated_at`, the `updated_at` the change starts from. If the content has changed since, they answer `409` with `content/changed`, and the date and the author of that change. Without this field, nothing is checked.
+
+### Drafts
+
+| Method | Route | Access |
+| --- | --- | --- |
+| `GET` | `/content-drafts/{type}` — the contents that have a draft; `page` also gives those of the sections | `manage-news` for articles, `manage-content` for the rest |
+| `GET` | `/content-drafts/{type}/{key}` — the draft, or `null` | same |
+| `PUT` | `/content-drafts` | same |
+| `DELETE` | `/content-drafts/{type}/{key}` | same |
+
+`type` and `key` are those of the versions. `PUT` takes a `drafts` list, saved as a whole or not at all. Each draft has `type`, `key`, `state` (JSON as text, given back as it is), `base_updated_at` and `revision`, that of the draft you started from. If a draft has changed since, the answer is `409` with `content/draft_changed`. `overwrite: true` replaces it anyway.
+
+To publish a draft, send the usual update of the content with `draft_revision`: the draft is deleted if it succeeds.
 
 ## News
 
@@ -115,6 +141,10 @@ The core of the API — consumed both by the admin interface (writes) and by fro
 | `POST` | `/newsletter/emails`, `/newsletter/phones` | Public — self-subscribe |
 | `GET` `PUT` `DELETE` | `/newsletter/emails`, `/newsletter/phones` (+ `/{id}`) | `manage-content` |
 | `GET` `POST` `PUT` `DELETE` | `/newsletter/campaigns` (+ `/{campaign}`) | `manage-content` |
+| `POST` | `/newsletter/campaigns/{campaign}/send` (`onlyMissing`: only those the last send did not reach), `/stop`, `/test` | `manage-content` |
+| `POST` | `/newsletter/emails/import` (`emails`), `/newsletter/phones/import` (`phones`) | `manage-content` |
+
+Public subscription answers `201` whether the address was already subscribed or not, so that nobody can find out who is. It is limited to 20 requests per minute and per visitor.
 
 ## Users, roles, and permissions
 

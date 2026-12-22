@@ -32,6 +32,16 @@ The list on the left shows all of your site's pages (search, add, reorder). Sele
 ![Page Management](/images/screenshots/en/light/page-management.png#light-only)
 ![Page Management](/images/screenshots/en/dark/page-management.png#dark-only)
 
+## History
+
+The **History** button of a page, a section, an article or a content model entry lists its last versions: who changed it, when, and what. **Differences** shows what would come back, **Restore** puts the version back. You can undo it from the same list.
+
+If someone else saved the same content while you were editing it, Creopse tells you before overwriting anything.
+
+## Drafts
+
+**Save draft** keeps your changes without changing the site. You can come back to them later, even from another device, then choose **Publish**. **Delete draft** goes back to the published version. The other people who can edit the content see the same draft.
+
 ::: tip Are you a developer?
 A technical version of this section (with the associated CLI commands) exists in the [Developer Docs](../../developers/admin-panel/content-management/getting-started).
 :::

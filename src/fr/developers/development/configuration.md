@@ -156,6 +156,43 @@ return [
 
 ---
 
+#### Versions des contenus
+
+Nombre de versions gardées pour chaque article, élément de modèle de contenu, page et section de page.
+
+```php
+return [
+  'content_versions' => env('CREOPSE_CONTENT_VERSIONS', 30),
+]
+```
+
+##### `content_versions`
+
+- **Description** : Nombre de versions gardées pour chaque contenu. Les plus anciennes sont supprimées à la modification suivante. `0` désactive l'historique.
+- **Valeur par défaut** : `30`
+
+---
+
+#### Images
+
+Copies WebP des images envoyées, voir [Images](./utilities#images).
+
+```php
+return [
+  'images' => [
+    'webp' => env('CREOPSE_IMAGES_WEBP', true),
+    'webp_quality' => env('CREOPSE_IMAGES_WEBP_QUALITY', 82),
+    'max_width' => env('CREOPSE_IMAGES_MAX_WIDTH', 1920),
+  ],
+]
+```
+
+- **`webp`** : crée les copies WebP. Valeur par défaut : `true`.
+- **`webp_quality`** : qualité des copies, de 0 à 100. Valeur par défaut : `82`.
+- **`max_width`** : largeur maximale, en pixels, de la copie à la taille d'origine. Valeur par défaut : `1920`.
+
+---
+
 ## Variables d'environnement
 
 Tableau récapitulatif de toutes les variables d'environnement exposées par Creopse.
@@ -167,3 +204,7 @@ Tableau récapitulatif de toutes les variables d'environnement exposées par Cre
 | `CREOPSE_COMPRESSION_LEVEL`       | `compression.level`          | `5`               |
 | `CREOPSE_COMPRESSION_MIN_LENGTH`  | `compression.min_length`     | `1024`            |
 | `CREOPSE_PHONE_AUTH_PROVIDER`     | `phone_auth_provider`        | `null`            |
+| `CREOPSE_CONTENT_VERSIONS`        | `content_versions`           | `30`              |
+| `CREOPSE_IMAGES_WEBP`             | `images.webp`                | `true`            |
+| `CREOPSE_IMAGES_WEBP_QUALITY`     | `images.webp_quality`        | `82`              |
+| `CREOPSE_IMAGES_MAX_WIDTH`        | `images.max_width`           | `1920`            |

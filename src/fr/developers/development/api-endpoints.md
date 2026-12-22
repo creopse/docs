@@ -65,13 +65,39 @@ Le cœur de l'API — consommé aussi bien par l'interface d'administration (éc
 | `POST` `PUT` `DELETE` | `/content-models`, `/content-models/{content_model}` | `manage-content` |
 | `GET` | `/content-model/items`, `/content-model/items/{contentModelItem}` | Public |
 | `POST` `PUT` `DELETE` | `/content-model/items`, `/content-model/items/{contentModelItem}` | `manage-content` |
-| `POST` `PUT` `DELETE` | `/content-model/user-items` (+ `/{id}`) | Public — soumission par un visiteur (formulaires) |
+| `POST` | `/content-model/user-items` | Public — soumission par un visiteur (formulaires) |
+| `PUT` `DELETE` | `/content-model/user-items/{id}` | L'utilisateur connecté qui a soumis l'item, ou `manage-content` |
 | `PUT` | `/content-model-items/position` | `manage-content` |
 | `POST` | `/content-model-items/list` | `manage-content` |
 | `GET` | `/content-model-items/search/{query?}/{contentModelId?}` | `manage-content` |
 | `PUT` | `/content-model-items/related/{contentModelItem}` | `manage-content` |
 | `GET` | `/permalinks`, `/permalinks/{permalink}` | Public |
 | `POST` `PUT` `DELETE` | `/permalinks`, `/permalinks/{permalink}` | `manage-content` |
+
+### Versions
+
+| Méthode | Route | Accès |
+| --- | --- | --- |
+| `GET` | `/content-versions/{type}/{key}` | `manage-news` pour les articles, `manage-content` pour le reste |
+| `GET` | `/content-versions/{type}/{key}/{version}` — ce que sa restauration changerait | idem |
+| `POST` | `/content-versions/{type}/{key}/{version}/restore` | idem |
+
+`type` vaut `article`, `item`, `page` ou `section`. `key` est l'id du contenu, ou `{pageId}:{sectionId}:{linkId}` pour une section.
+
+Les modifications d'articles, d'éléments, de pages et de sections acceptent `base_updated_at`, le `updated_at` dont part la modification. Si le contenu a changé depuis, elles répondent `409` avec `content/changed`, la date et l'auteur de ce changement. Sans ce champ, rien n'est vérifié.
+
+### Brouillons
+
+| Méthode | Route | Accès |
+| --- | --- | --- |
+| `GET` | `/content-drafts/{type}` — les contenus qui ont un brouillon ; `page` donne aussi ceux des sections | `manage-news` pour les articles, `manage-content` pour le reste |
+| `GET` | `/content-drafts/{type}/{key}` — le brouillon, ou `null` | idem |
+| `PUT` | `/content-drafts` | idem |
+| `DELETE` | `/content-drafts/{type}/{key}` | idem |
+
+`type` et `key` sont ceux des versions. `PUT` reçoit une liste `drafts`, enregistrée en entier ou pas du tout. Chaque brouillon a `type`, `key`, `state` (du JSON sous forme de texte, rendu tel quel), `base_updated_at` et `revision`, celle du brouillon dont on part. Si un brouillon a changé depuis, la réponse est `409` avec `content/draft_changed`. `overwrite: true` le remplace quand même.
+
+Pour publier un brouillon, envoyez la modification habituelle du contenu avec `draft_revision` : le brouillon est supprimé si elle réussit.
 
 ## News
 
@@ -115,6 +141,10 @@ Le cœur de l'API — consommé aussi bien par l'interface d'administration (éc
 | `POST` | `/newsletter/emails`, `/newsletter/phones` | Public — auto-inscription |
 | `GET` `PUT` `DELETE` | `/newsletter/emails`, `/newsletter/phones` (+ `/{id}`) | `manage-content` |
 | `GET` `POST` `PUT` `DELETE` | `/newsletter/campaigns` (+ `/{campaign}`) | `manage-content` |
+| `POST` | `/newsletter/campaigns/{campaign}/send` (`onlyMissing` : seulement ceux que le dernier envoi n'a pas atteints), `/stop`, `/test` | `manage-content` |
+| `POST` | `/newsletter/emails/import` (`emails`), `/newsletter/phones/import` (`phones`) | `manage-content` |
+
+L'inscription publique répond `201` que l'adresse soit déjà inscrite ou non, pour ne pas révéler qui est abonné. Elle est limitée à 20 demandes par minute et par visiteur.
 
 ## Utilisateurs, rôles et permissions
 

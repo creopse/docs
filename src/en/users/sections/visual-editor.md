@@ -13,6 +13,7 @@ The visual editor lets you edit a page's content directly on its rendering, rath
 
 - The selector at the top lets you switch pages without leaving the editor.
 - The device icons (desktop, laptop, tablet, mobile) preview the rendering for each screen size.
+- **Save draft** keeps your changes without changing the public site; you find them again later.
 - **Publish** makes your changes publicly visible; **Preview** opens a preview without publishing.
 - The left panel lists the page's sections — clicking a section (in the list or directly in the preview) selects it for editing.
 - **Insert or remove sections** adds or removes a section without leaving the editor.

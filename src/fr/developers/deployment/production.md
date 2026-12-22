@@ -56,6 +56,23 @@ Le middleware de compression négocie automatiquement Brotli, Gzip ou Deflate se
 
 `CREOPSE_RATE_LIMIT` (défaut `600`/minute) n'a pas de valeur universelle en production — l'ajuster selon le trafic réel attendu plutôt que de garder la valeur par défaut par réflexe.
 
+### Sauvegardes
+
+L'écran **Sauvegardes** de l'admin et ces commandes utilisent les mêmes fichiers :
+
+```bash
+php artisan creopse:backup                  # --database-only pour laisser les médias
+php artisan creopse:restore <nom ou chemin> # --no-media pour ne remettre que la base
+```
+
+- `creopse:restore` remplace **toute la base de données**, après une confirmation. Il sauvegarde d'abord la base actuelle, met le site en maintenance, puis applique les migrations qui manquent à une sauvegarde plus ancienne. Les médias ajoutés depuis restent en place.
+- Si la connexion à la base a un préfixe, seules ses tables sont sauvegardées et remplacées. Sans préfixe, une autre application qui partagerait la base serait aussi concernée.
+- Les sauvegardes automatiques ont besoin du planificateur : `* * * * * cd /var/www/site && php artisan schedule:run`.
+- L'extension `zip` de PHP est nécessaire ; `mysqldump` ne l'est pas. MySQL et MariaDB sont pris en charge.
+- Les fichiers vont dans le disque `local` (dossier `backups`). `CREOPSE_BACKUPS_DISK` en choisit un autre de `config/filesystems.php`, par exemple `s3`, pour qu'elles survivent à la perte du serveur. Le disque public est refusé.
+- Ne sont pas inclus : le code du site, le fichier `.env` (gardez-en une copie, avec `APP_KEY`), les médias stockés sur un autre serveur, les déclencheurs et procédures de la base.
+- Le fichier contient `database.sql`, lisible par n'importe quel client MySQL, et un dossier `media`.
+
 ## Avant la mise en ligne
 
 - [ ] `APP_ENV=production` et `APP_DEBUG=false` dans `.env`.

@@ -13,6 +13,7 @@ L'éditeur visuel permet de modifier le contenu d'une page directement sur son r
 
 - Le sélecteur en haut permet de changer de page sans quitter l'éditeur.
 - Les icônes d'appareil (bureau, ordinateur portable, tablette, mobile) prévisualisent le rendu selon la taille d'écran.
+- **Enregistrer le brouillon** garde vos modifications sans changer le site public ; vous les retrouvez plus tard.
 - **Publier** rend vos modifications visibles publiquement ; **Aperçu** ouvre un aperçu sans publier.
 - Le panneau de gauche liste les sections de la page — cliquer sur une section (dans la liste ou directement dans l'aperçu) permet de la sélectionner pour la modifier.
 - **Insérer ou retirer des sections** ajoute ou retire une section sans quitter l'éditeur.
