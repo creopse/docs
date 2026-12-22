@@ -28,6 +28,8 @@ Affiche le rendu réel de la page pour le mode d'affichage sélectionné (ex. «
 
 En bas de l'écran : le nombre de sections sur la page, et l'horodatage de la dernière sauvegarde.
 
+L'icône d'horloge ouvre l'historique : vos modifications depuis l'ouverture de l'éditeur, puis les versions publiées de la section sélectionnée et de la page. Publiez ou annulez vos modifications en cours avant d'en restaurer une. Voir [Historique](./pages#historique).
+
 ::: tip
 L'éditeur visuel modifie les mêmes données que la page **Sections de page** — voir [Pages](./pages) — les deux interfaces restent synchronisées.
 :::

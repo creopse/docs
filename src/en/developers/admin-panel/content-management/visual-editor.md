@@ -28,6 +28,8 @@ Shows the actual rendering of the page for the selected display mode (e.g. "Desk
 
 At the bottom of the screen: the number of sections on the page, and the timestamp of the last save.
 
+The clock icon opens the history: your changes since the editor was opened, then the published versions of the selected section and of the page. Publish or undo your current changes before restoring one. See [History](./pages#history).
+
 ::: tip
 The visual editor edits the same data as the **Page Sections** screen — see [Pages](./pages) — both interfaces stay in sync.
 :::

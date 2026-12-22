@@ -74,6 +74,18 @@ The core of the API — consumed both by the admin interface (writes) and by fro
 | `GET` | `/permalinks`, `/permalinks/{permalink}` | Public |
 | `POST` `PUT` `DELETE` | `/permalinks`, `/permalinks/{permalink}` | `manage-content` |
 
+### Versions
+
+| Method | Route | Access |
+| --- | --- | --- |
+| `GET` | `/content-versions/{type}/{key}` | `manage-news` for articles, `manage-content` for the rest |
+| `GET` | `/content-versions/{type}/{key}/{version}` — what restoring it would change | same |
+| `POST` | `/content-versions/{type}/{key}/{version}/restore` | same |
+
+`type` is `article`, `item`, `page` or `section`. `key` is the id of the content, or `{pageId}:{sectionId}:{linkId}` for a section.
+
+The updates of articles, items, pages and sections accept `base_updated_at`, the `updated_at` the change starts from. If the content has changed since, they answer `409` with `content/changed`, and the date and the author of that change. Without this field, nothing is checked.
+
 ## News
 
 | Method | Route | Access |

@@ -74,6 +74,18 @@ Le cœur de l'API — consommé aussi bien par l'interface d'administration (éc
 | `GET` | `/permalinks`, `/permalinks/{permalink}` | Public |
 | `POST` `PUT` `DELETE` | `/permalinks`, `/permalinks/{permalink}` | `manage-content` |
 
+### Versions
+
+| Méthode | Route | Accès |
+| --- | --- | --- |
+| `GET` | `/content-versions/{type}/{key}` | `manage-news` pour les articles, `manage-content` pour le reste |
+| `GET` | `/content-versions/{type}/{key}/{version}` — ce que sa restauration changerait | idem |
+| `POST` | `/content-versions/{type}/{key}/{version}/restore` | idem |
+
+`type` vaut `article`, `item`, `page` ou `section`. `key` est l'id du contenu, ou `{pageId}:{sectionId}:{linkId}` pour une section.
+
+Les modifications d'articles, d'éléments, de pages et de sections acceptent `base_updated_at`, le `updated_at` dont part la modification. Si le contenu a changé depuis, elles répondent `409` avec `content/changed`, la date et l'auteur de ce changement. Sans ce champ, rien n'est vérifié.
+
 ## News
 
 | Méthode | Route | Accès |

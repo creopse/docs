@@ -156,6 +156,23 @@ return [
 
 ---
 
+#### Versions des contenus
+
+Nombre de versions gardées pour chaque article, élément de modèle de contenu, page et section de page.
+
+```php
+return [
+  'content_versions' => env('CREOPSE_CONTENT_VERSIONS', 30),
+]
+```
+
+##### `content_versions`
+
+- **Description** : Nombre de versions gardées pour chaque contenu. Les plus anciennes sont supprimées à la modification suivante. `0` désactive l'historique.
+- **Valeur par défaut** : `30`
+
+---
+
 ## Variables d'environnement
 
 Tableau récapitulatif de toutes les variables d'environnement exposées par Creopse.
@@ -167,3 +184,4 @@ Tableau récapitulatif de toutes les variables d'environnement exposées par Cre
 | `CREOPSE_COMPRESSION_LEVEL`       | `compression.level`          | `5`               |
 | `CREOPSE_COMPRESSION_MIN_LENGTH`  | `compression.min_length`     | `1024`            |
 | `CREOPSE_PHONE_AUTH_PROVIDER`     | `phone_auth_provider`        | `null`            |
+| `CREOPSE_CONTENT_VERSIONS`        | `content_versions`           | `30`              |

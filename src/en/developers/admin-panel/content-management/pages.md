@@ -36,6 +36,21 @@ Each section attached to the page appears in an ordered list, with:
 
 The **Insert or remove sections** block lets you attach a new section instance to the page, or detach an existing one.
 
+## History
+
+The **History** button is in the form of an article and of a content model item, and at the top of each page and of each of its sections. It lists the last versions, with their author, their date and what they changed.
+
+- **Differences** shows, field by field, what putting this version back would bring back and take away.
+- **Restore** puts it back. The current version stays in the history, so this can be undone.
+
+The history of a page holds its title, its sections, their order and which are hidden. A section that was removed comes back with its content; those added since stay. The content of each section has its own history.
+
+The status, the address and the author of a content stay as they are. The last 30 versions are kept — see [Configuration](../../development/configuration#content-versions).
+
+### Two people on the same content
+
+When someone else saved the content after you opened it, a message says who and when before anything is overwritten. **Overwrite** keeps your version, and theirs stays in the history. **Cancel** leaves your changes in the form.
+
 ::: tip For developers
 Creating pages and attaching sections (with `link-id`, ordering, enabling/disabling) can also be scripted through the CLI — see [Pages](../../development/pages) and how sections work in detail in [Sections & Widgets](../../development/sections-widgets).
 :::
