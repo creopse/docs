@@ -69,6 +69,36 @@ A disabled account — including a freshly registered one awaiting approval — 
 
 Login checks the status before opening a session. Disabling an account, by an administrator or by its owner, revokes its tokens and, with the `database` session driver, its web sessions.
 
+## Code received by email
+
+Since version 0.3, the **Security** tab of the admin interface settings can ask, after the password, for a code received by email. This setting is **off** by default.
+
+- It applies to every account that manages the site: those with an administrator profile, or with any permission beyond those of the `user` role. They are asked for the code everywhere: admin interface, site, mobile app, sign-in by password, Google, Apple or phone.
+- Turning it on requires entering a code received by email, which proves that the site's emails arrive. Turning it off requires the password.
+- The code has 6 digits. It is valid for 15 minutes, works once and allows 5 attempts. A new one can be requested after a minute, up to 10 per hour and per account.
+- A browser can be remembered for 30 days. The account page lists these devices and can forget them. Changing the password forgets them all.
+
+::: warning
+Before turning it on, check that each of these accounts has a valid email address. If emails stop arriving, this command, run on the server, turns the code off:
+
+```bash
+php artisan creopse:admin-two-factor off
+```
+:::
+
+When a code is needed, the sign-in answers `403` with the error code `auth/code_required`. The data of the response holds `token` and `email` (the masked address). Then call:
+
+| Method | Route | Description |
+| --- | --- | --- |
+| `POST` | `/auth/login/code` | Finishes the sign-in with `token` and `code`. `rememberDevice: true` remembers the browser. The response is the one of `/auth/login`. |
+| `POST` | `/auth/login/code/resend` | Sends a new code for this `token`. |
+
+A site or an app where these accounts sign in must handle this step before the setting is turned on.
+
+## Sign-in log
+
+The same tab shows the log of the accounts that manage the site: successful and refused sign-ins, codes, remembered devices, changes of password and email address. It can also be read with `GET /login-logs`, with the `manage-app-settings` permission. Events are kept for a year, then deleted by the [Laravel scheduler](https://laravel.com/docs/scheduling), which must therefore run on the server.
+
 ## Logging in through a third-party provider
 
 These methods are meant for sites built on a template; the admin panel only uses email/username login.
@@ -153,8 +183,10 @@ The authentication-specific `errorCode` values:
 | `auth/method_disabled` | Google, Apple, or phone sign-in isn't configured. |
 | `auth/wrong_password` | Wrong current password (password or email change). |
 | `auth/invalid_token` | Invalid provider token, or invalid email verification link. |
-| `auth/code_verification_failed` | Wrong phone code. |
-| `auth/code_expired` | Phone code discarded after too many attempts — request a new one. |
+| `auth/code_verification_failed` | Wrong code, received by SMS or by email. |
+| `auth/code_expired` | Code expired, already used or discarded after too many attempts — request a new one. |
+| `auth/code_required` | A code received by email is needed to finish the sign-in. |
+| `auth/too_many_codes` | Too many codes requested, or a new code requested too early. |
 
 ## Configuration
 
