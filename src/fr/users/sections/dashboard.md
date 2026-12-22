@@ -13,6 +13,16 @@ C'est la première page que vous voyez en vous connectant à l'administration. E
 
 À la création du compte, un lien de vérification est envoyé par email. Tant qu'il n'a pas été cliqué, un bandeau le rappelle en haut de la page — pensez à vérifier vos spams si vous ne le trouvez pas.
 
+## À suivre
+
+Ce qui attend une action ou une lecture, avec un lien vers chaque contenu :
+
+- **Articles en attente** — les articles au statut « En attente ». **Tout voir** ouvre leur liste.
+- **Modifications non publiées** — les articles, éléments et pages qui ont un [brouillon](./content-management).
+- **Commentaires des 7 derniers jours** — les commentaires récents. Le site les affiche dès leur envoi : dépubliez ou supprimez ceux qui posent problème.
+
+Chacun ne voit que ce qu'il a le droit de gérer. S'il n'y a rien à suivre, le bloc n'apparaît pas.
+
 ## Pour commencer
 
 Un bloc de raccourcis vers les actions les plus utiles en début de configuration : sections de page, modèles de contenu, permaliens des contenus et paramètres de l'administration.

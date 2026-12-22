@@ -13,6 +13,16 @@ This is the first page you see when logging into the administration. It gives yo
 
 When your account is created, a verification link is sent by email. Until it's clicked, a banner reminds you at the top of the page — check your spam folder if you can't find it.
 
+## To follow
+
+What waits for an action or to be read, with a link to each content:
+
+- **Pending articles** — the articles with the "Pending" status. **View all** opens their list.
+- **Unpublished changes** — the articles, items and pages that have a [draft](./content-management).
+- **Comments of the last 7 days** — the recent comments. The site shows them as soon as they are sent: unpublish or delete those that are a problem.
+
+Everyone sees only what they can manage. When there is nothing to follow, the block does not show.
+
 ## Getting started
 
 A block of shortcuts to the most useful actions when starting out: page sections, content models, content permalinks, and administration settings.
