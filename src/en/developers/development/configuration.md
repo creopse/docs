@@ -173,6 +173,26 @@ return [
 
 ---
 
+#### Images
+
+WebP copies of the uploaded images, see [Images](./utilities#images).
+
+```php
+return [
+  'images' => [
+    'webp' => env('CREOPSE_IMAGES_WEBP', true),
+    'webp_quality' => env('CREOPSE_IMAGES_WEBP_QUALITY', 82),
+    'max_width' => env('CREOPSE_IMAGES_MAX_WIDTH', 1920),
+  ],
+]
+```
+
+- **`webp`**: creates the WebP copies. Default value: `true`.
+- **`webp_quality`**: quality of the copies, from 0 to 100. Default value: `82`.
+- **`max_width`**: maximum width, in pixels, of the copy in the original size. Default value: `1920`.
+
+---
+
 ## Environment variables
 
 Summary of all environment variables exposed by Creopse.
@@ -185,3 +205,6 @@ Summary of all environment variables exposed by Creopse.
 | `CREOPSE_COMPRESSION_MIN_LENGTH` | `compression.min_length`     | `1024`        |
 | `CREOPSE_PHONE_AUTH_PROVIDER`    | `phone_auth_provider`        | `null`        |
 | `CREOPSE_CONTENT_VERSIONS`       | `content_versions`           | `30`          |
+| `CREOPSE_IMAGES_WEBP`            | `images.webp`                | `true`        |
+| `CREOPSE_IMAGES_WEBP_QUALITY`    | `images.webp_quality`        | `82`          |
+| `CREOPSE_IMAGES_MAX_WIDTH`       | `images.max_width`           | `1920`        |

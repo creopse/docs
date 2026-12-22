@@ -31,7 +31,7 @@ Composables/hooks share the same name and signature across both stacks — only 
 | `tr` | `(data, lang?) => string` | Translates an `i18n-text` field. |
 | `rHtml` | `(data, lang?) => string` | Translates and resolves an `i18n-editor` field (always through `v-html`/`dangerouslySetInnerHTML`). |
 | `fileUrl` | `(path) => string` | Absolute URL of a file (`storage/<path>`). |
-| `getImage` | `(path, size?) => Promise<string>` | URL of the requested thumbnail (`small`/`medium`/`large`/`original`), falling back to the original if missing. |
+| `getImage` | `(path, size?) => Promise<string>` | URL of the requested copy (`small`/`medium`/`large`/`original`), in WebP if it exists, falling back to the original. It asks the server: to show an image, prefer [`Image`](#images). |
 | `getVideoThumbnail` | `(path) => string` | URL of a video's thumbnail. |
 | `resolveUrl` | `(path) => string` | Resolves a relative path to the API's base URL. |
 | `openLink` | `(entity) => void` | Opens a link (menu id, raw URL, or Inertia route) — see [Links and CTA buttons](./sections-widgets#links-and-cta-buttons). |
@@ -135,6 +135,36 @@ Typical usage pattern in a Footer: see [Sections & Widgets](./sections-widgets).
 - **`useApi()`** — low-level methods (`request`, `getItemRequest`, `postItemRequest`, `putItemRequest`, `deleteItemRequest`, `getAllItemsRequest`, `handleError`) for HTTP calls outside the scope of the domain composables above.
 - **`useProps()`** — returns the page's reactive props (Inertia data). Used to access `contentModelItem`/`article` on a detail page, see [Content Models](./content-models#consuming-a-content-model).
 - **`useConfig()`** — returns the plugin configuration (`apiBaseUrl`, `apiUrl`, `locale`, `fallbackLocale`, `debug`...).
+
+## Images
+
+When a JPEG, PNG or WebP image is uploaded, the server creates lighter WebP copies: one in the original size (at most 1920 pixels wide) and one per thumbnail (`small` 300, `medium` 768, `large` 1024). The uploaded image is not changed. The `Image` component shows these copies, and the image itself when a copy is missing.
+
+With `sizes`, tell how wide the image is shown: the browser then picks the copy that fits the screen, for example a small one on a phone.
+
+::: code-group
+
+```vue [Vue]
+<Image :src="data.cover" alt="" sizes="(max-width: 768px) 100vw, 50vw" />
+```
+
+```tsx [React]
+<Image src={data.cover} alt="" sizes="(max-width: 768px) 100vw, 50vw" />
+```
+
+:::
+
+::: tip
+With `sizes`, give the image a width in CSS (`width: 100%`, for example). Otherwise it is shown as wide as `sizes` says.
+:::
+
+An `<img>` tag with `fileUrl(...)` still shows the original image. GIFs keep their animation and have no WebP copy. The settings are in the [configuration](./configuration#images).
+
+The copies of the images already there are created by `php artisan creopse:update`, or by this command:
+
+```bash
+php artisan creopse:generate-thumbnails
+```
 
 ## Utility components
 

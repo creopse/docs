@@ -28,12 +28,13 @@ Disponible depuis la 0.3, cette commande :
 
 - remplace l'interface d'administration, en gardant `config.jsonc`, `.htaccess` et les plugins de `public/creopse` ;
 - lance les migrations et ajoute les permissions manquantes ;
+- crée les [copies WebP](./utilities#images) des images déjà présentes, si elles manquent ;
 - vide les caches de Laravel ;
 - supprime `public/robots.txt` s'il ne contient aucune règle, pour laisser place à [celui de Creopse](./seo).
 
 Elle ne touche à aucun autre fichier du site (`resources/`, `routes/`, `config/`, `.env`...).
 
-En production, elle demande une confirmation avant les migrations. Dans un script de déploiement, ajoutez `--no-interaction` : les migrations sont alors lancées sans question. L'option `--no-migrate` laisse la base de données telle quelle.
+En production, elle demande une confirmation avant les migrations. Dans un script de déploiement, ajoutez `--no-interaction` : les migrations sont alors lancées sans question. L'option `--no-migrate` laisse la base de données telle quelle, et `--no-images` ne crée pas les copies des images : la première fois, elles peuvent prendre du temps sur un site qui en a beaucoup.
 
 ::: tip
 Si votre déploiement met en cache la configuration ou les vues (`config:cache`, `view:cache`), lancez ces commandes après `creopse:update`.

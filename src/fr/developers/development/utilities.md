@@ -31,7 +31,7 @@ Les composables/hooks portent le même nom et la même signature sur les deux st
 | `tr` | `(data, lang?) => string` | Traduit un champ `i18n-text`. |
 | `rHtml` | `(data, lang?) => string` | Traduit et résout un champ `i18n-editor` (toujours via `v-html`/`dangerouslySetInnerHTML`). |
 | `fileUrl` | `(path) => string` | URL absolue d'un fichier (`storage/<path>`). |
-| `getImage` | `(path, size?) => Promise<string>` | URL de la miniature demandée (`small`/`medium`/`large`/`original`), repli sur l'original si absente. |
+| `getImage` | `(path, size?) => Promise<string>` | URL de la copie demandée (`small`/`medium`/`large`/`original`), en WebP si elle existe, repli sur l'original. Interroge le serveur : pour afficher une image, préférez [`Image`](#images). |
 | `getVideoThumbnail` | `(path) => string` | URL de la miniature d'une vidéo. |
 | `resolveUrl` | `(path) => string` | Résout une URL relative vers l'URL de base de l'API. |
 | `openLink` | `(entity) => void` | Ouvre un lien (id de menu, URL brute, ou route Inertia) — voir [Liens et boutons CTA](./sections-widgets#liens-et-boutons-cta). |
@@ -135,6 +135,36 @@ Pattern d'usage typique dans un Footer : voir [Sections & Widgets](./sections-wi
 - **`useApi()`** — méthodes bas niveau (`request`, `getItemRequest`, `postItemRequest`, `putItemRequest`, `deleteItemRequest`, `getAllItemsRequest`, `handleError`) pour des appels HTTP hors du périmètre des composables métier ci-dessus.
 - **`useProps()`** — retourne les props réactives de la page (données Inertia). Utilisé pour accéder à `contentModelItem`/`article` sur une page de détail, voir [Modèles de contenu](./content-models#consommer-un-modele-de-contenu).
 - **`useConfig()`** — retourne la configuration du plugin (`apiBaseUrl`, `apiUrl`, `locale`, `fallbackLocale`, `debug`...).
+
+## Images
+
+À l'envoi d'une image JPEG, PNG ou WebP, le serveur en crée des copies WebP, plus légères : une à la taille d'origine (1920 pixels de large au plus) et une par miniature (`small` 300, `medium` 768, `large` 1024). L'image envoyée n'est pas modifiée. Le composant `Image` affiche ces copies, et l'image elle-même quand une copie manque.
+
+Avec `sizes`, indiquez la largeur d'affichage de l'image : le navigateur choisit alors la copie adaptée à l'écran, par exemple une petite sur un téléphone.
+
+::: code-group
+
+```vue [Vue]
+<Image :src="data.cover" alt="" sizes="(max-width: 768px) 100vw, 50vw" />
+```
+
+```tsx [React]
+<Image src={data.cover} alt="" sizes="(max-width: 768px) 100vw, 50vw" />
+```
+
+:::
+
+::: tip
+Avec `sizes`, donnez une largeur à l'image en CSS (`width: 100%`, par exemple). Sans cela, elle s'affiche à la largeur annoncée dans `sizes`.
+:::
+
+Une balise `<img>` avec `fileUrl(...)` continue d'afficher l'image d'origine. Les GIF gardent leur animation et n'ont pas de copie WebP. Les réglages sont dans la [configuration](./configuration#images).
+
+Les copies des images déjà présentes sont créées par `php artisan creopse:update`, ou par cette commande :
+
+```bash
+php artisan creopse:generate-thumbnails
+```
 
 ## Composants utilitaires
 
