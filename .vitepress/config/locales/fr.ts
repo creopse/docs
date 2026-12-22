@@ -138,6 +138,7 @@ function developerDocs(): DefaultTheme.SidebarItem[] {
         { text: 'Pages', link: 'development/pages' },
         { text: 'Modèles de contenu', link: 'development/content-models' },
         { text: 'Permaliens', link: 'development/permalinks' },
+        { text: 'Référencement', link: 'development/seo' },
         { text: 'Menus', link: 'development/menus' },
         { text: 'Utilitaires', link: 'development/utilities' },
       ],

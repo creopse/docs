@@ -65,7 +65,8 @@ Le cœur de l'API — consommé aussi bien par l'interface d'administration (éc
 | `POST` `PUT` `DELETE` | `/content-models`, `/content-models/{content_model}` | `manage-content` |
 | `GET` | `/content-model/items`, `/content-model/items/{contentModelItem}` | Public |
 | `POST` `PUT` `DELETE` | `/content-model/items`, `/content-model/items/{contentModelItem}` | `manage-content` |
-| `POST` `PUT` `DELETE` | `/content-model/user-items` (+ `/{id}`) | Public — soumission par un visiteur (formulaires) |
+| `POST` | `/content-model/user-items` | Public — soumission par un visiteur (formulaires) |
+| `PUT` `DELETE` | `/content-model/user-items/{id}` | L'utilisateur connecté qui a soumis l'item, ou `manage-content` |
 | `PUT` | `/content-model-items/position` | `manage-content` |
 | `POST` | `/content-model-items/list` | `manage-content` |
 | `GET` | `/content-model-items/search/{query?}/{contentModelId?}` | `manage-content` |

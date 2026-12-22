@@ -65,7 +65,8 @@ The core of the API — consumed both by the admin interface (writes) and by fro
 | `POST` `PUT` `DELETE` | `/content-models`, `/content-models/{content_model}` | `manage-content` |
 | `GET` | `/content-model/items`, `/content-model/items/{contentModelItem}` | Public |
 | `POST` `PUT` `DELETE` | `/content-model/items`, `/content-model/items/{contentModelItem}` | `manage-content` |
-| `POST` `PUT` `DELETE` | `/content-model/user-items` (+ `/{id}`) | Public — visitor submission (forms) |
+| `POST` | `/content-model/user-items` | Public — visitor submission (forms) |
+| `PUT` `DELETE` | `/content-model/user-items/{id}` | The signed-in user who submitted the item, or `manage-content` |
 | `PUT` | `/content-model-items/position` | `manage-content` |
 | `POST` | `/content-model-items/list` | `manage-content` |
 | `GET` | `/content-model-items/search/{query?}/{contentModelId?}` | `manage-content` |

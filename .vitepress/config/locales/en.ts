@@ -80,6 +80,7 @@ function developerDocs(): DefaultTheme.SidebarItem[] {
         { text: 'Pages', link: 'development/pages' },
         { text: 'Content models', link: 'development/content-models' },
         { text: 'Permalinks', link: 'development/permalinks' },
+        { text: 'Search engines', link: 'development/seo' },
         { text: 'Menus', link: 'development/menus' },
         { text: 'Utilities', link: 'development/utilities' },
       ],
