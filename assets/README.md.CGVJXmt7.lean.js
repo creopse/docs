@@ -1,0 +1,1 @@
+import{_ as t,k as a,m as o,a3 as r}from"./chunks/framework.UJn2dgxf.js";const m=JSON.parse('{"title":"","description":"","frontmatter":{},"headers":[],"relativePath":"README.md","filePath":"README.md"}'),s={name:"README.md"};function n(c,e,i,p,_,d){return a(),o("div",null,[...e[0]||(e[0]=[r("",3)])])}const h=t(s,[["render",n]]);export{m as __pageData,h as default};
