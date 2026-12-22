@@ -86,6 +86,19 @@ Le cœur de l'API — consommé aussi bien par l'interface d'administration (éc
 
 Les modifications d'articles, d'éléments, de pages et de sections acceptent `base_updated_at`, le `updated_at` dont part la modification. Si le contenu a changé depuis, elles répondent `409` avec `content/changed`, la date et l'auteur de ce changement. Sans ce champ, rien n'est vérifié.
 
+### Brouillons
+
+| Méthode | Route | Accès |
+| --- | --- | --- |
+| `GET` | `/content-drafts/{type}` — les contenus qui ont un brouillon ; `page` donne aussi ceux des sections | `manage-news` pour les articles, `manage-content` pour le reste |
+| `GET` | `/content-drafts/{type}/{key}` — le brouillon, ou `null` | idem |
+| `PUT` | `/content-drafts` | idem |
+| `DELETE` | `/content-drafts/{type}/{key}` | idem |
+
+`type` et `key` sont ceux des versions. `PUT` reçoit une liste `drafts`, enregistrée en entier ou pas du tout. Chaque brouillon a `type`, `key`, `state` (du JSON sous forme de texte, rendu tel quel), `base_updated_at` et `revision`, celle du brouillon dont on part. Si un brouillon a changé depuis, la réponse est `409` avec `content/draft_changed`. `overwrite: true` le remplace quand même.
+
+Pour publier un brouillon, envoyez la modification habituelle du contenu avec `draft_revision` : le brouillon est supprimé si elle réussit.
+
 ## News
 
 | Méthode | Route | Accès |

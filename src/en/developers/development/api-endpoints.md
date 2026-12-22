@@ -86,6 +86,19 @@ The core of the API — consumed both by the admin interface (writes) and by fro
 
 The updates of articles, items, pages and sections accept `base_updated_at`, the `updated_at` the change starts from. If the content has changed since, they answer `409` with `content/changed`, and the date and the author of that change. Without this field, nothing is checked.
 
+### Drafts
+
+| Method | Route | Access |
+| --- | --- | --- |
+| `GET` | `/content-drafts/{type}` — the contents that have a draft; `page` also gives those of the sections | `manage-news` for articles, `manage-content` for the rest |
+| `GET` | `/content-drafts/{type}/{key}` — the draft, or `null` | same |
+| `PUT` | `/content-drafts` | same |
+| `DELETE` | `/content-drafts/{type}/{key}` | same |
+
+`type` and `key` are those of the versions. `PUT` takes a `drafts` list, saved as a whole or not at all. Each draft has `type`, `key`, `state` (JSON as text, given back as it is), `base_updated_at` and `revision`, that of the draft you started from. If a draft has changed since, the answer is `409` with `content/draft_changed`. `overwrite: true` replaces it anyway.
+
+To publish a draft, send the usual update of the content with `draft_revision`: the draft is deleted if it succeeds.
+
 ## News
 
 | Method | Route | Access |

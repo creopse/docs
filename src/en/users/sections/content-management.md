@@ -38,6 +38,10 @@ The **History** button of a page, a section, an article or a content model entry
 
 If someone else saved the same content while you were editing it, Creopse tells you before overwriting anything.
 
+## Drafts
+
+**Save draft** keeps your changes without changing the site. You can come back to them later, even from another device, then choose **Publish**. **Delete draft** goes back to the published version. The other people who can edit the content see the same draft.
+
 ::: tip Are you a developer?
 A technical version of this section (with the associated CLI commands) exists in the [Developer Docs](../../developers/admin-panel/content-management/getting-started).
 :::
