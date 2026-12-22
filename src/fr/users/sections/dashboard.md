@@ -17,11 +17,11 @@ C'est la première page que vous voyez en vous connectant à l'administration. E
 
 Ce qui attend une action ou une lecture, avec un lien vers chaque contenu :
 
-- **Articles en attente** — les articles au statut « En attente ». **Tout voir** ouvre leur liste.
+- **Articles en attente** — les articles au statut « En attente », en commençant par celui qui attend depuis le plus longtemps. **Tout voir** ouvre leur liste.
 - **Modifications non publiées** — les articles, éléments et pages qui ont un [brouillon](./content-management).
-- **Commentaires des 7 derniers jours** — les commentaires récents. Le site les affiche dès leur envoi : dépubliez ou supprimez ceux qui posent problème.
+- **Nouveaux commentaires** — ceux des 7 derniers jours. Le site les affiche dès leur envoi : dépubliez ou supprimez ceux qui posent problème.
 
-Chacun ne voit que ce qu'il a le droit de gérer. S'il n'y a rien à suivre, le bloc n'apparaît pas.
+Chacun ne voit que ce qu'il a le droit de gérer. S'il n'y a rien à suivre, une ligne indique que tout est à jour.
 
 ## Pour commencer
 

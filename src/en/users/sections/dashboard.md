@@ -17,11 +17,11 @@ When your account is created, a verification link is sent by email. Until it's c
 
 What waits for an action or to be read, with a link to each content:
 
-- **Pending articles** — the articles with the "Pending" status. **View all** opens their list.
+- **Articles waiting** — the articles with the "Pending" status, starting with the one that has waited the longest. **View all** opens their list.
 - **Unpublished changes** — the articles, items and pages that have a [draft](./content-management).
-- **Comments of the last 7 days** — the recent comments. The site shows them as soon as they are sent: unpublish or delete those that are a problem.
+- **New comments** — those of the last 7 days. The site shows them as soon as they are sent: unpublish or delete those that are a problem.
 
-Everyone sees only what they can manage. When there is nothing to follow, the block does not show.
+Everyone sees only what they can manage. When there is nothing to follow, a line says that everything is up to date.
 
 ## Getting started
 
