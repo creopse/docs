@@ -116,6 +116,10 @@ Le cœur de l'API — consommé aussi bien par l'interface d'administration (éc
 | `POST` | `/newsletter/emails`, `/newsletter/phones` | Public — auto-inscription |
 | `GET` `PUT` `DELETE` | `/newsletter/emails`, `/newsletter/phones` (+ `/{id}`) | `manage-content` |
 | `GET` `POST` `PUT` `DELETE` | `/newsletter/campaigns` (+ `/{campaign}`) | `manage-content` |
+| `POST` | `/newsletter/campaigns/{campaign}/send` (`onlyMissing` : seulement ceux que le dernier envoi n'a pas atteints), `/stop`, `/test` | `manage-content` |
+| `POST` | `/newsletter/emails/import` (`emails`), `/newsletter/phones/import` (`phones`) | `manage-content` |
+
+L'inscription publique répond `201` que l'adresse soit déjà inscrite ou non, pour ne pas révéler qui est abonné. Elle est limitée à 20 demandes par minute et par visiteur.
 
 ## Utilisateurs, rôles et permissions
 

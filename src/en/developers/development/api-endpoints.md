@@ -116,6 +116,10 @@ The core of the API — consumed both by the admin interface (writes) and by fro
 | `POST` | `/newsletter/emails`, `/newsletter/phones` | Public — self-subscribe |
 | `GET` `PUT` `DELETE` | `/newsletter/emails`, `/newsletter/phones` (+ `/{id}`) | `manage-content` |
 | `GET` `POST` `PUT` `DELETE` | `/newsletter/campaigns` (+ `/{campaign}`) | `manage-content` |
+| `POST` | `/newsletter/campaigns/{campaign}/send` (`onlyMissing`: only those the last send did not reach), `/stop`, `/test` | `manage-content` |
+| `POST` | `/newsletter/emails/import` (`emails`), `/newsletter/phones/import` (`phones`) | `manage-content` |
+
+Public subscription answers `201` whether the address was already subscribed or not, so that nobody can find out who is. It is limited to 20 requests per minute and per visitor.
 
 ## Users, roles, and permissions
 
