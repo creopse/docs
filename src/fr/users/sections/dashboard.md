@@ -23,16 +23,21 @@ Ce qui attend une action ou une lecture, avec un lien vers chaque contenu :
 
 Chacun ne voit que ce qu'il a le droit de gérer. S'il n'y a rien à suivre, une ligne indique que tout est à jour.
 
-## Pour commencer
-
-Un bloc de raccourcis vers les actions les plus utiles en début de configuration : sections de page, modèles de contenu, permaliens des contenus et paramètres de l'administration.
-
 ## Identité du site
 
 Un résumé de votre site (nom, téléphone, email, adresse, code postal) avec un bouton **Modifier** menant directement à [Gestion de contenu](./content-management).
 
 ## Statistiques
 
-- **Acteurs** — nombre d'administrateurs et d'autres utilisateurs ayant accès à l'administration.
+- **Comptes** — nombre d'administrateurs et de membres du site.
 - **News** — nombre d'articles, catégories, étiquettes et commentaires.
-- **Visites du site web** — nombre total de visites et répartition géographique sur une carte du monde.
+
+## Visites du site web
+
+Les visites des 30 derniers jours, jour par jour, leur évolution par rapport aux 30 jours précédents et les pays les plus représentés. Survolez la courbe pour lire le chiffre d'un jour. Les visites de ceux qui administrent le site ne sont pas comptées.
+
+## Pour commencer
+
+Un bloc de raccourcis vers les actions les plus utiles en début de configuration : sections de page, modèles de contenu, permaliens des contenus et paramètres de l'administration.
+
+Il s'affiche en haut sur un site encore vide, puis en bas de la page.
