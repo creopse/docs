@@ -13,6 +13,12 @@ Configure your site's general options, organized into four tabs: **General**, **
 
 Graphic elements of the administration (logo, icon, and their monochrome versions) and customization of the authentication pages (background image and color, for both light and dark mode).
 
+## Emails
+
+Until the mail server is set, no email leaves: neither the password links nor the sign-in codes. The dashboard reminds you of it.
+
+Fill in the SMTP details given by your host or your sending service, then the address that will receive the test email. **Test and save** sends this email first, then asks for your password. If the test fails, nothing is saved and the reason is shown.
+
 ## Global actions
 
 - **Export** downloads a copy of your current settings.

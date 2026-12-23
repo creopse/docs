@@ -13,6 +13,12 @@ Configurez les options générales de votre site, réparties en quatre onglets :
 
 Éléments graphiques de l'administration (logo, icône, et leurs versions monochromes) et personnalisation des pages d'authentification (image et couleur d'arrière-plan, en mode clair et sombre).
 
+## E-mails
+
+Tant que le serveur d'envoi n'est pas réglé, aucun e-mail ne part : ni les liens de mot de passe, ni les codes de connexion. Le tableau de bord le rappelle.
+
+Renseignez les informations SMTP données par votre hébergeur ou votre service d'envoi, puis l'adresse qui recevra l'e-mail d'essai. **Essayer et enregistrer** envoie d'abord cet e-mail, puis demande votre mot de passe. Si l'essai échoue, rien n'est enregistré et la raison s'affiche.
+
 ## Actions globales
 
 - **Exporter** télécharge une copie de vos réglages actuels.
