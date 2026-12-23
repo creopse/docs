@@ -105,7 +105,8 @@ http://votre-domaine/creopse/
 Le wizard vous guidera pour configurer :
 
 - L'URL du serveur.
-- La connexion à la base de données.
+- La connexion à la base de données. Une base qui contient déjà un site Creopse est reprise sans être modifiée ; celle d'une autre application est refusée.
+- Le serveur d'envoi des e-mails (SMTP). Cette étape est facultative : elle se règle aussi plus tard dans [Paramètres → E-mails](../../users/sections/settings#e-mails).
 - Le compte administrateur.
 
 Une fois la configuration terminée, le fichier `install.lock` est supprimé automatiquement.

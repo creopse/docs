@@ -4,20 +4,34 @@ layout: doc
 
 # Paramètres
 
-Configurez les options générales de votre site, réparties en quatre onglets : **Général**, **Apparence**, **Contenu** et **Traduction**.
+Configurez les options générales de votre site, réparties en onglets : **Général**, **Apparence**, **Contenu**, **Traduction**, **Sécurité** et **E-mails**. Un plugin qui a des paramètres ajoute son propre onglet.
 
 ![Paramètres](/images/screenshots/fr/light/settings.png#light-only)
 ![Paramètres](/images/screenshots/fr/dark/settings.png#dark-only)
+
+## Général
+
+Qui peut s'inscrire, et l'adresse de l'administration. Quand vous changez cette adresse, l'administration s'ouvre de nouveau à la nouvelle. Une adresse que le site utilise déjà, comme celle d'une page, est refusée.
 
 ## Apparence
 
 Éléments graphiques de l'administration (logo, icône, et leurs versions monochromes) et personnalisation des pages d'authentification (image et couleur d'arrière-plan, en mode clair et sombre).
 
+## Traduction
+
+Avec une clé d'API Google Translate ou DeepL, un bouton traduit les champs multilingues. Google est utilisé si les deux clés sont renseignées.
+
+## E-mails
+
+Tant que le serveur d'envoi n'est pas réglé, aucun e-mail ne part : ni les liens de mot de passe, ni les codes de connexion. Le tableau de bord le rappelle.
+
+Renseignez les informations SMTP données par votre hébergeur ou votre service d'envoi, puis l'adresse qui recevra l'e-mail d'essai. **Essayer et enregistrer** envoie d'abord cet e-mail, puis demande votre mot de passe. Si l'essai échoue, rien n'est enregistré et la raison s'affiche.
+
 ## Actions globales
 
-- **Exporter** télécharge une copie de vos réglages actuels.
-- **Importer** restaure des réglages depuis un fichier exporté précédemment.
-- **Restaurer** revient aux valeurs par défaut.
+- **Exporter** télécharge une copie de vos réglages actuels, sans les clés d'API de traduction.
+- **Importer** remplit les réglages depuis un fichier exporté précédemment. Vérifiez-les, puis enregistrez.
+- **Restaurer** revient aux valeurs par défaut : les logos, les couleurs, les clés d'API de traduction et l'adresse de l'administration sont effacés.
 - **Enregistrer** applique les modifications en cours.
 
 ::: tip

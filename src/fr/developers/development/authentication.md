@@ -35,7 +35,7 @@ Pour que le cookie de session fonctionne en cross-origin (SPA sur un domaine, AP
 | `POST` | `/auth/send-password-link` | Envoi d'un lien de réinitialisation de mot de passe. Répond toujours de la même façon, que l'adresse ait un compte ou non. | Public |
 | `POST` | `/auth/reset-password` | Réinitialisation via le lien reçu ; déconnecte l'utilisateur partout. | Public |
 | `POST` | `/auth/edit-password` | Changement de mot de passe (`currentPassword` requis) ; déconnecte les autres sessions et tokens de l'utilisateur. | Authentifié |
-| `POST` | `/auth/edit-email` | Changement d'email (`currentPassword` requis) — réinitialise la vérification, envoie un lien de réinitialisation à la nouvelle adresse et un avertissement à l'ancienne. | Authentifié |
+| `POST` | `/auth/edit-email` | Changement d'email (`currentPassword` requis) — réinitialise la vérification, envoie un lien de vérification à la nouvelle adresse et un avertissement à l'ancienne. | Authentifié |
 | `POST` | `/auth/edit-username` | Changement d'identifiant. | Authentifié |
 | `GET` | `/auth/send-verification-email` | Renvoi de l'email de vérification. | Authentifié |
 | `GET` | `/auth/verify-email/{id}/{hash}` | Validation du lien de vérification : les paramètres `expires` et `signature` du lien reçu sont requis. | Authentifié |
@@ -49,6 +49,12 @@ Pour que le cookie de session fonctionne en cross-origin (SPA sur un domaine, AP
 Le paramètre `guard` accepté par `/auth/login` et `/auth/register` ne peut valoir que `web` ou `admin`, les deux guards définis dans `config/auth.php`.
 
 `account_status` est toujours calculé côté serveur et ne peut pas être envoyé par le client : le tout premier compte est activé, tous les suivants sont créés désactivés jusqu'à ce qu'un administrateur les active. C'est valable pour toutes les voies d'inscription (email, Google, Apple, téléphone).
+
+### Liens des e-mails
+
+Les liens de réinitialisation et de vérification ouvrent l'interface d'administration pour les comptes qui gèrent le site, et le site pour les autres. Si l'interface a son propre domaine, indiquez-le dans `.env` avec `ADMIN_URL`. Pour choisir d'autres adresses, utilisez `ResetPassword::createUrlUsing()` et `VerifyEmail::createUrlUsing()` de Laravel dans `AppServiceProvider`.
+
+Un site sans page `auth/AddNewPassword` ou `auth/VerifyEmail` affiche une page simple fournie par Creopse.
 
 ## Inscription
 

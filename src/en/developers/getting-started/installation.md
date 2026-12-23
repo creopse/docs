@@ -106,7 +106,8 @@ http://your-domain/creopse/
 The wizard will guide you through configuring:
 
 - The server URL.
-- The database connection.
+- The database connection. A database that already holds a Creopse site is used without being changed; that of another application is refused.
+- The mail server (SMTP). This step is optional: it can also be set later in [Settings → Emails](../../users/sections/settings#emails).
 - The administrator account.
 
 Once configuration is complete, the `install.lock` file is deleted automatically.

@@ -4,20 +4,34 @@ layout: doc
 
 # Settings
 
-Configure your site's general options, organized into four tabs: **General**, **Appearance**, **Content**, and **Translation**.
+Configure your site's general options, organized into tabs: **General**, **Appearance**, **Content**, **Translation**, **Security** and **Emails**. A plugin that has settings adds its own tab.
 
 ![Settings](/images/screenshots/en/light/settings.png#light-only)
 ![Settings](/images/screenshots/en/dark/settings.png#dark-only)
+
+## General
+
+Who can register, and the address of the panel. When you change this address, the panel opens again at the new one. An address that the site already uses, such as the one of a page, is refused.
 
 ## Appearance
 
 Graphic elements of the administration (logo, icon, and their monochrome versions) and customization of the authentication pages (background image and color, for both light and dark mode).
 
+## Translation
+
+With a Google Translate or DeepL API key, a button translates the multilingual fields. Google is used when both keys are set.
+
+## Emails
+
+Until the mail server is set, no email leaves: neither the password links nor the sign-in codes. The dashboard reminds you of it.
+
+Fill in the SMTP details given by your host or your sending service, then the address that will receive the test email. **Test and save** sends this email first, then asks for your password. If the test fails, nothing is saved and the reason is shown.
+
 ## Global actions
 
-- **Export** downloads a copy of your current settings.
-- **Import** restores settings from a previously exported file.
-- **Restore** reverts to the default values.
+- **Export** downloads a copy of your current settings, without the translation API keys.
+- **Import** fills in the settings from a previously exported file. Check them, then save.
+- **Restore** reverts to the default values: the logos, the colors, the translation API keys and the address of the panel are erased.
 - **Save** applies the current changes.
 
 ::: tip

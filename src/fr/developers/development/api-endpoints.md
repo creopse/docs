@@ -174,9 +174,10 @@ Voir [Authentification](./authentication#roles-et-permissions) pour le détail d
 | --- | --- | --- |
 | `GET` | `/media-files`, `/media-files/{mediaFile}`, `/media-files/search/{query?}`, `/media-files/list/months` | `view-media`, `upload-media`, `delete-media`, ou une permission d'édition de contenu ou d'actualités |
 | `POST` | `/media-files/list`, `/media-files/paths/list` | idem |
+| `GET` | `/media-files/upload/limits` — taille maximale en octets et extensions refusées | `upload-media` |
 | `POST` | `/media-files/upload`, `/media-files/replace/{mediaFile}` | `upload-media` |
 | `POST` | `/media-files/delete` | `delete-media` |
-| `DELETE` | `/media-files/{mediaFile}` (+ `force`, `force/all`) | `delete-media` |
+| `DELETE` | `/media-files/{mediaFile}` (+ `force`, réservé aux fichiers de la corbeille, et `force/all`) | `delete-media` |
 | `PUT` | `/media-files/restore/{mediaFile}` | `delete-media` |
 
 Aucune route de la médiathèque n'est publique, contrairement aux autres ressources de contenu. Les éditeurs de contenu et d'actualités peuvent la consulter, car leurs éditeurs intègrent le sélecteur de médias.
@@ -225,8 +226,10 @@ Voir [Développement de plugins](../plugins-development/basics#lister-installer-
 | `GET` | `/translations/{locale}` | Chaînes de traduction de l'interface pour une langue donnée. | Public |
 | `GET` | `/app-settings/public` | Sous-ensemble de réglages autorisé (allowlist) — suffisant pour afficher le branding sur les pages d'authentification avant l'ouverture d'une session. | Public |
 | `GET` | `/app-information` | [Informations de base](../admin-panel/content-management/platform-identity) — aucun secret, tout l'index est donc public. | Public |
-| `GET` | `/app-settings` | Réglages complets. Les clés d'API de traduction ne sont renvoyées qu'aux éditeurs de contenu, d'actualités et de réglages. | Authentifié |
-| `PUT` | `/app-settings` | | `manage-app-settings` |
+| `GET` | `/app-settings` | Réglages complets. Les clés d'API de traduction ne sont renvoyées qu'à ceux qui gèrent les paramètres ; les autres rédacteurs lisent `translation.available`. | Authentifié |
+| `PUT` | `/app-settings` | Vérifie toutes les valeurs avant d'en enregistrer une, et répond 422 avec les erreurs par réglage. | `manage-app-settings` |
+| `POST` | `/translate` | Traduit `text` dans la langue `target` avec le service réglé dans l'administration. Répond 503 avec un code `translation/…` en cas d'échec. | Éditeurs de contenu, d'actualités ou de réglages |
+| `GET`, `POST` | `/bug-reports` | Dit si un rapport peut partir, et l'envoie (`content`, `version`) à `CREOPSE_BUG_REPORT_EMAIL`. | `view-about` |
 | `PUT` | `/app-information` | Modifiées depuis l'écran Contenu de l'administration. | `manage-content` |
 
 ::: tip

@@ -23,16 +23,21 @@ What waits for an action or to be read, with a link to each content:
 
 Everyone sees only what they can manage. When there is nothing to follow, a line says that everything is up to date.
 
-## Getting started
-
-A block of shortcuts to the most useful actions when starting out: page sections, content models, content permalinks, and administration settings.
-
 ## Site identity
 
 A summary of your site (name, phone, email, address, postal code) with an **Edit** button leading directly to [Content Management](./content-management).
 
 ## Statistics
 
-- **Players** — number of administrators and other users with access to the administration.
+- **Accounts** — number of administrators and site members.
 - **News** — number of articles, categories, tags, and comments.
-- **Website Visits** — total number of visits and their geographic distribution on a world map.
+
+## Website visits
+
+The visits of the last 30 days, day by day, how they changed from the 30 days before, and the top countries. Hover over the curve to read the figure of a day. The visits of those who manage the site are not counted.
+
+## Getting started
+
+A block of shortcuts to the most useful actions when starting out: page sections, content models, content permalinks, and administration settings.
+
+It shows at the top of a site that is still empty, then at the bottom of the page.

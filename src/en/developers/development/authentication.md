@@ -35,7 +35,7 @@ For the session cookie to work cross-origin (SPA on one domain, API on another),
 | `POST` | `/auth/send-password-link` | Sends a password reset link. Always answers the same way, whether or not the address has an account. | Public |
 | `POST` | `/auth/reset-password` | Resets the password using the received link, and signs the user out everywhere. | Public |
 | `POST` | `/auth/edit-password` | Changes the password (`currentPassword` required), and signs out the user's other sessions and tokens. | Authenticated |
-| `POST` | `/auth/edit-email` | Changes the email (`currentPassword` required) — resets verification, sends a reset link to the new address and a notice to the previous one. | Authenticated |
+| `POST` | `/auth/edit-email` | Changes the email (`currentPassword` required) — resets verification, sends a verification link to the new address and a notice to the previous one. | Authenticated |
 | `POST` | `/auth/edit-username` | Changes the username. | Authenticated |
 | `GET` | `/auth/send-verification-email` | Resends the verification email. | Authenticated |
 | `GET` | `/auth/verify-email/{id}/{hash}` | Validates the verification link: the `expires` and `signature` of the received link are required. | Authenticated |
@@ -49,6 +49,12 @@ For the session cookie to work cross-origin (SPA on one domain, API on another),
 The `guard` parameter accepted by `/auth/login` and `/auth/register` can only be `web` or `admin`, the two guards defined in `config/auth.php`.
 
 `account_status` is always computed server-side and cannot be sent by the client: the very first account is enabled, every later one is created disabled until an administrator enables it. This applies to every registration path (email, Google, Apple, phone).
+
+### Links of the e-mails
+
+The links to reset a password and to verify an address open the administration interface for the accounts that manage the site, and the site for the others. If the interface has its own domain, set it in `.env` with `ADMIN_URL`. To choose other addresses, use `ResetPassword::createUrlUsing()` and `VerifyEmail::createUrlUsing()` of Laravel in `AppServiceProvider`.
+
+A site without an `auth/AddNewPassword` or `auth/VerifyEmail` page shows a simple page provided by Creopse.
 
 ## Registration
 
