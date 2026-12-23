@@ -174,9 +174,10 @@ See [Authentication](./authentication#roles-and-permissions) for guards and name
 | --- | --- | --- |
 | `GET` | `/media-files`, `/media-files/{mediaFile}`, `/media-files/search/{query?}`, `/media-files/list/months` | `view-media`, `upload-media`, `delete-media`, or a content/news editing permission |
 | `POST` | `/media-files/list`, `/media-files/paths/list` | same as above |
+| `GET` | `/media-files/upload/limits` — maximum size in bytes and refused extensions | `upload-media` |
 | `POST` | `/media-files/upload`, `/media-files/replace/{mediaFile}` | `upload-media` |
 | `POST` | `/media-files/delete` | `delete-media` |
-| `DELETE` | `/media-files/{mediaFile}` (+ `force`, `force/all`) | `delete-media` |
+| `DELETE` | `/media-files/{mediaFile}` (+ `force`, only for files in the trash, and `force/all`) | `delete-media` |
 | `PUT` | `/media-files/restore/{mediaFile}` | `delete-media` |
 
 No media library route is public, unlike the other content resources. Content and news editors can read the library because their editors embed the media picker.
