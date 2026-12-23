@@ -226,8 +226,10 @@ See [Plugin Development](../plugins-development/basics#listing-installing-and-ma
 | `GET` | `/translations/{locale}` | Interface translation strings for a given language. | Public |
 | `GET` | `/app-settings/public` | Allowlisted subset of settings — enough to render branding on auth pages before a session exists. | Public |
 | `GET` | `/app-information` | [Platform identity](../admin-panel/content-management/platform-identity) — no secrets, so the whole index is public. | Public |
-| `GET` | `/app-settings` | Full settings. The translation API keys are only returned to content, news, and settings editors. | Authenticated |
-| `PUT` | `/app-settings` | | `manage-app-settings` |
+| `GET` | `/app-settings` | Full settings. The translation API keys are only returned to those who manage the settings; the others who write texts read `translation.available`. | Authenticated |
+| `PUT` | `/app-settings` | Checks every value before saving any, and answers 422 with the errors by setting. | `manage-app-settings` |
+| `POST` | `/translate` | Translates `text` into the language `target` with the service set in the panel. Answers 503 with a `translation/…` code when it fails. | Editors of content, news, or settings |
+| `GET`, `POST` | `/bug-reports` | Whether a report can leave, and its sending (`content`, `version`) to `CREOPSE_BUG_REPORT_EMAIL`. | `view-about` |
 | `PUT` | `/app-information` | Edited from the admin's Content screen. | `manage-content` |
 
 ::: tip
