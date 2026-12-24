@@ -3,3 +3,7 @@
 ## About Creopse
 
 Welcome to the **Creopse** documentation! This guide will help you get started with Creopse, a hybrid Content Management System (CMS).
+
+## Licence
+
+This documentation is free to read, and its code examples free to use. See [LICENSE.md](LICENSE.md).
