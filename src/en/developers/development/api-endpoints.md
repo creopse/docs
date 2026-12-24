@@ -205,14 +205,16 @@ Power the admin panel's [Overview](../admin-panel/content-management/getting-sta
 
 ## Plugins
 
-See [Plugin Development](../plugins-development/basics#listing-installing-and-managing-plugins) for the full lifecycle.
+See [Plugin Development](../plugins-development/reference#managing-the-plugins-of-a-site) for the full lifecycle.
 
 | Method | Route | Access |
 | --- | --- | --- |
 | `GET` | `/plugins`, `/plugins/{id}` | `manage-plugins` |
 | `POST` | `/plugins/install` | `manage-plugins` |
 | `PUT` | `/plugins/{id}/update`, `/plugins/{id}/enable`, `/plugins/{id}/disable` | `manage-plugins` |
-| `DELETE` | `/plugins/{id}/uninstall` | `manage-plugins` |
+| `DELETE` | `/plugins/{id}/uninstall` (`?keep_data=1` to leave its data) | `manage-plugins` |
+| `GET` | `/plugins/active` | Any signed-in account, for the pages it may open |
+| `GET`, `PUT` | `/plugins/{id}/settings` | `manage-app-settings`, or the permission in the plugin's `plugin.json` |
 
 ## Miscellaneous
 

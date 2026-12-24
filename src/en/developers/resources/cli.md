@@ -271,6 +271,27 @@ creopse media purge --force
 
 ---
 
+### `creopse plugin` (alias `plg`)
+
+Writes a new plugin, and manages those of a site. See [Create a plugin](../plugins-development/basics).
+
+```bash
+creopse plugin create                        # asks for what it needs
+creopse plugin create acme/shop --panel vue
+```
+
+**Options of `create`:**
+
+- `-p, --panel <framework>` – `vue`, `react`, or `none` when it adds no page to the admin panel.
+- `-t, --title <title>` – Its name, as the panel shows it.
+- `-f, --folder <folder>` – Where to write it.
+- `--template <folder>` – Use a copy of the template on this computer.
+- `--no-link` – Do not link it to the site.
+
+The others do the same as the [`plugin:*` commands](../plugins-development/reference#managing-the-plugins-of-a-site) of Artisan: `list`, `install`, `update`, `enable`, `disable`, `uninstall`, `link`, and `make-model`, `make-controller`, `make-migration`, `make-event`, `make-listener`, `make-job`, `make-request`, `make-seeder`.
+
+---
+
 ### `creopse base-info` (alias `info`)
 
 Manages the platform's base information (name, contact details, social networks...) consumed via `getAppInformationValue()` — see [Utilities](../development/utilities).

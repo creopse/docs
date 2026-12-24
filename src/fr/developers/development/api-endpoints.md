@@ -205,14 +205,16 @@ Alimentent la [Vue d'ensemble](../admin-panel/content-management/getting-started
 
 ## Plugins
 
-Voir [Développement de plugins](../plugins-development/basics#lister-installer-et-gerer-les-plugins) pour le détail du cycle de vie.
+Voir [Développement de plugins](../plugins-development/reference#gerer-les-plugins-d-un-site) pour le détail du cycle de vie.
 
 | Méthode | Route | Accès |
 | --- | --- | --- |
 | `GET` | `/plugins`, `/plugins/{id}` | `manage-plugins` |
 | `POST` | `/plugins/install` | `manage-plugins` |
 | `PUT` | `/plugins/{id}/update`, `/plugins/{id}/enable`, `/plugins/{id}/disable` | `manage-plugins` |
-| `DELETE` | `/plugins/{id}/uninstall` | `manage-plugins` |
+| `DELETE` | `/plugins/{id}/uninstall` (`?keep_data=1` pour laisser ses données) | `manage-plugins` |
+| `GET` | `/plugins/active` | Tout compte connecté, pour les pages qu'il peut ouvrir |
+| `GET`, `PUT` | `/plugins/{id}/settings` | `manage-app-settings`, ou la permission du `plugin.json` du plugin |
 
 ## Divers
 

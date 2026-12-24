@@ -16,12 +16,20 @@ Le bouton **Téléverser une extension** ouvre une fenêtre où glisser-déposer
 ![Téléversement d'extensions](/images/screenshots/fr/light/plugins-upload.png#light-only)
 ![Téléversement d'extensions](/images/screenshots/fr/dark/plugins-upload.png#dark-only)
 
+## Désinstaller une extension
+
+La fenêtre de confirmation propose une case, **Garder ses données, pour une prochaine installation**. Sans elle, ce que l'extension a enregistré est effacé définitivement.
+
+## Ses réglages
+
+Une extension qui a des réglages ajoute un onglet à la page **Paramètres**. Une clé ou un mot de passe enregistré là n'est plus jamais affiché : laissez le champ vide pour le garder, ou utilisez **Retirer**.
+
 ::: warning
 N'installez que des extensions provenant d'une source de confiance — un plugin a accès au site une fois installé.
 :::
 
 ::: tip Pour les développeurs
-Ce que vous téléversez ici est un plugin déjà empaqueté. Pour développer un plugin (classes Laravel générées à l'intérieur du paquet), voir [Développement de plugins](../plugins-development/basics).
+Ce que vous téléversez ici est un plugin déjà empaqueté. Pour en écrire un, voir [Créer un plugin](../plugins-development/basics).
 :::
 
 ::: tip Voir aussi

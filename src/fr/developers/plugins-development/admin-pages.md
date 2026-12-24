@@ -2,45 +2,54 @@
 layout: doc
 ---
 
-# Pages d'administration
+# Pages d'administration d'un plugin
 
-Un plugin peut ajouter des pages à l'administration, un bloc au tableau de bord et un onglet aux paramètres. Ils s'écrivent en **Vue** ou en **React**, dans un projet séparé de la partie Laravel :
+Un plugin peut ajouter des pages à l'administration, un bloc au tableau de bord et un écran aux paramètres. Ils s'écrivent en **Vue** ou en **React**, dans son dossier `panel/`. Un plugin Vue et un plugin React cohabitent dans la même administration.
 
-- [plugin-vue-template](https://github.com/creopse/plugin-vue-template)
-- [plugin-react-template](https://github.com/creopse/plugin-react-template)
-
-Le build produit des modules JavaScript natifs, que l'administration importe directement. Un plugin en Vue et un autre en React cohabitent dans la même administration.
+`creopse plugin create` met tout cela en place : voir le [guide](./basics).
 
 ## Déclarer les pages
 
-Tout part de `manifest.jsonc`. Il n'y a rien à changer dans `vite.config.ts` pour ajouter une page.
+Tout est dans `plugin.json`. Il n'y a rien à changer dans `vite.config.ts` pour ajouter une page.
 
-```jsonc
+```json
 {
-  "id": "vendor/plugin-name", // Le même que dans le plugin.json de la partie Laravel
+  "navIcon": "carbon:notebook",
+  "indexPageName": "Notes",
   "pages": [
     {
-      "name": "Home",
-      "path": "/home",
-      "title": { "en": "Home", "fr": "Accueil" },
-      "module": "./src/pages/Home.vue",
-      "icon": "carbon:home"
+      "name": "Notes",
+      "path": "/notes",
+      "title": { "en": "Notices", "fr": "Annonces" },
+      "icon": "carbon:notebook",
+      "permission": "acme-board.manage",
+      "module": "./panel/pages/Notes.vue"
     }
   ],
-  "navIcon": "carbon:3d-mpr-toggle",
-  "indexPageName": "Home",
-  "dashboard": { "module": "./src/components/Dashboard.vue" },
-  "settings": { "module": "./src/components/Settings.vue" },
-  "development": { "host": "localhost", "port": 2161, "ssl": false }
+  "dashboard": { "module": "./panel/components/Dashboard.vue" }
 }
 ```
 
-`src/setup.ts` exporte `initPlugin(core)`, appelée une fois à l'ouverture de l'administration. C'est là que le plugin enregistre ses textes :
+`module` est le fichier du composant. La page est à l'adresse `/acme-board/notes` de l'administration, et dans son menu pour ceux qui ont la `permission`.
+
+`panel/setup.ts` est facultatif. Son `initPlugin(core)` s'exécute une fois, à l'ouverture de l'administration. C'est là que le plugin enregistre ses textes :
 
 ```ts
 export function initPlugin({ i18n }: CoreBridge) {
   i18n.register({ fr, en })
 }
+```
+
+Après un changement dans `plugin.json`, rechargez l'administration.
+
+## Un bloc et un écran de réglages
+
+`dashboard.module` est un composant affiché dans le tableau de bord, sous le nom du plugin.
+
+Pour ses réglages, voyez d'abord les [champs](./reference#reglages) que Creopse dessine lui-même. S'ils ne suffisent pas, `settings.module` affiche un composant à vous dans l'onglet du plugin, sous les champs s'il y en a :
+
+```json
+{ "settings": { "fields": [], "module": "./panel/components/Settings.vue" } }
 ```
 
 ## Utiliser l'administration
@@ -51,9 +60,13 @@ export function initPlugin({ i18n }: CoreBridge) {
 import { useCoreBridge } from '@creopse/bridge/vue' // ou /react
 
 const { api, i18n, router, helpers, stores, sharedData } = useCoreBridge()
+
+const { success, result, error } = await api.request({ url: '/acme/board/notes' })
 ```
 
-Les textes d'un plugin n'appartiennent qu'à lui : une clé qui existe aussi dans l'administration ou dans un autre plugin ne pose pas de problème.
+`api` appelle les routes de `routes/api.php` avec la session de l'administration. Les textes d'un plugin n'appartiennent qu'à lui : une clé qui existe aussi dans l'administration ou dans un autre plugin ne pose pas de problème.
+
+`PageLayout`, du même paquet, donne à une page le titre et le bouton de retour de celles de l'administration.
 
 ## Bibliothèques
 
@@ -71,31 +84,27 @@ Le build note les versions avec lesquelles il a été fait. Si l'administration 
 
 Écrivez du CSS ou des classes UnoCSS librement : le build les limite à vos pages et blocs, et aux fenêtres et menus qu'ils ouvrent. Ils ne changent rien au reste de l'administration.
 
+Pour le thème sombre, écrivez des classes `dark:`, ou `.dark .card` en CSS : elles suivent celui de l'administration.
+
 ## Développer
 
-Une page de plugin s'affiche dans l'administration, pas toute seule. Une seule fois, sur un site local :
+Une page de plugin s'affiche dans l'administration, pas toute seule. `creopse plugin create` relie le plugin à votre site. Pour un plugin obtenu autrement, depuis le dossier du site :
 
-1. Reliez la partie Laravel au site, puis lancez ses migrations si elle en a :
+```bash
+php artisan plugin:link /chemin/vers/le/plugin
+```
 
-   ```bash
-   ln -s /chemin/vers/plugin-laravel /chemin/vers/site/storage/plugins/vendor-plugin-name
-   ```
+Puis `pnpm dev`, dans le dossier du plugin : l'administration prend les pages sur ce serveur, et vos modifications s'affichent aussitôt. Quand il est arrêté, elle affiche le dernier `pnpm build`.
 
-2. Activez le plugin dans la page **Extensions** de l'administration.
+Le serveur prend le port suivant quand le sien est occupé. Pour choisir :
 
-Lancez ensuite `pnpm dev` dans le projet des pages : l'administration les prend sur ce serveur, et vos modifications s'affichent aussitôt. L'adresse est le champ `frontend_dev_url` du `plugin.json`.
+```ts
+CreopseVuePlugin({ development: { host: 'localhost', port: 2161, ssl: false } })
+```
 
 ::: warning HTTPS
-Safari refuse qu'un site en HTTPS charge un serveur en HTTP, même local. Mettez alors `ssl` à `true` dans `manifest.jsonc`, `https://` dans `frontend_dev_url`, et ouvrez une fois l'adresse du serveur pour accepter son certificat.
+Safari refuse qu'un site en HTTPS charge un serveur en HTTP, même local. Mettez alors `ssl` à `true`, et ouvrez une fois l'adresse du serveur pour accepter son certificat.
 :::
-
-## Distribuer
-
-1. `pnpm build` dans le projet des pages.
-2. Remplacez le dossier `frontend/` de la partie Laravel par celui qui vient d'être produit.
-3. `composer build` : le `.zip` est dans `dist/`.
-
-Il s'installe depuis la page [Extensions](../admin-panel/plugins).
 
 ## Quand une page ne s'affiche pas
 

@@ -2,118 +2,162 @@
 layout: doc
 ---
 
-# Basics
+# Create a plugin
 
-A Creopse plugin encapsulates additional functionality (Laravel classes, routes, migrations, configuration, optionally a frontend part) in an isolated, independently installable way, without touching the core of the host application.
+A plugin adds something to a Creopse site without touching Creopse: pages in the admin panel, public pages, tables, commands, reactions to what happens on the site. It is written in PHP with Laravel, and in Vue or React for its part in the admin panel.
 
-::: tip Start from a template
-Do not start from an empty folder: [plugin-laravel-template](https://github.com/creopse/plugin-laravel-template) has the structure described below, its tests, and the script that makes the `.zip`. To add pages to the admin panel, see [Admin pages](./admin-pages). The `plugin:make-*` commands (see further down) generate classes **inside** an already-existing plugin.
-:::
+This guide goes from an empty folder to a plugin installed on a site: a **notice board**, whose notices are written in the admin panel and read by everyone at `/notices`. The [reference](./reference) lists everything a plugin can do.
 
-## Structure of a plugin
+## What you need
 
-A plugin lives in `storage/plugins/{vendor}-{name}/` on the host application, and must contain at least a `plugin.json` file at its root:
+- a local site with Creopse 0.4 or later, and its database;
+- PHP 8.3 and Composer;
+- Node.js 20 or later and pnpm, for the pages in the admin panel;
+- the [Creopse CLI](../resources/cli): `npm install -g @creopse/cli`.
 
-```json
-{
-  "id": "vendor/plugin-name",
-  "version": "1.0.0",
-  "plugin": "Vendor\\PluginName\\PluginNamePlugin",
-  "autoload": {
-    "psr-4": {
-      "Vendor\\PluginName\\": "src/"
-    }
-  }
-}
-```
+## 1. Create it
 
-- **`id`**, **`version`**, **`plugin`** are required — their absence throws an exception at load time.
-- **`plugin`** is the fully qualified class name that acts as the entry point (see [The `PluginInterface` contract](#the-plugininterface-contract) below).
-- **`autoload.psr-4`** declares the namespace → plugin folder mapping; it's dynamically registered on the host application's Composer autoloader at load time — no separate `composer.json` is needed at the plugin level.
-- A plugin can bundle its own third-party dependencies in a local `vendor/` (typically sealed with [PHP-Scoper](https://github.com/humbug/php-scoper) to avoid version conflicts with the host); if present, its `vendor/autoload.php` is loaded automatically.
-- A plugin can also bundle a frontend part, deployed to `public/creopse/plugins/{id}/` on install — this integrates with the admin interface, not the public site's rendering (which stays driven by the template's [sections and widgets](../development/sections-widgets)). An optional `frontend_dev_url` field in the manifest lets it point to a frontend dev server while the plugin is being built.
-
-## The `PluginInterface` contract
-
-The class declared in `plugin` must implement `Creopse\Creopse\Contracts\PluginInterface`:
-
-```php
-interface PluginInterface
-{
-    public function getId(): string;
-
-    public function getVersion(): string;
-
-    // Other plugins it needs: ['vendor/other-plugin' => '^1.2'].
-    // The `dependencies` of plugin.json do the same.
-    public function getDependencies(): array;
-
-    // Main entry point, called by the plugin manager.
-    public function boot(PluginManager $manager): void;
-}
-```
-
-## What you can do inside `boot()`
-
-The `PluginManager` received as a parameter exposes the following methods to integrate with the host application:
-
-| Method | Role |
-| --- | --- |
-| `registerRoutes(string $path)` | Registers a route file (`api` group), once the application has booted. They share the request limit of the Creopse API, and those behind `auth` refuse a disabled account. |
-| `registerMigrations(string $path)` | Adds a migrations folder specific to the plugin. |
-| `registerConfig(string $key, string $path)` | Merges a plugin config file into the application's config. |
-| `addHook(string $event, callable $callback)` | Listens to an application event (`Event::listen`). |
-| `registerPermissions(array $permissions)` | Declares the plugin's own named permissions (`[['name' => 'vendor.some-permission', 'display_name' => ..., 'description' => ...]]`), synced into the same table as the core's permissions once the application has booted. A route can then be protected with the standard `permission:vendor.some-permission` middleware, and the permission appears in `GET /permissions` and the admin interface's Roles screen next to the core ones. Uninstalling the plugin removes the permissions it brought. |
-
-## Versions and dependencies
-
-```json
-{
-  "dependencies": { "vendor/other-plugin": "^1.2" },
-  "extra": { "min-core-version": "0.4.0" }
-}
-```
-
-- **`extra.min-core-version`** — a site with an older Creopse refuses to install, update or enable the plugin.
-- **`dependencies`** — [Composer constraints](https://getcomposer.org/doc/articles/versions.md). The plugin can only be enabled once those it needs run in a version that suits it, and they start before it. While it is active, they cannot be disabled, uninstalled, or updated to a version that does not suit it.
-
-## When a plugin fails
-
-A plugin that breaks while it starts does not take the site down:
-
-- an **exception**, in `boot()` or in a routes file, leaves the plugin out of the request;
-- after an error PHP **cannot recover from** (a method missing from a class, for example), one request is lost and the plugin is disabled. This also happens while you develop: fix the error, then enable it again.
-
-The **Plugins** screen gives the reason in both cases. What the plugin does later, in its controllers or its listeners, is not covered.
-
-## Generating classes inside a plugin
-
-Once the folder and `plugin.json` are in place, a family of Artisan commands generates common classes **inside the targeted plugin** (the folder must already exist):
-
-| Command | Generates into | Type |
-| --- | --- | --- |
-| `plugin:make-model {plugin} {Name} [--migration]` | `src/Models` | Eloquent model (`--migration` also creates the associated migration) |
-| `plugin:make-controller {plugin} {Name} [--resource]` | `src/Http/Controllers` | Controller (`--resource` for an API resource controller) |
-| `plugin:make-request {plugin} {Name}` | `src/Http/Requests` | Form request |
-| `plugin:make-event {plugin} {Name}` | `src/Events` | Event |
-| `plugin:make-listener {plugin} {Name} [--event=] [--queued]` | `src/Listeners` | Listener |
-| `plugin:make-job {plugin} {Name} [--sync]` | `src/Jobs` | Job (queued by default, `--sync` for a synchronous job) |
-| `plugin:make-seeder {plugin} {Name}` | `database/seeders` | Seeder |
-| `plugin:make-migration {plugin} {name} [--create=table]` | `database/migrations` | Migration |
+From the folder of the site:
 
 ```bash
-php artisan plugin:make-model vendor/plugin-name Post --migration
-php artisan plugin:make-controller vendor/plugin-name PostController --resource
-php artisan plugin:make-event vendor/plugin-name PostPublished
+creopse plugin create acme/board --panel vue --title "Notice board"
 ```
 
-The target namespace is derived from the `autoload.psr-4` root in `plugin.json`, overridable with `--namespace`.
+`acme` is the name of who makes the plugin, `board` that of the plugin. `--panel` takes `vue`, `react`, or `none` for a plugin that adds nothing to the admin panel.
 
-## Listing, installing, and managing plugins
+The plugin is written next to the site, in `../board`, then **linked**: the site uses it from there, and you never copy anything. Then:
 
-The full lifecycle (install, update, enable/disable, uninstall) goes through the [API](../development/api-endpoints#plugins) and the [admin interface](../admin-panel/plugins), not Artisan commands:
+```bash
+cd ../board
+pnpm install
+pnpm dev
+```
 
-- **Install** — a `.zip` containing `plugin.json`, a `backend/` folder (→ `storage/plugins/{id}/`) and/or `frontend/` (→ `public/creopse/plugins/{id}/`). PHP files with a syntax error are refused first. The plugin's migrations run automatically; on failure, they are undone and the deployed folders are removed. An installed plugin is **not** enabled automatically.
-- **Update** — same flow. The new folders take the place of the former ones; if anything fails, the migrations of the update are undone and the former version comes back. A disabled plugin stays disabled.
-- **Enable/disable** — flips a simple flag, no files touched. The plugin is tried first when it is enabled. A route cache (`php artisan route:cache`) is cleared: write it again afterwards.
-- **Uninstall** — rolls back the plugin's migrations, then deletes its permissions and its folders.
+Open the admin panel: **Notice board** is in the menu. The plugin starts as an example that runs, a list of notes. They will be our notices.
+
+`pnpm dev` stays open while you write. What you change in `panel/` shows at once.
+
+## 2. Look around
+
+```text
+plugin.json                    its name, its version, its pages, its settings
+src/BoardPlugin.php            where it starts
+src/Models, src/Http           the notes and their routes
+routes/api.php                 the addresses that the panel calls
+database/migrations            its table
+lang/                          its texts, for the server
+panel/pages/Notes.vue          its page in the admin panel
+panel/components/Dashboard.vue its block in the dashboard
+panel/texts                    its texts, for the panel
+tests/                         its tests
+```
+
+These folders are found by themselves. `src/BoardPlugin.php` only holds what has no file of its own: a permission, a reaction to published articles, results in the search.
+
+## 3. Add a public page
+
+The routes of `routes/web.php` are pages of the site. Create the file:
+
+```php
+<?php
+
+use Acme\Board\Models\Note;
+use Creopse\Creopse\PluginManager;
+use Illuminate\Support\Facades\Route;
+
+Route::get('notices', fn (PluginManager $manager) => view('acme-board::notices', [
+    'title' => $manager->setting('acme/board', 'pageTitle'),
+    'notices' => Note::latest('id')->limit(20)->get(),
+]))->name('acme-board.notices');
+```
+
+Its view goes in `resources/views/notices.blade.php`. The views of a plugin are called by its name, here `acme-board::`:
+
+```blade
+<!DOCTYPE html>
+<html lang="{{ app()->getLocale() }}">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width">
+    <title>{{ $title }}</title>
+</head>
+<body>
+    <h1>{{ $title }}</h1>
+    <ul>
+        @foreach ($notices as $notice)
+            <li>{{ $notice->text }}</li>
+        @endforeach
+    </ul>
+</body>
+</html>
+```
+
+## 4. Add a setting
+
+The title of the page is for the owner of the site to choose. In `plugin.json`, add a field to `settings.fields`:
+
+```json
+{
+  "key": "pageTitle",
+  "label": { "en": "Title of the page", "fr": "Titre de la page" },
+  "required": true,
+  "default": "Notices",
+  "rules": "max:60"
+}
+```
+
+That is all. Reload the admin panel: the field is in **Settings → Notice board**. Creopse draws it, checks it and stores it.
+
+Write a notice in the panel, then open `/notices` on the site.
+
+## 5. Test it
+
+The tests run the plugin in a Creopse of their own, never on your site. Add this one to `tests/BoardPluginTest.php`:
+
+```php
+public function test_everyone_reads_the_notices(): void
+{
+    Note::create(['text' => 'Closed on <Monday>']);
+    $this->app->make(PluginSettings::class)->save('acme/board', ['pageTitle' => 'What is new']);
+
+    $this->get('/notices')->assertOk()->assertSee('What is new')->assertSee('Closed on <Monday>');
+}
+```
+
+```bash
+composer setup   # once: installs this Creopse
+composer test
+pnpm test        # the pages of the panel
+```
+
+## 6. Package it
+
+```bash
+composer package
+```
+
+This checks `plugin.json`, builds the panel part, and writes `dist/acme-board-1.0.0.zip`. A mistake in the manifest stops there, with its place:
+
+```text
+✖ plugin.json:
+  - "settings.fields[0].type" must be one of: text, textarea, number, boolean, select, color, email, url, secret.
+```
+
+## 7. Install it on a site
+
+Upload the ZIP in the **[Plugins](../admin-panel/plugins)** page of the panel and enable it, or from the folder of the site:
+
+```bash
+php artisan plugin:install acme-board-1.0.0.zip
+```
+
+For the next version, change `version` in `plugin.json`, run `composer package` again, then use **Update** in the panel or `php artisan plugin:update`. The data stays in place, and new migrations are run.
+
+::: tip On your own site
+The site already uses the plugin from your folder. To try the ZIP there, remove the link first, and keep the notices: `php artisan plugin:uninstall acme/board --keep-data`. Your folder is not touched.
+:::
+
+## Next
+
+- [Admin pages](./admin-pages): what a page can use from the panel, libraries, styles.
+- [Reference](./reference): every field of `plugin.json`, the events, the settings, the commands.

@@ -4,7 +4,7 @@ layout: doc
 
 # Backups
 
-A backup gathers the database and the media of the site in one file. It lets you go back after a mistake, an update or a breakdown.
+A backup gathers the database, the plugins and the media of the site in one file. It lets you go back after a mistake, an update or a breakdown.
 
 This section needs the **Manage backups** permission, which only the super admin has at first: a backup holds all the data of the site.
 
