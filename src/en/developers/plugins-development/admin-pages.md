@@ -68,13 +68,15 @@ const { success, result, error } = await api.request({ url: '/acme/board/notes' 
 
 `PageLayout`, from the same package, gives a page the title and the back button of those of the panel.
 
+`ContentEditor`, from the same package too, is the text editor of the panel, with its media library. It takes and gives HTML: `v-model` in Vue, `value` and `onChange` in React.
+
 ## Libraries
 
 Import them as usual. These are given by the panel, and so are not in your build:
 
 | Vue | React | Both |
 | --- | --- | --- |
-| `vue`, `pinia`, `naive-ui`, `@ckeditor/ckeditor5-vue`, `@creopse/bridge/vue` | `react`, `react-dom`, `zustand`, `@ckeditor/ckeditor5-react`, `@creopse/bridge/react` | `ckeditor5` |
+| `vue`, `pinia`, `naive-ui`, `@creopse/bridge/vue` | `react`, `react-dom`, `zustand`, `@creopse/bridge/react` | `@creopse/bridge/editor` |
 
 Anything else is built into the plugin. To have your own copy of a given library: `CreopseVuePlugin({ ownLibraries: ['naive-ui'] })`.
 

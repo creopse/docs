@@ -68,13 +68,15 @@ const { success, result, error } = await api.request({ url: '/acme/board/notes' 
 
 `PageLayout`, du même paquet, donne à une page le titre et le bouton de retour de celles de l'administration.
 
+`ContentEditor`, du même paquet aussi, est l'éditeur de texte de l'administration, avec sa médiathèque. Il prend et donne du HTML : `v-model` en Vue, `value` et `onChange` en React.
+
 ## Bibliothèques
 
 Importez-les normalement. Celles-ci sont fournies par l'administration, et ne sont donc pas dans votre build :
 
 | Vue | React | Les deux |
 | --- | --- | --- |
-| `vue`, `pinia`, `naive-ui`, `@ckeditor/ckeditor5-vue`, `@creopse/bridge/vue` | `react`, `react-dom`, `zustand`, `@ckeditor/ckeditor5-react`, `@creopse/bridge/react` | `ckeditor5` |
+| `vue`, `pinia`, `naive-ui`, `@creopse/bridge/vue` | `react`, `react-dom`, `zustand`, `@creopse/bridge/react` | `@creopse/bridge/editor` |
 
 Tout le reste est inclus dans le plugin. Pour avoir votre propre copie d'une bibliothèque fournie : `CreopseVuePlugin({ ownLibraries: ['naive-ui'] })`.
 
