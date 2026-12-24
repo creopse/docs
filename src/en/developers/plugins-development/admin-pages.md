@@ -2,45 +2,54 @@
 layout: doc
 ---
 
-# Admin pages
+# Admin pages of a plugin
 
-A plugin can add pages to the admin panel, a block to the dashboard and a tab to the settings. They are written in **Vue** or **React**, in a project of their own, apart from the Laravel part:
+A plugin can add pages to the admin panel, a block to the dashboard and a screen to the settings. They are written in **Vue** or **React**, in its `panel/` folder. A Vue plugin and a React one live together in the same panel.
 
-- [plugin-vue-template](https://github.com/creopse/plugin-vue-template)
-- [plugin-react-template](https://github.com/creopse/plugin-react-template)
-
-The build makes native JavaScript modules, which the panel imports directly. A Vue plugin and a React one live together in the same panel.
+`creopse plugin create` sets all this up: see the [guide](./basics).
 
 ## Declaring the pages
 
-Everything starts from `manifest.jsonc`. There is nothing to change in `vite.config.ts` to add a page.
+Everything is in `plugin.json`. There is nothing to change in `vite.config.ts` to add a page.
 
-```jsonc
+```json
 {
-  "id": "vendor/plugin-name", // The one of the plugin.json of the Laravel part
+  "navIcon": "carbon:notebook",
+  "indexPageName": "Notes",
   "pages": [
     {
-      "name": "Home",
-      "path": "/home",
-      "title": { "en": "Home", "fr": "Accueil" },
-      "module": "./src/pages/Home.vue",
-      "icon": "carbon:home"
+      "name": "Notes",
+      "path": "/notes",
+      "title": { "en": "Notices", "fr": "Annonces" },
+      "icon": "carbon:notebook",
+      "permission": "acme-board.manage",
+      "module": "./panel/pages/Notes.vue"
     }
   ],
-  "navIcon": "carbon:3d-mpr-toggle",
-  "indexPageName": "Home",
-  "dashboard": { "module": "./src/components/Dashboard.vue" },
-  "settings": { "module": "./src/components/Settings.vue" },
-  "development": { "host": "localhost", "port": 2161, "ssl": false }
+  "dashboard": { "module": "./panel/components/Dashboard.vue" }
 }
 ```
 
-`src/setup.ts` exports `initPlugin(core)`, called once when the panel opens. This is where the plugin registers its texts:
+`module` is the file of the component. The page is at `/acme-board/notes` in the panel, and in its menu for those who have the `permission`.
+
+`panel/setup.ts` is optional. Its `initPlugin(core)` runs once, when the panel opens. This is where the plugin registers its texts:
 
 ```ts
 export function initPlugin({ i18n }: CoreBridge) {
   i18n.register({ fr, en })
 }
+```
+
+After a change in `plugin.json`, reload the panel.
+
+## A block and a settings screen
+
+`dashboard.module` is a component shown in the dashboard, under the name of the plugin.
+
+For its settings, first see the [fields](./reference#settings) that Creopse draws by itself. When they are not enough, `settings.module` shows a component of your own in the tab of the plugin, under the fields if there are any:
+
+```json
+{ "settings": { "fields": [], "module": "./panel/components/Settings.vue" } }
 ```
 
 ## Using the panel
@@ -51,9 +60,13 @@ export function initPlugin({ i18n }: CoreBridge) {
 import { useCoreBridge } from '@creopse/bridge/vue' // or /react
 
 const { api, i18n, router, helpers, stores, sharedData } = useCoreBridge()
+
+const { success, result, error } = await api.request({ url: '/acme/board/notes' })
 ```
 
-The texts of a plugin are its own: a key also used by the panel or by another plugin is not a problem.
+`api` calls the routes of `routes/api.php` with the session of the panel. The texts of a plugin are its own: a key also used by the panel or by another plugin is not a problem.
+
+`PageLayout`, from the same package, gives a page the title and the back button of those of the panel.
 
 ## Libraries
 
@@ -71,31 +84,27 @@ The build writes the versions it was made with. When the panel is too old or too
 
 Write CSS and UnoCSS classes freely: the build limits them to your pages and blocks, and to the windows and menus that they open. They change nothing in the rest of the panel.
 
+For the dark theme, write `dark:` classes, or `.dark .card` in CSS: they follow the panel.
+
 ## Developing
 
-The page of a plugin shows inside the panel, not on its own. Once, on a local site:
+The page of a plugin shows inside the panel, not on its own. `creopse plugin create` links the plugin to your site. For a plugin that you got otherwise, from the folder of the site:
 
-1. Link the Laravel part into the site, then run its migrations if it has any:
+```bash
+php artisan plugin:link /path/to/the/plugin
+```
 
-   ```bash
-   ln -s /path/to/plugin-laravel /path/to/site/storage/plugins/vendor-plugin-name
-   ```
+Then `pnpm dev`, in the folder of the plugin: the panel takes the pages from this server, and your changes show at once. When it is stopped, the panel shows the last `pnpm build`.
 
-2. Enable the plugin in the **Plugins** page of the panel.
+The server takes the next port when its own is not free. To choose:
 
-Then run `pnpm dev` in the project of the pages: the panel takes them from this server, and your changes show at once. The address is the `frontend_dev_url` field of `plugin.json`.
+```ts
+CreopseVuePlugin({ development: { host: 'localhost', port: 2161, ssl: false } })
+```
 
 ::: warning HTTPS
-Safari does not let a site in HTTPS load a server in HTTP, even a local one. Set `ssl` to `true` in `manifest.jsonc`, `https://` in `frontend_dev_url`, and open the address of the server once to accept its certificate.
+Safari does not let a site in HTTPS load a server in HTTP, even a local one. Set `ssl` to `true`, and open the address of the server once to accept its certificate.
 :::
-
-## Distributing
-
-1. `pnpm build` in the project of the pages.
-2. Replace the `frontend/` folder of the Laravel part with the one just made.
-3. `composer build`: the `.zip` is in `dist/`.
-
-It is installed from the [Plugins](../admin-panel/plugins) page.
 
 ## When a page does not show
 

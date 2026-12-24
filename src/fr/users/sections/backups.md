@@ -4,7 +4,7 @@ layout: doc
 
 # Sauvegardes
 
-Une sauvegarde réunit la base de données et les médias du site dans un seul fichier. Elle permet de revenir en arrière après une erreur, une mise à jour ou une panne.
+Une sauvegarde réunit la base de données, les extensions et les médias du site dans un seul fichier. Elle permet de revenir en arrière après une erreur, une mise à jour ou une panne.
 
 Cette rubrique demande la permission **Gérer les sauvegardes**, que seul le super administrateur a au départ : une sauvegarde contient toutes les données du site.
 

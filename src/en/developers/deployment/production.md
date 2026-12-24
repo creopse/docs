@@ -65,7 +65,7 @@ php artisan creopse:backup                 # --database-only to leave the media 
 php artisan creopse:restore <name or path> # --no-media to put only the database back
 ```
 
-- `creopse:restore` replaces **the whole database**, after a confirmation. It first backs up the current one, puts the site in maintenance mode, then runs the migrations that an older backup lacks. The media added since stay in place.
+- `creopse:restore` replaces **the whole database**, after a confirmation. It first backs up the current one, puts the site in maintenance mode, then runs the migrations that an older backup lacks. The media added since stay in place. The files of the plugins come back with their data, unless you add `--no-plugins`.
 - If the database connection has a prefix, only its tables are backed up and replaced. Without a prefix, another application sharing the database would be affected too.
 - The automatic backups need the scheduler: `* * * * * cd /var/www/site && php artisan schedule:run`.
 - The `zip` extension of PHP is needed; `mysqldump` is not. MySQL and MariaDB are supported.

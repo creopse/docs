@@ -65,7 +65,7 @@ php artisan creopse:backup                  # --database-only pour laisser les m
 php artisan creopse:restore <nom ou chemin> # --no-media pour ne remettre que la base
 ```
 
-- `creopse:restore` remplace **toute la base de données**, après une confirmation. Il sauvegarde d'abord la base actuelle, met le site en maintenance, puis applique les migrations qui manquent à une sauvegarde plus ancienne. Les médias ajoutés depuis restent en place.
+- `creopse:restore` remplace **toute la base de données**, après une confirmation. Il sauvegarde d'abord la base actuelle, met le site en maintenance, puis applique les migrations qui manquent à une sauvegarde plus ancienne. Les médias ajoutés depuis restent en place. Les fichiers des plugins reviennent avec leurs données, sauf avec `--no-plugins`.
 - Si la connexion à la base a un préfixe, seules ses tables sont sauvegardées et remplacées. Sans préfixe, une autre application qui partagerait la base serait aussi concernée.
 - Les sauvegardes automatiques ont besoin du planificateur : `* * * * * cd /var/www/site && php artisan schedule:run`.
 - L'extension `zip` de PHP est nécessaire ; `mysqldump` ne l'est pas. MySQL et MariaDB sont pris en charge.

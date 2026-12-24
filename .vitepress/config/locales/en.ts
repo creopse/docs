@@ -155,8 +155,9 @@ function developerDocs(): DefaultTheme.SidebarItem[] {
       items: [
         { text: 'CLI', link: 'resources/cli' },
         { text: 'Production deployment', link: 'deployment/production' },
-        { text: 'Plugin development', link: 'plugins-development/basics' },
+        { text: 'Create a plugin', link: 'plugins-development/basics' },
         { text: 'Admin pages of a plugin', link: 'plugins-development/admin-pages' },
+        { text: 'Plugin reference', link: 'plugins-development/reference' },
         { text: 'FAQ', link: 'resources/faq' },
       ],
     },
