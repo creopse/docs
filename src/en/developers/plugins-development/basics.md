@@ -6,8 +6,8 @@ layout: doc
 
 A Creopse plugin encapsulates additional functionality (Laravel classes, routes, migrations, configuration, optionally a frontend part) in an isolated, independently installable way, without touching the core of the host application.
 
-::: warning
-There is no command that generates a plugin's initial structure (directory, manifest, bootstrap class) — it must be created manually, as described below. The `plugin:make-*` commands (see further down) only generate classes **inside** an already-existing plugin.
+::: tip Start from a template
+Do not start from an empty folder: [plugin-laravel-template](https://github.com/creopse/plugin-laravel-template) has the structure described below, its tests, and the script that makes the `.zip`. To add pages to the admin panel, see [Admin pages](./admin-pages). The `plugin:make-*` commands (see further down) generate classes **inside** an already-existing plugin.
 :::
 
 ## Structure of a plugin

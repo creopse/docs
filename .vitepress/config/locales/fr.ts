@@ -220,6 +220,10 @@ function developerDocs(): DefaultTheme.SidebarItem[] {
           text: 'Développement de plugins',
           link: 'plugins-development/basics',
         },
+        {
+          text: "Pages d'administration d'un plugin",
+          link: 'plugins-development/admin-pages',
+        },
         { text: 'FAQ', link: 'resources/faq' },
       ],
     },
