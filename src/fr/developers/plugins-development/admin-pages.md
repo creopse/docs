@@ -80,6 +80,8 @@ Importez-les normalement. Celles-ci sont fournies par l'administration, et ne so
 
 Tout le reste est inclus dans le plugin. Pour avoir votre propre copie d'une bibliothèque fournie : `CreopseVuePlugin({ ownLibraries: ['naive-ui'] })`.
 
+Le site doit avoir ces bibliothèques dans la même version ou une plus récente, sinon l'administration n'ouvre pas le plugin et dit laquelle manque. Pour `@creopse/bridge`, c'est le deuxième nombre qui compte : un plugin construit avec la 0.6 demande Creopse 0.5, et un plugin construit avec la 0.5 tourne sur Creopse 0.4 et 0.5. Un nouveau plugin part de la 0.5 : pour utiliser `ContentEditor`, mettez `"@creopse/bridge": "^0.6.0"` dans `package.json` et `extra.min-core-version` à `0.5.0`.
+
 Le build note les versions avec lesquelles il a été fait. Si l'administration est trop ancienne ou trop récente, un message le dit à la place de la page.
 
 ## Styles

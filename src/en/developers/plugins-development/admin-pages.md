@@ -80,6 +80,8 @@ Import them as usual. These are given by the panel, and so are not in your build
 
 Anything else is built into the plugin. To have your own copy of a given library: `CreopseVuePlugin({ ownLibraries: ['naive-ui'] })`.
 
+The site must have these libraries in the same version or a later one, or the panel does not open the plugin, and says which one is missing. `@creopse/bridge` counts by its second number: a plugin built with 0.6 needs Creopse 0.5, and one built with 0.5 runs on Creopse 0.4 and 0.5. A new plugin starts with 0.5: to use `ContentEditor`, take `"@creopse/bridge": "^0.6.0"` in `package.json` and set `extra.min-core-version` to `0.5.0`.
+
 The build writes the versions it was made with. When the panel is too old or too new, a message says so in place of the page.
 
 ## Styles
