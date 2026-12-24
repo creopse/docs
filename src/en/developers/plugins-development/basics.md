@@ -44,8 +44,8 @@ interface PluginInterface
 
     public function getVersion(): string;
 
-    // Dependencies on other plugins (by id) — checked at registration,
-    // with no version check: the required plugin just needs to be loaded.
+    // Other plugins it needs: ['vendor/other-plugin' => '^1.2'].
+    // The `dependencies` of plugin.json do the same.
     public function getDependencies(): array;
 
     // Main entry point, called by the plugin manager.
@@ -59,11 +59,32 @@ The `PluginManager` received as a parameter exposes the following methods to int
 
 | Method | Role |
 | --- | --- |
-| `registerRoutes(string $path)` | Registers a route file (`api` group), once the application has booted. |
+| `registerRoutes(string $path)` | Registers a route file (`api` group), once the application has booted. They share the request limit of the Creopse API, and those behind `auth` refuse a disabled account. |
 | `registerMigrations(string $path)` | Adds a migrations folder specific to the plugin. |
 | `registerConfig(string $key, string $path)` | Merges a plugin config file into the application's config. |
 | `addHook(string $event, callable $callback)` | Listens to an application event (`Event::listen`). |
-| `registerPermissions(array $permissions)` | Declares the plugin's own named permissions (`[['name' => 'vendor.some-permission', 'display_name' => ..., 'description' => ...]]`), synced into the same table as the core's permissions once the application has booted. A route can then be protected with the standard `permission:vendor.some-permission` middleware, and the permission appears in `GET /permissions` and the admin interface's Roles screen next to the core ones. |
+| `registerPermissions(array $permissions)` | Declares the plugin's own named permissions (`[['name' => 'vendor.some-permission', 'display_name' => ..., 'description' => ...]]`), synced into the same table as the core's permissions once the application has booted. A route can then be protected with the standard `permission:vendor.some-permission` middleware, and the permission appears in `GET /permissions` and the admin interface's Roles screen next to the core ones. Uninstalling the plugin removes the permissions it brought. |
+
+## Versions and dependencies
+
+```json
+{
+  "dependencies": { "vendor/other-plugin": "^1.2" },
+  "extra": { "min-core-version": "0.4.0" }
+}
+```
+
+- **`extra.min-core-version`** — a site with an older Creopse refuses to install, update or enable the plugin.
+- **`dependencies`** — [Composer constraints](https://getcomposer.org/doc/articles/versions.md). The plugin can only be enabled once those it needs run in a version that suits it, and they start before it. While it is active, they cannot be disabled, uninstalled, or updated to a version that does not suit it.
+
+## When a plugin fails
+
+A plugin that breaks while it starts does not take the site down:
+
+- an **exception**, in `boot()` or in a routes file, leaves the plugin out of the request;
+- after an error PHP **cannot recover from** (a method missing from a class, for example), one request is lost and the plugin is disabled. This also happens while you develop: fix the error, then enable it again.
+
+The **Plugins** screen gives the reason in both cases. What the plugin does later, in its controllers or its listeners, is not covered.
 
 ## Generating classes inside a plugin
 
@@ -92,7 +113,7 @@ The target namespace is derived from the `autoload.psr-4` root in `plugin.json`,
 
 The full lifecycle (install, update, enable/disable, uninstall) goes through the [API](../development/api-endpoints#plugins) and the [admin interface](../admin-panel/plugins), not Artisan commands:
 
-- **Install** — a `.zip` containing `plugin.json`, a `backend/` folder (→ `storage/plugins/{id}/`) and/or `frontend/` (→ `public/creopse/plugins/{id}/`). The plugin's migrations run automatically; on failure, the deployed folders are removed. An installed plugin is **not** enabled automatically.
-- **Update** — same flow, backing up existing folders before replacing them; automatically restored if migrations fail.
-- **Enable/disable** — flips a simple flag, no files touched.
-- **Uninstall** — rolls back the plugin's migrations, then deletes its folders.
+- **Install** — a `.zip` containing `plugin.json`, a `backend/` folder (→ `storage/plugins/{id}/`) and/or `frontend/` (→ `public/creopse/plugins/{id}/`). PHP files with a syntax error are refused first. The plugin's migrations run automatically; on failure, they are undone and the deployed folders are removed. An installed plugin is **not** enabled automatically.
+- **Update** — same flow. The new folders take the place of the former ones; if anything fails, the migrations of the update are undone and the former version comes back. A disabled plugin stays disabled.
+- **Enable/disable** — flips a simple flag, no files touched. The plugin is tried first when it is enabled. A route cache (`php artisan route:cache`) is cleared: write it again afterwards.
+- **Uninstall** — rolls back the plugin's migrations, then deletes its permissions and its folders.
