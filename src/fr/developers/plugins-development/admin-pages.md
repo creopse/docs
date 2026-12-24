@@ -68,15 +68,19 @@ const { success, result, error } = await api.request({ url: '/acme/board/notes' 
 
 `PageLayout`, du même paquet, donne à une page le titre et le bouton de retour de celles de l'administration.
 
+`ContentEditor`, du même paquet aussi, est l'éditeur de texte de l'administration, avec sa médiathèque. Il prend et donne du HTML : `v-model` en Vue, `value` et `onChange` en React.
+
 ## Bibliothèques
 
 Importez-les normalement. Celles-ci sont fournies par l'administration, et ne sont donc pas dans votre build :
 
 | Vue | React | Les deux |
 | --- | --- | --- |
-| `vue`, `pinia`, `naive-ui`, `@ckeditor/ckeditor5-vue`, `@creopse/bridge/vue` | `react`, `react-dom`, `zustand`, `@ckeditor/ckeditor5-react`, `@creopse/bridge/react` | `ckeditor5` |
+| `vue`, `pinia`, `naive-ui`, `@creopse/bridge/vue` | `react`, `react-dom`, `zustand`, `@creopse/bridge/react` | `@creopse/bridge/editor` |
 
 Tout le reste est inclus dans le plugin. Pour avoir votre propre copie d'une bibliothèque fournie : `CreopseVuePlugin({ ownLibraries: ['naive-ui'] })`.
+
+Le site doit avoir ces bibliothèques dans la même version ou une plus récente, sinon l'administration n'ouvre pas le plugin et dit laquelle manque. Pour `@creopse/bridge`, c'est le deuxième nombre qui compte : un plugin construit avec la 0.6 demande Creopse 0.5, et un plugin construit avec la 0.5 tourne sur Creopse 0.4 et 0.5. Un nouveau plugin part de la 0.5 : pour utiliser `ContentEditor`, mettez `"@creopse/bridge": "^0.6.0"` dans `package.json` et `extra.min-core-version` à `0.5.0`.
 
 Le build note les versions avec lesquelles il a été fait. Si l'administration est trop ancienne ou trop récente, un message le dit à la place de la page.
 
