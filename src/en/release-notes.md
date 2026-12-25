@@ -1,5 +1,43 @@
 # Release notes
 
+The numbers are those of the admin panel, shown on the **About** page.
+
+## v0.14.1 — December 2026
+
+Colored texts and buttons are easier to read, in both themes. The icons of the admin panel now come with it, without an outside service. Shipped with Creopse 0.6.1.
+
+## v0.14.0 — December 2026
+
+Comments can wait for an approval before they show, and newsletter subscriptions for a confirmation by email: two settings to turn on for an existing site. Imports read `.xlsx` and `.csv` files, but no longer the old `.xls` ones. The raw data editor, empty since v0.13.0, shows again. More accurate article search and better display on phones. Shipped with Creopse 0.6.0.
+
+## v0.13.0 — December 2026
+
+New text editor in place of CKEditor: the texts already written open as they are. A video added in a text now shows on the site. Creopse is now under a licence of edPage. Shipped with Creopse 0.5.0.
+
+## v0.12.0 — December 2026
+
+New plugin system: settings, permissions for each page and results in the search. A failing plugin no longer stops the site, and its data can be kept when it is uninstalled. Plugins made for an earlier version have to be rebuilt. Shipped with Creopse 0.4.0.
+
+## v0.11.0 — December 2026
+
+Important security update: managing users or roles no longer gives more rights than one has. The mail server can be set during the installation or in the settings. Visits are shown as figures on the dashboard. Shipped with Creopse 0.3.1.
+
+## v0.10.0 — December 2026
+
+Search across the whole admin panel with Ctrl+K. Content history, drafts of published contents and site backups. Optional sign-in code by email. The dashboard shows what is waiting for an action. Newsletter campaigns are sent in the background and can be tested. Every screen can be used with the keyboard. Shipped with Creopse 0.3.0.
+
+## v0.9.5 — August 2026
+
+Content model items can be reordered. The guided tour covers the dashboard and the media library. Stronger security and accessibility improvements.
+
+## v0.9.4 — July 2026
+
+Images show in the preview of content model items.
+
+## v0.9.3 — June 2026
+
+The dashboard only shows what the permissions of the user allow. Minor bug fixes.
+
 ## v0.9.2 – June 2026
 
 Menu item links are now more flexible to configure. Minor bug fixes. Several internal libraries updated.
