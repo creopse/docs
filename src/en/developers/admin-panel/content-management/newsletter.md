@@ -11,7 +11,7 @@ This section manages the site's newsletter subscribers (by email and by phone) a
 ![Newsletter Emails](/images/screenshots/en/light/newsletter-emails.png#light-only)
 ![Newsletter Emails](/images/screenshots/en/dark/newsletter-emails.png#dark-only)
 
-List of subscribed email addresses (**Email**, **Creation** columns). **Add an email address** registers one manually; **Export**/**Import** manage the list in bulk through a file.
+List of subscribed email addresses (**Email**, **Creation** columns). **Add an email address** registers one manually; **Export**/**Import** manage the list in bulk through a file (`.xlsx` or `.csv`).
 
 ## Newsletter Numbers
 
@@ -42,6 +42,12 @@ Long lists are sent by the [Laravel scheduler](https://laravel.com/docs/scheduli
 :::
 
 SMS are sent from the first phone number of the site, or from `TWILIO_FROM` when it is set. `TWILIO_SID` and `TWILIO_TOKEN` are required.
+
+### Confirming an address
+
+When **Confirm the newsletter addresses** is on in the settings of the panel, whoever subscribes through the site receives an email with a link. Until they use it, the address is shown as **To confirm** and receives no campaign; after 7 days, it is deleted. The addresses added or imported from the panel need no confirmation.
+
+It needs a [mail server](../customization): without one, the addresses are added at once. `APP_URL` must be the real address of the site, as the link starts with it. In the form of the site, `needsConfirmation` tells whether to ask the visitor to check their mailbox, see [`useNewsletter()`](../../development/utilities#usenewsletter).
 
 ### Unsubscribing
 

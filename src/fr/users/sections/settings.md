@@ -13,6 +13,11 @@ Configurez les options générales de votre site, réparties en onglets : **Gén
 
 Qui peut s'inscrire, et l'adresse de l'administration. Quand vous changez cette adresse, l'administration s'ouvre de nouveau à la nouvelle. Une adresse que le site utilise déjà, comme celle d'une page, est refusée.
 
+Sous **Commentaires et newsletter**, deux choix, activés sur un nouveau site :
+
+- **Valider les commentaires avant de les publier** : un commentaire ne paraît sur le site qu'une fois publié par vous, voir [Gestion des actualités](./news-management#commentaires).
+- **Confirmer les adresses de la newsletter** : la personne qui s'inscrit reçoit un e-mail avec un lien, et n'est abonnée qu'après l'avoir utilisé. Il faut un serveur d'envoi : sans lui, les adresses sont ajoutées directement.
+
 ## Apparence
 
 Éléments graphiques de l'administration (logo, icône, et leurs versions monochromes) et personnalisation des pages d'authentification (image et couleur d'arrière-plan, en mode clair et sombre).

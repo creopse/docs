@@ -11,7 +11,7 @@ Cette rubrique gère les abonnés à la newsletter du site (par email et par té
 ![Emails de la newsletter](/images/screenshots/fr/light/newsletter-emails.png#light-only)
 ![Emails de la newsletter](/images/screenshots/fr/dark/newsletter-emails.png#dark-only)
 
-Liste des adresses email abonnées (colonnes **Email**, **Création**). **Ajouter une adresse email** en inscrit une manuellement ; **Exporter**/**Importer** permettent de gérer la liste en lot via un fichier.
+Liste des adresses email abonnées (colonnes **Email**, **Création**). **Ajouter une adresse email** en inscrit une manuellement ; **Exporter**/**Importer** permettent de gérer la liste en lot via un fichier (`.xlsx` ou `.csv`).
 
 ## Numéros de la newsletter
 
@@ -42,6 +42,12 @@ Les longues listes sont envoyées par le [planificateur de Laravel](https://lara
 :::
 
 Les SMS partent du premier numéro de téléphone du site, ou de `TWILIO_FROM` s'il est défini. `TWILIO_SID` et `TWILIO_TOKEN` sont nécessaires.
+
+### Confirmation d'une adresse
+
+Quand **Confirmer les adresses de la newsletter** est activé dans les paramètres, la personne qui s'inscrit depuis le site reçoit un e-mail avec un lien. Tant qu'elle ne l'a pas utilisé, l'adresse porte l'état **À confirmer** et ne reçoit aucune campagne ; après 7 jours, elle est supprimée. Les adresses ajoutées ou importées depuis l'administration n'ont pas à être confirmées.
+
+Il faut un [serveur d'envoi](../customization) : sans lui, les adresses sont ajoutées directement. `APP_URL` doit être la vraie adresse du site, car le lien commence par elle. Dans le formulaire du site, `needsConfirmation` indique s'il faut inviter la personne à consulter sa messagerie, voir [`useNewsletter()`](../../development/utilities#usenewsletter).
 
 ### Désabonnement
 

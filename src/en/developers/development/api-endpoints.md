@@ -114,6 +114,8 @@ To publish a draft, send the usual update of the content with `draft_revision`: 
 | `GET` | `/news-tags`, `/news-tags/{newsTag}`, `/news-tags/articles` (+ `/{id}`) | Public |
 | `POST` `PUT` `DELETE` | `/news-tags`, `/news-tags/{newsTag}` (+ `force`/`restore`) | `manage-news` |
 
+The answer to a new comment holds `isAwaitingApproval`: `true` when the site will show it only once approved. With `news-comments?pageSize=10&status=awaiting`, whoever manages the news gets only those that wait.
+
 ## Videos
 
 | Method | Route | Access |
@@ -144,7 +146,7 @@ To publish a draft, send the usual update of the content with `draft_revision`: 
 | `POST` | `/newsletter/campaigns/{campaign}/send` (`onlyMissing`: only those the last send did not reach), `/stop`, `/test` | `manage-content` |
 | `POST` | `/newsletter/emails/import` (`emails`), `/newsletter/phones/import` (`phones`) | `manage-content` |
 
-Public subscription answers `201` whether the address was already subscribed or not, so that nobody can find out who is. It is limited to 20 requests per minute and per visitor.
+Public subscription answers `201` whether the address was already subscribed or not, so that nobody can find out who is. It is limited to 20 requests per minute and per visitor. In the answer to an email, `needsConfirmation` tells whether the visitor still has to use the link sent to them.
 
 ## Users, roles, and permissions
 

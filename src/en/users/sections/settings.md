@@ -13,6 +13,11 @@ Configure your site's general options, organized into tabs: **General**, **Appea
 
 Who can register, and the address of the panel. When you change this address, the panel opens again at the new one. An address that the site already uses, such as the one of a page, is refused.
 
+Under **Comments and newsletter**, two choices, on for a new site:
+
+- **Approve the comments before they are published**: the site shows a comment only once you publish it, see [News management](./news-management#comments).
+- **Confirm the newsletter addresses**: whoever subscribes receives an email with a link, and is subscribed only after using it. It needs a mail server: without one, the addresses are added at once.
+
 ## Appearance
 
 Graphic elements of the administration (logo, icon, and their monochrome versions) and customization of the authentication pages (background image and color, for both light and dark mode).

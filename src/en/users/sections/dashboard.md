@@ -19,7 +19,7 @@ What waits for an action or to be read, with a link to each content:
 
 - **Articles waiting** — the articles with the "Pending" status, starting with the one that has waited the longest. **View all** opens their list.
 - **Unpublished changes** — the articles, items and pages that have a [draft](./content-management).
-- **New comments** — those of the last 7 days. The site shows them as soon as they are sent: unpublish or delete those that are a problem.
+- **Comments** — those that wait for your approval, when the [settings](./settings) ask for one. Otherwise, those of the last 7 days: the site shows them as soon as they are sent, so unpublish or delete those that are a problem.
 
 Everyone sees only what they can manage. When there is nothing to follow, a line says that everything is up to date.
 

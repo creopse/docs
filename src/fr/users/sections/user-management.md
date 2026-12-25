@@ -12,7 +12,7 @@ Gérez les personnes ayant accès à l'interface d'administration : administrate
 La liste affiche, pour chaque utilisateur, son avatar, son nom, son type de compte, ses rôles et son email. Depuis cette page :
 
 - **Ajouter** crée un nouvel utilisateur.
-- **Importer**/**Exporter** permettent de gérer plusieurs comptes à la fois via un fichier.
+- **Importer**/**Exporter** permettent de gérer plusieurs comptes à la fois via un fichier : `.xlsx` ou `.csv`. Enregistrez d'abord un ancien fichier `.xls` au format `.xlsx`.
 - Le champ **Rechercher** retrouve un utilisateur précis.
 
 ::: tip

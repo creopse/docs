@@ -108,7 +108,7 @@ Voir le pattern de rendu complet dans [Liens et boutons CTA](./sections-widgets#
 | `loadArticlesMonths` | `() => Promise<string[]>` | Mois disposant d'articles (archives). |
 | `loadArticlesCount` / `loadArticlesCountByStatus` / `loadArticlesCountByAuthor` | — | Compteurs d'articles. |
 | `loadComments` | `(params: { pageSize, page?, query? }) => Promise<{ comments; meta }>` | Commentaires paginés. |
-| `addComment` | `(comment, onSuccess?, onError?) => Promise<Response>` | Ajoute un commentaire. |
+| `addComment` | `(comment, onSuccess?, onError?) => Promise<Response>` | Ajoute un commentaire. `result.data.isAwaitingApproval` vaut `true` quand il attend d'être validé. |
 
 Toujours passer par ce composable pour une liste d'articles — jamais une collection de section, voir [Sections & Widgets](./sections-widgets).
 
@@ -125,7 +125,7 @@ Toujours passer par ce composable pour une liste d'articles — jamais une colle
 | Membre | Signature | Description |
 | --- | --- | --- |
 | `isLoading` | `Ref<boolean>` | État de chargement. |
-| `subscribeEmail` | `(email, onSuccess?, onError?) => Promise<void>` | Abonne un email. |
+| `subscribeEmail` | `(email, onSuccess?, onError?) => Promise<void>` | Abonne un email. `onSuccess` reçoit `{ needsConfirmation }` : à `true`, invitez la personne à utiliser le lien reçu. |
 | `subscribePhone` | `(phone, onSuccess?, onError?) => Promise<void>` | Abonne un numéro (espaces supprimés). |
 
 Pattern d'usage typique dans un Footer : voir [Sections & Widgets](./sections-widgets).
