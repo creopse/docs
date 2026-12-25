@@ -11,7 +11,7 @@ Plugins add extra functionality to your site, beyond what's provided by default.
 
 ## Installing a plugin
 
-The **Upload an plugin** button opens a window where you can drag and drop (or select) the plugin's `.zip` file, then click **Validate** to install it.
+The **Upload a plugin** button opens a window where you can drag and drop (or select) the plugin's `.zip` file, then click **Validate** to install it.
 
 ![Plugins Upload](/images/screenshots/en/light/plugins-upload.png#light-only)
 ![Plugins Upload](/images/screenshots/en/dark/plugins-upload.png#dark-only)
