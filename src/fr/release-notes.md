@@ -2,6 +2,10 @@
 
 Les numéros sont ceux de l'administration, affichés dans la page **À propos**.
 
+## v0.14.2 — Décembre 2026
+
+La visite guidée suit maintenant ce que l'écran affiche au moment où elle démarre, et ses bulles sont correctes dans le thème sombre. Mises à jour de sécurité des dépendances. Livrée avec Creopse 0.6.3.
+
 ## v0.14.1 — Décembre 2026
 
 Les textes et les boutons de couleur sont plus lisibles, dans les deux thèmes. Les icônes de l'administration sont livrées avec elle, sans passer par un service extérieur. Livrée avec Creopse 0.6.1.
