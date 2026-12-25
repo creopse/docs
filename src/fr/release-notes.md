@@ -1,5 +1,43 @@
 # Notes de version
 
+Les numéros sont ceux de l'administration, affichés dans la page **À propos**.
+
+## v0.14.1 — Décembre 2026
+
+Les textes et les boutons de couleur sont plus lisibles, dans les deux thèmes. Les icônes de l'administration sont livrées avec elle, sans passer par un service extérieur. Livrée avec Creopse 0.6.1.
+
+## v0.14.0 — Décembre 2026
+
+Les commentaires peuvent attendre une validation avant de paraître, et les inscriptions à la newsletter une confirmation par e-mail : deux réglages à activer dans les paramètres d'un site existant. L'import lit les fichiers `.xlsx` et `.csv`, mais plus les anciens `.xls`. L'éditeur de données brutes, vide depuis la v0.13.0, s'affiche à nouveau. Recherche des articles plus juste et meilleur affichage sur téléphone. Livrée avec Creopse 0.6.0.
+
+## v0.13.0 — Décembre 2026
+
+Nouvel éditeur de texte, à la place de CKEditor : les textes déjà écrits s'ouvrent tels quels. Une vidéo ajoutée dans un texte s'affiche désormais sur le site. Creopse passe sous une licence d'edPage. Livrée avec Creopse 0.5.0.
+
+## v0.12.0 — Décembre 2026
+
+Nouveau système de plugins : réglages, permissions par page et résultats dans la recherche. Un plugin en erreur n'arrête plus le site, et ses données peuvent être conservées à la désinstallation. Les plugins créés pour une version précédente doivent être reconstruits. Livrée avec Creopse 0.4.0.
+
+## v0.11.0 — Décembre 2026
+
+Mise à jour de sécurité importante : gérer les utilisateurs ou les rôles ne permet plus d'obtenir plus de droits que les siens. Le serveur d'envoi des e-mails se configure à l'installation ou dans les paramètres. Les visites sont présentées en chiffres sur le tableau de bord. Livrée avec Creopse 0.3.1.
+
+## v0.10.0 — Décembre 2026
+
+Recherche dans toute l'administration avec Ctrl+K. Historique des contenus, brouillons des contenus déjà publiés et sauvegardes du site. Code de connexion par e-mail, en option. Le tableau de bord montre ce qui attend une action. Les campagnes de la newsletter partent en arrière-plan et peuvent être testées. Tous les écrans s'utilisent au clavier. Livrée avec Creopse 0.3.0.
+
+## v0.9.5 — Août 2026
+
+Les éléments des modèles de contenu peuvent être réordonnés. La visite guidée couvre le tableau de bord et la médiathèque. Renforcement de la sécurité et améliorations de l'accessibilité.
+
+## v0.9.4 — Juillet 2026
+
+Les images s'affichent dans l'aperçu des éléments des modèles de contenu.
+
+## v0.9.3 — Juin 2026
+
+Le tableau de bord ne montre que ce que les permissions de l'utilisateur autorisent. Corrections de bugs mineurs.
+
 ## v0.9.2 - Juin 2026
 
 Les liens des éléments de menu sont désormais plus flexibles à configurer. Corrections de bugs mineurs. Mises à jour de plusieurs bibliothèques internes.
