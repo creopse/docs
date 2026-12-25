@@ -12,10 +12,10 @@ Le package `creopse/creopse` est versionné via des tags Git (série `v0.x` actu
 composer update creopse/creopse
 ```
 
-Cette commande reste dans la même série : un site qui demande `^0.4` ne reçoit pas la 0.5. Pour changer de série, lisez d'abord le [changelog](https://github.com/creopse/laravel-package/blob/master/CHANGELOG.md), puis demandez la nouvelle version :
+Cette commande reste dans la même série : un site qui demande `^0.5` ne reçoit pas la 0.6. Pour changer de série, lisez d'abord le [changelog](https://github.com/creopse/laravel-package/blob/master/CHANGELOG.md), puis demandez la nouvelle version :
 
 ```bash
-composer require "creopse/creopse:^0.5" -W
+composer require "creopse/creopse:^0.6" -W
 ```
 
 ## 2. Mettre à jour le site

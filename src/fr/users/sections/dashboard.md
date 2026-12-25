@@ -19,7 +19,7 @@ Ce qui attend une action ou une lecture, avec un lien vers chaque contenu :
 
 - **Articles en attente** — les articles au statut « En attente », en commençant par celui qui attend depuis le plus longtemps. **Tout voir** ouvre leur liste.
 - **Modifications non publiées** — les articles, éléments et pages qui ont un [brouillon](./content-management).
-- **Nouveaux commentaires** — ceux des 7 derniers jours. Le site les affiche dès leur envoi : dépubliez ou supprimez ceux qui posent problème.
+- **Commentaires** — ceux qui attendent votre validation, si les [paramètres](./settings) la demandent. Sinon, ceux des 7 derniers jours : le site les affiche dès leur envoi, dépubliez ou supprimez donc ceux qui posent problème.
 
 Chacun ne voit que ce qu'il a le droit de gérer. S'il n'y a rien à suivre, une ligne indique que tout est à jour.
 

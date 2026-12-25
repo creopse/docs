@@ -114,6 +114,8 @@ Pour publier un brouillon, envoyez la modification habituelle du contenu avec `d
 | `GET` | `/news-tags`, `/news-tags/{newsTag}`, `/news-tags/articles` (+ `/{id}`) | Public |
 | `POST` `PUT` `DELETE` | `/news-tags`, `/news-tags/{newsTag}` (+ `force`/`restore`) | `manage-news` |
 
+La réponse à un nouveau commentaire porte `isAwaitingApproval` : `true` quand le site ne l'affichera qu'une fois validé. Avec `news-comments?pageSize=10&status=awaiting`, qui gère les actualités n'obtient que ceux qui attendent.
+
 ## Vidéos
 
 | Méthode | Route | Accès |
@@ -144,7 +146,7 @@ Pour publier un brouillon, envoyez la modification habituelle du contenu avec `d
 | `POST` | `/newsletter/campaigns/{campaign}/send` (`onlyMissing` : seulement ceux que le dernier envoi n'a pas atteints), `/stop`, `/test` | `manage-content` |
 | `POST` | `/newsletter/emails/import` (`emails`), `/newsletter/phones/import` (`phones`) | `manage-content` |
 
-L'inscription publique répond `201` que l'adresse soit déjà inscrite ou non, pour ne pas révéler qui est abonné. Elle est limitée à 20 demandes par minute et par visiteur.
+L'inscription publique répond `201` que l'adresse soit déjà inscrite ou non, pour ne pas révéler qui est abonné. Elle est limitée à 20 demandes par minute et par visiteur. Pour un e-mail, `needsConfirmation` indique dans la réponse si la personne doit encore utiliser le lien reçu.
 
 ## Utilisateurs, rôles et permissions
 
