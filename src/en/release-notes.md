@@ -2,6 +2,10 @@
 
 The numbers are those of the admin panel, shown on the **About** page.
 
+## v0.14.2 — December 2026
+
+The guided tour now follows what the screen shows when it starts, and its bubbles look right in the dark theme. Security updates of the dependencies. Shipped with Creopse 0.6.3.
+
 ## v0.14.1 — December 2026
 
 Colored texts and buttons are easier to read, in both themes. The icons of the admin panel now come with it, without an outside service. Shipped with Creopse 0.6.1.
