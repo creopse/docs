@@ -178,6 +178,7 @@ See [Authentication](./authentication#roles-and-permissions) for guards and name
 | `POST` | `/media-files/list`, `/media-files/paths/list` | same as above |
 | `GET` | `/media-files/upload/limits` — maximum size in bytes and refused extensions | `upload-media` |
 | `POST` | `/media-files/upload`, `/media-files/replace/{mediaFile}` | `upload-media` |
+| `PUT` | `/media-files/{mediaFile}` — the alternative text, `alt` | `upload-media` |
 | `POST` | `/media-files/delete` | `delete-media` |
 | `DELETE` | `/media-files/{mediaFile}` (+ `force`, only for files in the trash, and `force/all`) | `delete-media` |
 | `PUT` | `/media-files/restore/{mediaFile}` | `delete-media` |
