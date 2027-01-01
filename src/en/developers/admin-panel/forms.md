@@ -21,6 +21,8 @@ The **Forms** screen makes the forms of the site, such as a contact form or a qu
 | **Required** | The form cannot be sent without it. |
 | **Half the width** | Two such fields share a line, except on a phone. |
 
+The eye **hides** a field without removing it: visitors are no longer asked for it, even when it is required, and the messages already received keep it.
+
 The types are: short text, email, phone, long text, number, date, drop-down list, one choice, several choices, consent and file.
 
 The **After sending** tab sets the message shown to the visitor, the addresses that receive each message by e-mail, the automatic answer to the visitor, and how long the messages are kept.
@@ -29,7 +31,7 @@ The **After sending** tab sets the message shown to the visitor, the addresses t
 
 Add the **Form** section to a page, then choose the form. The site needs no code for it.
 
-To place it elsewhere, use the component with the name shown in the list of forms:
+To place it elsewhere, use the component with the **Name in the code**, which the list of forms shows and copies:
 
 ::: code-group
 

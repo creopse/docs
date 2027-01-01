@@ -21,6 +21,8 @@ L'écran **Formulaires** crée les formulaires du site, comme un formulaire de c
 | **Obligatoire** | Le formulaire ne peut pas être envoyé sans lui. |
 | **Demi-largeur** | Deux champs de ce type partagent une ligne, sauf sur téléphone. |
 
+L'œil **masque** un champ sans le supprimer : il n'est plus demandé aux visiteurs, même s'il est obligatoire, et les messages déjà reçus le gardent.
+
 Les types sont : texte court, e-mail, téléphone, texte long, nombre, date, liste déroulante, choix unique, choix multiple, consentement et fichier.
 
 L'onglet **Après l'envoi** règle le message affiché au visiteur, les adresses qui reçoivent chaque message par e-mail, la réponse automatique au visiteur, et la durée de conservation des messages.
@@ -29,7 +31,7 @@ L'onglet **Après l'envoi** règle le message affiché au visiteur, les adresses
 
 Ajoutez la section **Formulaire** à une page, puis choisissez le formulaire. Le site n'a besoin d'aucun code.
 
-Pour le placer ailleurs, utilisez le composant avec le nom affiché dans la liste des formulaires :
+Pour le placer ailleurs, utilisez le composant avec le **Nom dans le code**, que la liste des formulaires affiche et permet de copier :
 
 ::: code-group
 
