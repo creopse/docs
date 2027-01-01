@@ -34,6 +34,8 @@ Voir [Authentification](./authentication) pour le détail. En résumé : `auth:s
 
 Toutes les routes sous `/api` sont soumises à une limite (`CREOPSE_RATE_LIMIT`, défaut `600`/minute), appliquée par IP ou par utilisateur authentifié selon `rate_limit_by` — voir [Configuration](./configuration#seuil-de-requetes).
 
+Les formulaires des visiteurs (`POST /content-model/user-items` et `POST /news-comments`) ont en plus leur propre limite : 10 par minute et 60 par heure — voir [Formulaires du site](./configuration#formulaires-du-site).
+
 ### CORS
 
 Les origines autorisées correspondent aux domaines listés dans `SANCTUM_STATEFUL_DOMAINS` (voir [Authentification](./authentication)) — `https://` uniquement en production, `http://`/`https://` en développement. Les cookies (`supports_credentials`) sont supportés pour les requêtes de l'interface d'administration.

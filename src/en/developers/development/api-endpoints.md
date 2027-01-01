@@ -34,6 +34,8 @@ See [Authentication](./authentication) for the full picture. In short: `auth:san
 
 Every route under `/api` is subject to a limit (`CREOPSE_RATE_LIMIT`, default `600`/minute), applied per IP or per authenticated user depending on `rate_limit_by` — see [Configuration](./configuration#rate-limiting).
 
+The visitor forms (`POST /content-model/user-items` and `POST /news-comments`) also have their own limit: 10 per minute and 60 per hour — see [Forms of the site](./configuration#forms-of-the-site).
+
 ### CORS
 
 Allowed origins match the domains listed in `SANCTUM_STATEFUL_DOMAINS` (see [Authentication](./authentication)) — `https://` only in production, `http://`/`https://` in development. Cookies (`supports_credentials`) are supported for admin interface requests.

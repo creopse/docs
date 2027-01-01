@@ -177,6 +177,7 @@ php artisan creopse:generate-thumbnails
 | Icône SVG d'un champ `icon` (donnée en base) | `<ContentIcon :data="..." :size="42" />` | `<ContentIcon data={...} size={42} />` (`@arkn/react-icon-picker`) |
 | Icône statique (MDI, Bootstrap Icons...) | `<Icon icon="mdi:..." />` | `<Icon icon="mdi:..." />` (`@iconify/react`) |
 | Barre collante | `<StickyTop>` / `<StickyBottom>` | `<StickyTop>` / `<StickyBottom>` |
+| Piège à robots d'un formulaire | `<SpamTrap />` | `<SpamTrap />` |
 | Troncature de texte avec « lire plus » | `<ReadMore :text="..." />` | `<ReadMore text={...} />` |
 
 ::: warning

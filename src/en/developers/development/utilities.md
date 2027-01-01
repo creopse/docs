@@ -177,6 +177,7 @@ php artisan creopse:generate-thumbnails
 | SVG icon of an `icon` field (data stored in the database) | `<ContentIcon :data="..." :size="42" />` | `<ContentIcon data={...} size={42} />` (`@arkn/react-icon-picker`) |
 | Static icon (MDI, Bootstrap Icons...) | `<Icon icon="mdi:..." />` | `<Icon icon="mdi:..." />` (`@iconify/react`) |
 | Sticky bar | `<StickyTop>` / `<StickyBottom>` | `<StickyTop>` / `<StickyBottom>` |
+| Trap for robots in a form | `<SpamTrap />` | `<SpamTrap />` |
 | Text truncation with "read more" | `<ReadMore :text="..." />` | `<ReadMore text={...} />` |
 
 ::: warning
