@@ -250,7 +250,7 @@ Gère les fichiers médias et leurs enregistrements en base. Un **fichier** vit 
 | Sous-commande | Alias | Description |
 | --- | --- | --- |
 | `upload <path>` | `add` | Upload un fichier local |
-| `replace <id> <path>` | | Remplace le fichier sous-jacent d'un enregistrement |
+| `replace <id> <path>` | | Remplace le fichier d'un enregistrement, y compris dans les contenus qui l'utilisent |
 | `remove-file <path>` | | Supprime un fichier du disque (`-f, --force`) |
 | `remove-record <id>` | | Supprime un enregistrement `MediaFile` (`--permanent`, `-f, --force`) |
 | `restore <id>` | | Restaure un enregistrement supprimé (soft delete) |
