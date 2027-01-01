@@ -205,6 +205,7 @@ function developerDocs(): DefaultTheme.SidebarItem[] {
           text: 'Gestion des utilisateurs et rôles',
           link: 'admin-panel/user-role-management',
         },
+        { text: 'Formulaires', link: 'admin-panel/forms' },
         { text: 'Gestion des médias', link: 'admin-panel/media-management' },
         { text: 'Plugins', link: 'admin-panel/plugins' },
         { text: 'Personalisation', link: 'admin-panel/customization' },

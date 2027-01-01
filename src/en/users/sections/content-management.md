@@ -32,6 +32,10 @@ The list on the left shows all of your site's pages (search, add, reorder). Sele
 ![Page Management](/images/screenshots/en/light/page-management.png#light-only)
 ![Page Management](/images/screenshots/en/dark/page-management.png#dark-only)
 
+## Forms
+
+The **Forms** screen, in the main menu, makes the forms of the site. To show one, add the **Form** section to a page and choose it. What the visitors send comes to the **Messages** tab: open a message to read it, add a note, answer it or mark it as done.
+
 ## History
 
 The **History** button of a page, a section, an article or a content model entry lists its last versions: who changed it, when, and what. **Differences** shows what would come back, **Restore** puts the version back. You can undo it from the same list.

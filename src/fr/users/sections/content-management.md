@@ -32,6 +32,10 @@ La liste de gauche affiche toutes les pages du site (recherche, ajout, réorgani
 ![Gestion des pages](/images/screenshots/fr/light/page-management.png#light-only)
 ![Gestion des pages](/images/screenshots/fr/dark/page-management.png#dark-only)
 
+## Formulaires
+
+L'écran **Formulaires**, dans le menu principal, crée les formulaires du site. Pour en afficher un, ajoutez la section **Formulaire** à une page et choisissez-le. Ce que les visiteurs envoient arrive dans l'onglet **Messages** : ouvrez un message pour le lire, ajouter une note, y répondre ou le marquer comme traité.
+
 ## Historique
 
 Le bouton **Historique** d'une page, d'une section, d'un article ou d'un élément de modèle de contenu liste ses dernières versions : qui l'a modifié, quand, et quoi. **Différences** montre ce qui reviendrait, **Restaurer** remet la version en place. Vous pouvez annuler depuis la même liste.
