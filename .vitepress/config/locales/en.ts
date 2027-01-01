@@ -123,6 +123,10 @@ function developerDocs(): DefaultTheme.SidebarItem[] {
               link: 'admin-panel/content-management/permalinks',
             },
             {
+              text: 'Redirects',
+              link: 'admin-panel/content-management/redirects',
+            },
+            {
               text: 'Newsletter',
               link: 'admin-panel/content-management/newsletter',
             },
