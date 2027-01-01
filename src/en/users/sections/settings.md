@@ -18,6 +18,8 @@ Under **Comments and newsletter**, two choices, on for a new site:
 - **Approve the comments before they are published**: the site shows a comment only once you publish it, see [News management](./news-management#comments).
 - **Confirm the newsletter addresses**: whoever subscribes receives an email with a link, and is subscribed only after using it. It needs a mail server: without one, the addresses are added at once.
 
+Under **Languages of the site**, **One address per language** helps the search engines find the site in each language. The default language keeps its addresses, the other one adds its code: `/contact` and `/fr/contact`. It is off at first: ask your developer whether your site is ready before you turn it on, and do not change the default language afterwards, as the addresses that the search engines know would change.
+
 ## Appearance
 
 Graphic elements of the administration (logo, icon, and their monochrome versions) and customization of the authentication pages (background image and color, for both light and dark mode).

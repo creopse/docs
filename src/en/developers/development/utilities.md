@@ -36,7 +36,8 @@ Composables/hooks share the same name and signature across both stacks — only 
 | `resolveUrl` | `(path) => string` | Resolves a relative path to the API's base URL. |
 | `openLink` | `(entity) => void` | Opens a link (menu id, raw URL, or Inertia route) — see [Links and CTA buttons](./sections-widgets#links-and-cta-buttons). |
 | `languages` | `Language[]` | Available languages (`fr`, `en`). |
-| `updateLang` | `(val, reload?, updateUserPrefs?) => Promise<void>` | Changes the active language. |
+| `updateLang` | `(val, reload?, updateUserPrefs?) => Promise<void>` | Changes the active language, and opens the page at its address in this language if the site has [one per language](./seo#one-address-per-language). |
+| `localizePath` | `(path, lang?) => string` | Path of a page in a language, the displayed one by default: `/contact` gives `/fr/contact`. |
 | `socialNetworks` | `{ name; icon }[]` | List of supported social networks (Header/Footer loop). |
 | `detectSocialNetwork` | `(url) => { name; icon } \| null` | Detects the social network of a URL. |
 | `isXlScreen` / `isLgScreen` / `isMdScreen` / `isSmScreen` / `is2XlScreen` | `Ref<boolean>` (Vue) | Common responsive breakpoints. |
