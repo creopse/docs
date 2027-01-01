@@ -22,6 +22,7 @@ En sélectionnant une page dans la liste :
 
 - **Modifier la page** — édite le titre (par langue), le contenu et la position de la page.
 - **Supprimer** — supprime la page.
+- **Référencement** — règle le titre, la description et l'image de partage de la page (voir [plus bas](#referencement)).
 - **Ouvrir l'éditeur visuel** — bascule vers l'[éditeur visuel](./visual-editor) pour cette page.
 
 ### Sections attachées
@@ -36,6 +37,27 @@ Chaque section attachée à la page apparaît dans une liste ordonnée, avec :
 
 Le bloc **Insérer ou retirer des sections** permet d'attacher une nouvelle instance de section à la page, ou d'en détacher une existante.
 
+## Référencement
+
+Le bouton **Référencement** ouvre ce que Google et les réseaux sociaux montrent de la page, avec un aperçu qui suit votre saisie.
+
+![Référencement](/images/screenshots/fr/light/page-seo.png#light-only)
+![Référencement](/images/screenshots/fr/dark/page-seo.png#dark-only)
+
+| Champ | Quand il est vide |
+| --- | --- |
+| **Titre** (par langue) | Le titre de l'élément de menu, puis le nom du site. |
+| **Description** (par langue) | La description du site. |
+| **Image de partage** | L'icône du site. |
+
+- Le titre est utilisé tel quel : ajoutez-y vous-même le nom du site si vous le souhaitez. Au-delà d'environ 60 caractères pour le titre et 155 pour la description, les moteurs de recherche coupent en général le texte.
+- Sur une page qui affiche des articles ou des éléments d'un modèle de contenu, chaque contenu garde son propre titre. La description et l'image servent aux contenus qui n'en ont pas.
+- Un élément de menu qui mène à une section de la page garde son propre titre.
+- L'enregistrement s'applique immédiatement, sans brouillon, et ajoute une version à l'historique de la page.
+- Le bouton est désactivé tant que l'ordre ou l'affichage des sections n'est pas enregistré.
+
+Les moteurs de recherche et les réseaux sociaux gardent ce qu'ils ont lu : un changement peut mettre plusieurs jours à apparaître.
+
 ## Historique
 
 Le bouton **Historique** se trouve dans le formulaire d'un article et d'un élément de modèle de contenu, et en haut de chaque page et de chacune de ses sections. Il liste les dernières versions, avec leur auteur, leur date et ce qu'elles ont changé.
@@ -43,7 +65,7 @@ Le bouton **Historique** se trouve dans le formulaire d'un article et d'un élé
 - **Différences** montre, champ par champ, ce que la restauration de cette version ferait revenir et disparaître.
 - **Restaurer** la remet en place. La version actuelle reste dans l'historique : l'opération peut donc être annulée.
 
-L'historique d'une page contient son titre, ses sections, leur ordre et celles qui sont masquées. Une section retirée revient avec son contenu ; celles ajoutées depuis restent. Le contenu de chaque section a son propre historique.
+L'historique d'une page contient son titre, ses réglages de référencement, ses sections, leur ordre et celles qui sont masquées. Une section retirée revient avec son contenu ; celles ajoutées depuis restent. Le contenu de chaque section a son propre historique.
 
 Le statut, l'adresse et l'auteur d'un contenu ne changent pas. Les 30 dernières versions sont gardées — voir [Configuration](../../development/configuration#versions-des-contenus).
 

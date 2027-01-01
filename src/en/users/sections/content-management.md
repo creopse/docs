@@ -27,6 +27,7 @@ The list on the left shows all of your site's pages (search, add, reorder). Sele
 - its sections, in display order, each with a **Display** checkbox to publish or hide it without deleting it;
 - a **Data & Settings** button per section to edit its content;
 - **Insert or remove sections** to compose the page;
+- **Search engines** to choose the title, the description and the image that Google and the social networks show, with a preview;
 - **Open the visual editor** to edit the content directly on the page's rendering — see [Visual Editor](./visual-editor).
 
 ![Page Management](/images/screenshots/en/light/page-management.png#light-only)

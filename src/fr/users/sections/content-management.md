@@ -27,6 +27,7 @@ La liste de gauche affiche toutes les pages du site (recherche, ajout, réorgani
 - ses sections, dans l'ordre d'affichage, chacune avec une case **Afficher** pour la publier ou la masquer sans la supprimer ;
 - un bouton **Données & Paramètres** par section pour en modifier le contenu ;
 - **Insérer ou retirer des sections** pour composer la page ;
+- **Référencement** pour choisir le titre, la description et l'image que montrent Google et les réseaux sociaux, avec un aperçu ;
 - **Ouvrir l'éditeur visuel** pour modifier le contenu directement sur le rendu de la page — voir [Éditeur visuel](./visual-editor).
 
 ![Gestion des pages](/images/screenshots/fr/light/page-management.png#light-only)
