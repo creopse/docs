@@ -18,7 +18,7 @@ Il apparaît une fois activé dans les [paramètres](./settings), et si votre r�
 3. Choisissez la longueur, le ton et la langue, puis **Écrire le brouillon**. Cela peut prendre une minute.
 4. Relisez le brouillon, vérifiez les faits, puis **Utiliser ce brouillon**.
 
-Ce qui manque à vos notes reste entre crochets, par exemple **[À compléter : date]**. S'il en reste au moment de publier, l'administration vous avertit.
+Ce qui manque à vos notes reste entre crochets, par exemple **[À compléter : date]**. S'il en reste au moment de publier, ou dans une ancienne version que vous restaurez dans un article publié, l'administration vous avertit.
 
 ::: warning
 L'assistant a pour consigne de ne rien inventer, mais il peut se tromper. Vérifiez les noms, les dates et les chiffres avant de publier.

@@ -26,6 +26,8 @@ Sur la page de connexion, cliquez ensuite sur **Se connecter avec une clé d'acc
 
 Si vous perdez un appareil, supprimez sa clé d'accès dans cette liste. Vous recevez un e-mail chaque fois qu'une clé est ajoutée à votre compte : si ce n'est pas vous, supprimez-la et changez votre mot de passe.
 
+Si vous oubliez votre mot de passe et le réinitialisez par e-mail, vos clés d'accès sont supprimées par sécurité. Ajoutez-les de nouveau ensuite.
+
 ## Protéger la connexion avec une application de codes
 
 Une application de votre téléphone, comme Google Authenticator ou 1Password, donne un code à saisir après votre mot de passe. Quelqu'un qui connaît votre mot de passe ne peut alors pas se connecter.

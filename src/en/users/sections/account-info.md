@@ -26,6 +26,8 @@ On the login page, then click **Log in with a passkey**.
 
 If you lose a device, delete its passkey from this list. You receive an email each time a passkey is added to your account: if it was not you, delete it and change your password.
 
+If you forget your password and reset it by email, your passkeys are removed for safety. Add them again afterwards.
+
 ## Protecting the sign-in with an authenticator app
 
 An app on your phone, such as Google Authenticator or 1Password, gives a code to enter after your password. Someone who knows your password then cannot sign in.
