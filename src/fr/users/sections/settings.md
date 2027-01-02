@@ -4,7 +4,7 @@ layout: doc
 
 # Paramètres
 
-Configurez les options générales de votre site, réparties en onglets : **Général**, **Apparence**, **Contenu**, **Traduction**, **Sécurité**, **E-mails** et **Webhooks**. Un plugin qui a des paramètres ajoute son propre onglet.
+Configurez les options générales de votre site, réparties en onglets : **Général**, **Apparence**, **Contenu**, **Traduction**, **Assistant IA**, **Sécurité**, **E-mails** et **Webhooks**. Un plugin qui a des paramètres ajoute son propre onglet.
 
 ![Paramètres](/images/screenshots/fr/light/settings.png#light-only)
 ![Paramètres](/images/screenshots/fr/dark/settings.png#dark-only)
@@ -26,7 +26,11 @@ Sous **Langues du site**, **Une adresse par langue** aide les moteurs de recherc
 
 ## Traduction
 
-Avec une clé d'API Google Translate ou DeepL, un bouton traduit les champs multilingues. Google est utilisé si les deux clés sont renseignées.
+Un bouton traduit les champs multilingues avec le service de votre choix : Google Translate ou DeepL, avec une clé d'API de leur part, ou l'assistant IA.
+
+## Assistant IA
+
+L'[assistant IA](./assistant) propose des textes : brouillons, corrections, textes alternatifs des images. Il lui faut une clé d'Anthropic (Claude) ou d'OpenAI, payée à l'usage. Fixez la dépense maximale par mois : une fois atteinte, l'assistant s'arrête jusqu'au mois suivant.
 
 ## E-mails
 

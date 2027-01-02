@@ -4,7 +4,7 @@ layout: doc
 
 # Settings
 
-Configure your site's general options, organized into tabs: **General**, **Appearance**, **Content**, **Translation**, **Security**, **Emails** and **Webhooks**. A plugin that has settings adds its own tab.
+Configure your site's general options, organized into tabs: **General**, **Appearance**, **Content**, **Translation**, **AI assistant**, **Security**, **Emails** and **Webhooks**. A plugin that has settings adds its own tab.
 
 ![Settings](/images/screenshots/en/light/settings.png#light-only)
 ![Settings](/images/screenshots/en/dark/settings.png#dark-only)
@@ -26,7 +26,11 @@ Graphic elements of the administration (logo, icon, and their monochrome version
 
 ## Translation
 
-With a Google Translate or DeepL API key, a button translates the multilingual fields. Google is used when both keys are set.
+A button translates the multilingual fields with the service of your choice: Google Translate or DeepL, with an API key of theirs, or the AI assistant.
+
+## AI assistant
+
+The [AI assistant](./assistant) suggests texts: drafts, corrections, alternative texts of the images. It needs a key of Anthropic (Claude) or OpenAI, paid by use. Set the most to spend each month: once it is reached, the assistant stops until the next one.
 
 ## Emails
 

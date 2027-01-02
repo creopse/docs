@@ -2,6 +2,10 @@
 
 The numbers are those of the admin panel, shown on the **About** page.
 
+## v0.15.0 — January 2027
+
+Forms made in the admin panel, with their inbox. AI assistant, with your Claude or OpenAI key: article drafts, help with writing, translation, alternative texts and page descriptions. Redirects and missing pages. Title, description and sharing image of each page, which can also be hidden from the search engines. One address per language, if you choose so. The media library shows where a file is used. Webhooks to other tools. Sign-in with the fingerprint or the face, or with an authenticator app. The server now refuses a form of the site that lacks a required field: try each one once after the update. Shipped with Creopse 0.7.0.
+
 ## v0.14.2 — December 2026
 
 The guided tour now follows what the screen shows when it starts, and its bubbles look right in the dark theme. Security updates of the dependencies. Shipped with Creopse 0.6.3.
