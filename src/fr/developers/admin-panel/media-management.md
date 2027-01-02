@@ -24,6 +24,8 @@ Les informations d'une image ont un champ **Texte alternatif**, un par langue. I
 
 Il s'écrit une seule fois : le site l'utilise partout où l'image est affichée, y compris dans les textes des articles. Laissez-le vide pour une image purement décorative. Côté gabarit, voir les [images](../development/utilities#texte-alternatif).
 
+Pour retrouver les images à décrire, ouvrez l'onglet **Images** de la médiathèque et cochez **Sans texte alternatif**.
+
 ## Actions
 
 **Ajouter** téléverse un nouveau fichier. Chaque fichier propose ensuite quatre actions : voir ses informations, le dupliquer, le modifier (nom, texte alternatif...) et le supprimer. Une case à cocher par fichier permet d'appliquer une action à plusieurs fichiers sélectionnés à la fois.

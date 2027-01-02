@@ -24,6 +24,8 @@ The information of an image has an **Alternative text** field, one per language.
 
 It is written once: the site uses it wherever the image is shown, in the texts of the articles too. Leave it empty for an image that is purely decorative. In the templates, see the [images](../development/utilities#alternative-text).
 
+To find the images left to describe, open the **Images** tab of the media library and tick **Without alternative text**.
+
 ## Actions
 
 **Add** uploads a new file. Each file then offers four actions: view its information, duplicate it, edit it (name, alt text...), and delete it. A checkbox on each file lets you apply an action to several selected files at once.

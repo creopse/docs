@@ -28,6 +28,8 @@ The information of an image has an **Alternative text** field, one per language.
 
 It is written once: the site uses it wherever the image is shown, in the texts of the articles too. Leave it empty for an image that is purely decorative.
 
+To find the images left to describe, open the **Images** tab of the media library and tick **Without alternative text**.
+
 ## Actions on a file
 
 Each thumbnail offers four actions: view the file's information, duplicate it, edit it (name, alt text...), and delete it.

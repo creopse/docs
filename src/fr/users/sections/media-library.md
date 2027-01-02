@@ -28,6 +28,8 @@ Les informations d'une image ont un champ **Texte alternatif**, un par langue. I
 
 Il s'écrit une seule fois : le site l'utilise partout où l'image est affichée, y compris dans les textes des articles. Laissez-le vide pour une image purement décorative.
 
+Pour retrouver les images à décrire, ouvrez l'onglet **Images** de la médiathèque et cochez **Sans texte alternatif**.
+
 ## Actions sur un fichier
 
 Chaque vignette propose quatre actions : voir les informations du fichier, le dupliquer, le modifier (nom, texte alternatif...) et le supprimer.
