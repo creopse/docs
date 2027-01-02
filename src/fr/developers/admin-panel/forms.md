@@ -31,7 +31,7 @@ L'onglet **Après l'envoi** règle le message affiché au visiteur, les adresses
 
 Ajoutez la section **Formulaire** à une page, puis choisissez le formulaire. Le site n'a besoin d'aucun code.
 
-Pour le placer ailleurs, utilisez le composant avec le **Nom dans le code**, que la liste des formulaires affiche et permet de copier :
+Pour le placer ailleurs, utilisez le composant avec le **Nom du formulaire**, que la liste des formulaires affiche et permet de copier :
 
 ::: code-group
 

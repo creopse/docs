@@ -31,7 +31,7 @@ The **After sending** tab sets the message shown to the visitor, the addresses t
 
 Add the **Form** section to a page, then choose the form. The site needs no code for it.
 
-To place it elsewhere, use the component with the **Name in the code**, which the list of forms shows and copies:
+To place it elsewhere, use the component with the **Form name**, which the list of forms shows and copies:
 
 ::: code-group
 
