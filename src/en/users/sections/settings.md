@@ -4,7 +4,7 @@ layout: doc
 
 # Settings
 
-Configure your site's general options, organized into tabs: **General**, **Appearance**, **Content**, **Translation**, **Security** and **Emails**. A plugin that has settings adds its own tab.
+Configure your site's general options, organized into tabs: **General**, **Appearance**, **Content**, **Translation**, **Security**, **Emails** and **Webhooks**. A plugin that has settings adds its own tab.
 
 ![Settings](/images/screenshots/en/light/settings.png#light-only)
 ![Settings](/images/screenshots/en/dark/settings.png#dark-only)
@@ -31,6 +31,12 @@ With a Google Translate or DeepL API key, a button translates the multilingual f
 Until the mail server is set, no email leaves: neither the password links nor the sign-in codes. The dashboard reminds you of it.
 
 Fill in the SMTP details given by your host or your sending service, then the address that will receive the test email. **Test and save** sends this email first, then asks for your password. If the test fails, nothing is saved and the reason is shown.
+
+## Webhooks
+
+A webhook tells another tool, such as your CRM, a spreadsheet, Zapier or Make, as soon as a form message arrives or a content changes. Paste the address that this tool gives you, choose what it follows, then press **Test** to check that a message arrives.
+
+**History** shows what was sent and the answer. A message that does not arrive is sent again by itself several times.
 
 ## Global actions
 

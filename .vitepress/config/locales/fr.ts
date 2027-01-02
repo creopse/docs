@@ -208,6 +208,7 @@ function developerDocs(): DefaultTheme.SidebarItem[] {
         { text: 'Gestion des médias', link: 'admin-panel/media-management' },
         { text: 'Plugins', link: 'admin-panel/plugins' },
         { text: 'Personalisation', link: 'admin-panel/customization' },
+        { text: 'Webhooks', link: 'admin-panel/webhooks' },
       ],
     },
     {

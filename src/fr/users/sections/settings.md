@@ -4,7 +4,7 @@ layout: doc
 
 # Paramètres
 
-Configurez les options générales de votre site, réparties en onglets : **Général**, **Apparence**, **Contenu**, **Traduction**, **Sécurité** et **E-mails**. Un plugin qui a des paramètres ajoute son propre onglet.
+Configurez les options générales de votre site, réparties en onglets : **Général**, **Apparence**, **Contenu**, **Traduction**, **Sécurité**, **E-mails** et **Webhooks**. Un plugin qui a des paramètres ajoute son propre onglet.
 
 ![Paramètres](/images/screenshots/fr/light/settings.png#light-only)
 ![Paramètres](/images/screenshots/fr/dark/settings.png#dark-only)
@@ -31,6 +31,12 @@ Avec une clé d'API Google Translate ou DeepL, un bouton traduit les champs mult
 Tant que le serveur d'envoi n'est pas réglé, aucun e-mail ne part : ni les liens de mot de passe, ni les codes de connexion. Le tableau de bord le rappelle.
 
 Renseignez les informations SMTP données par votre hébergeur ou votre service d'envoi, puis l'adresse qui recevra l'e-mail d'essai. **Essayer et enregistrer** envoie d'abord cet e-mail, puis demande votre mot de passe. Si l'essai échoue, rien n'est enregistré et la raison s'affiche.
+
+## Webhooks
+
+Un webhook prévient un autre outil, comme votre CRM, un tableur, Zapier ou Make, dès qu'un message de formulaire arrive ou qu'un contenu change. Collez l'adresse que cet outil vous donne, choisissez ce qu'il suit, puis appuyez sur **Tester** pour vérifier qu'un message arrive.
+
+**Historique** montre ce qui a été envoyé et la réponse. Un message qui n'arrive pas est renvoyé tout seul plusieurs fois.
 
 ## Actions globales
 
