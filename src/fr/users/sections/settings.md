@@ -18,6 +18,8 @@ Sous **Commentaires et newsletter**, deux choix, activés sur un nouveau site :
 - **Valider les commentaires avant de les publier** : un commentaire ne paraît sur le site qu'une fois publié par vous, voir [Gestion des actualités](./news-management#commentaires).
 - **Confirmer les adresses de la newsletter** : la personne qui s'inscrit reçoit un e-mail avec un lien, et n'est abonnée qu'après l'avoir utilisé. Il faut un serveur d'envoi : sans lui, les adresses sont ajoutées directement.
 
+Sous **Langues du site**, **Une adresse par langue** aide les moteurs de recherche à trouver le site dans chaque langue. La langue par défaut garde ses adresses, l'autre ajoute son code : `/contact` et `/en/contact`. Le choix est désactivé au départ : demandez à votre développeur si votre site est prêt avant de l'activer, et ne changez plus la langue par défaut ensuite, car les adresses déjà connues des moteurs changeraient.
+
 ## Apparence
 
 Éléments graphiques de l'administration (logo, icône, et leurs versions monochromes) et personnalisation des pages d'authentification (image et couleur d'arrière-plan, en mode clair et sombre).

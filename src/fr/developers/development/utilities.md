@@ -37,7 +37,8 @@ Les composables/hooks portent le même nom et la même signature sur les deux st
 | `resolveUrl` | `(path) => string` | Résout une URL relative vers l'URL de base de l'API. |
 | `openLink` | `(entity) => void` | Ouvre un lien (id de menu, URL brute, ou route Inertia) — voir [Liens et boutons CTA](./sections-widgets#liens-et-boutons-cta). |
 | `languages` | `Language[]` | Langues disponibles (`fr`, `en`). |
-| `updateLang` | `(val, reload?, updateUserPrefs?) => Promise<void>` | Change la langue active. |
+| `updateLang` | `(val, reload?, updateUserPrefs?) => Promise<void>` | Change la langue active, et ouvre la page à son adresse dans cette langue si le site en a [une par langue](./seo#une-adresse-par-langue). |
+| `localizePath` | `(path, lang?) => string` | Chemin d'une page dans une langue, par défaut celle affichée : `/contact` donne `/en/contact`. |
 | `socialNetworks` | `{ name; icon }[]` | Liste des réseaux sociaux supportés (boucle Header/Footer). |
 | `detectSocialNetwork` | `(url) => { name; icon } \| null` | Détecte le réseau social d'une URL. |
 | `isXlScreen` / `isLgScreen` / `isMdScreen` / `isSmScreen` / `is2XlScreen` | `Ref<boolean>` (Vue) | Points de rupture responsive courants. |

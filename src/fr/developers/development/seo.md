@@ -21,6 +21,31 @@ Pour écrire vos propres règles, créez `public/robots.txt` ou `public/sitemap.
 
 Une page [cachée des moteurs de recherche](../admin-panel/content-management/pages#cacher-une-page) est absente du plan du site, et toutes ses adresses répondent avec l'en-tête `X-Robots-Tag: noindex`. Le template n'a rien à faire. Ne l'interdisez pas en plus dans `robots.txt` : les moteurs ne liraient plus cet en-tête. Si un cache ou un proxy sert vos pages, il doit le transmettre.
 
+## Une adresse par langue
+
+Par défaut, un site bilingue a une seule adresse par page, et la langue est choisie dans le navigateur : les moteurs de recherche n'en voient qu'une. **Paramètres > Général > Langues du site** donne une adresse à chaque langue :
+
+| Langue | Accueil | Page |
+| --- | --- | --- |
+| Par défaut (ici le français) | `/` | `/a-propos` |
+| Autre | `/en` | `/en/a-propos` |
+
+- Les adresses de la langue par défaut ne changent pas. `/fr/a-propos` mène à `/a-propos` avec une redirection permanente.
+- L'adresse fixe la langue du site, quels que soient le navigateur et un choix précédent. Personne n'est redirigé selon sa langue.
+- Chaque page annonce l'autre langue avec `hreflang`, dans son en-tête et dans le plan du site.
+- Les menus, les permaliens et les liens Inertia restent dans la langue affichée. Les routes ne changent pas : Creopse retire la langue de l'adresse avant de les chercher, et une route du site qui commence par `/en` garde la priorité.
+- Une redirection écrite sans langue vaut pour toutes.
+
+Dans un template, `updateLang('en')` ouvre la page affichée à son adresse en anglais. Pour un lien `<a>` écrit à la main, passez son chemin à `localizePath` :
+
+```vue
+<a :href="localizePath('/contact')">{{ $t('Contact') }}</a>
+```
+
+::: warning
+Activez ce réglage quand le site utilise une version de `@creopse/vue` ou `@creopse/react` qui fournit `localizePath`. Avec une version plus ancienne, le sélecteur de langue du site n'a plus d'effet.
+:::
+
 ## Balises des pages
 
 La vue `creopse::head` écrit la description, l'adresse canonique, les balises Open Graph et Twitter, et les données structurées (`Article` pour un article, `WebSite` pour l'accueil). `resources/views/app.blade.php` l'inclut :
