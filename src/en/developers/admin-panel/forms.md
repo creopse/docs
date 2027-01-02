@@ -11,7 +11,9 @@ The **Forms** screen makes the forms of the site, such as a contact form or a qu
 
 ## Making a form
 
-**Add a form** opens a form that already has a name, an email and a message. Each field has:
+**Add a form** opens a form that already has a name, an email and a message. The **Form name** is what the code of the site uses. It is made from the title, and you can choose another one. When you change it, the pages that show the form follow, and the former names still lead to it: no other form can take them. Use the new name in the code all the same.
+
+Each field has:
 
 | Setting | Role |
 | --- | --- |

@@ -11,7 +11,9 @@ L'écran **Formulaires** crée les formulaires du site, comme un formulaire de c
 
 ## Créer un formulaire
 
-**Ajouter un formulaire** ouvre un formulaire qui a déjà un nom, un e-mail et un message. Chaque champ a :
+**Ajouter un formulaire** ouvre un formulaire qui a déjà un nom, un e-mail et un message. Le **Nom du formulaire** est celui qu'utilise le code du site. Il est tiré du titre, et vous pouvez en choisir un autre. Quand vous le changez, les pages qui affichent le formulaire suivent, et les anciens noms y mènent toujours : aucun autre formulaire ne peut les prendre. Mettez tout de même le nouveau nom dans le code.
+
+Chaque champ a :
 
 | Réglage | Rôle |
 | --- | --- |
