@@ -33,7 +33,7 @@ For the session cookie to work cross-origin (SPA on one domain, API on another),
 | `POST` | `/auth/phone` | Sends a verification code by SMS. | Public |
 | `POST` | `/auth/phone/verify` | Validates the code sent, logs in. | Public |
 | `POST` | `/auth/send-password-link` | Sends a password reset link. Always answers the same way, whether or not the address has an account. | Public |
-| `POST` | `/auth/reset-password` | Resets the password using the received link, and signs the user out everywhere. | Public |
+| `POST` | `/auth/reset-password` | Resets the password using the received link, signs the user out everywhere and removes their passkeys. | Public |
 | `POST` | `/auth/edit-password` | Changes the password (`currentPassword` required), and signs out the user's other sessions and tokens. | Authenticated |
 | `POST` | `/auth/edit-email` | Changes the email (`currentPassword` required) — resets verification, sends a verification link to the new address and a notice to the previous one. | Authenticated |
 | `POST` | `/auth/edit-username` | Changes the username. | Authenticated |
@@ -139,6 +139,7 @@ A passkey signs an account in with the fingerprint, the face or the code of its 
 - The password is asked for before adding one, and an email tells the owner of the account. An account can have 20.
 - The site only keeps the public part of the key.
 - Changing the password does not remove the passkeys. When in doubt, check their list too.
+- A reset by email removes them all, and an email tells the owner of the account. The [authenticator app](#authenticator-app) stays: without it, reading someone's emails would be enough to sign in as them.
 
 ::: warning
 Browsers only accept passkeys over HTTPS, on a domain name (or on `localhost`). A passkey only works for the domain it was created on. To use the same ones on `example.com` and `admin.example.com`, set `CREOPSE_PASSKEYS_DOMAIN=example.com` in `.env` before adding the first ones: changing it later makes the existing passkeys unusable.

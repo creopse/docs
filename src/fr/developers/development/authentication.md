@@ -33,7 +33,7 @@ Pour que le cookie de session fonctionne en cross-origin (SPA sur un domaine, AP
 | `POST` | `/auth/phone` | Envoi d'un code de vérification par SMS. | Public |
 | `POST` | `/auth/phone/verify` | Validation du code envoyé, connexion. | Public |
 | `POST` | `/auth/send-password-link` | Envoi d'un lien de réinitialisation de mot de passe. Répond toujours de la même façon, que l'adresse ait un compte ou non. | Public |
-| `POST` | `/auth/reset-password` | Réinitialisation via le lien reçu ; déconnecte l'utilisateur partout. | Public |
+| `POST` | `/auth/reset-password` | Réinitialisation via le lien reçu ; déconnecte l'utilisateur partout et supprime ses clés d'accès. | Public |
 | `POST` | `/auth/edit-password` | Changement de mot de passe (`currentPassword` requis) ; déconnecte les autres sessions et tokens de l'utilisateur. | Authentifié |
 | `POST` | `/auth/edit-email` | Changement d'email (`currentPassword` requis) — réinitialise la vérification, envoie un lien de vérification à la nouvelle adresse et un avertissement à l'ancienne. | Authentifié |
 | `POST` | `/auth/edit-username` | Changement d'identifiant. | Authentifié |
@@ -139,6 +139,7 @@ Une clé d'accès (*passkey*) connecte un compte avec l'empreinte, le visage ou 
 - Le mot de passe est demandé avant d'en ajouter une, et un e-mail prévient le titulaire du compte. Un compte peut en avoir 20.
 - Le site ne garde que la partie publique de la clé.
 - Un changement de mot de passe ne supprime pas les clés d'accès. En cas de doute, vérifiez aussi leur liste.
+- Une réinitialisation par e-mail les supprime toutes, et un e-mail le dit au titulaire du compte. L'[application de codes](#application-de-codes) reste : sans elle, lire les e-mails de quelqu'un suffirait pour se connecter à sa place.
 
 ::: warning
 Les navigateurs n'acceptent les clés d'accès qu'en HTTPS, sur un nom de domaine (ou sur `localhost`). Une clé ne fonctionne que pour le domaine où elle a été créée. Pour que les mêmes servent sur `example.com` et `admin.example.com`, indiquez `CREOPSE_PASSKEYS_DOMAIN=example.com` dans `.env` avant d'ajouter les premières : changer ce réglage ensuite rend les clés existantes inutilisables.

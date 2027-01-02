@@ -2,7 +2,7 @@
  "openapi": "3.1.0",
  "info": {
   "title": "Creopse API",
-  "version": "0.7.0",
+  "version": "0.7.1",
   "license": {
    "name": "Proprietary",
    "url": "https://github.com/creopse/laravel-package/blob/master/LICENSE.md"

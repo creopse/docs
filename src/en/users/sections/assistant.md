@@ -18,7 +18,7 @@ It appears once it is turned on in the [settings](./settings), and if your role 
 3. Choose the length, the tone and the language, then **Write the draft**. It can take a minute.
 4. Read the draft, check the facts, then **Use this draft**.
 
-What your notes lack is left between square brackets, such as **[To complete: date]**. If one is left when you publish, the panel warns you.
+What your notes lack is left between square brackets, such as **[To complete: date]**. If one is left when you publish, or in an old version that you restore in a published article, the panel warns you.
 
 ::: warning
 The assistant is told to make nothing up, but it can be wrong. Check the names, the dates and the figures before publishing.

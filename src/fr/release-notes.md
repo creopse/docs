@@ -2,6 +2,10 @@
 
 Les numéros sont ceux de l'administration, affichés dans la page **À propos**.
 
+## v0.15.1 — Janvier 2027
+
+Restaurer une ancienne version d'un article publié vous avertit s'il y reste des informations à compléter. Réinitialiser un mot de passe par e-mail supprime les clés d'accès du compte. Livrée avec Creopse 0.7.1.
+
 ## v0.15.0 — Janvier 2027
 
 Formulaires créés dans l'administration, avec leur boîte de réception. Assistant IA, avec votre clé Claude ou OpenAI : brouillons d'articles, aide à l'écriture, traduction, textes alternatifs et descriptions des pages. Redirections et pages introuvables. Titre, description et image de partage de chaque page, qu'on peut aussi cacher des moteurs de recherche. Une adresse par langue, au choix. La médiathèque montre où un fichier est utilisé. Webhooks vers d'autres outils. Connexion par empreinte ou visage, ou avec une application de codes. Le serveur refuse désormais un formulaire du site auquel il manque un champ obligatoire : essayez chacun une fois après la mise à jour. Livrée avec Creopse 0.7.0.

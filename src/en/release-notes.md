@@ -2,6 +2,10 @@
 
 The numbers are those of the admin panel, shown on the **About** page.
 
+## v0.15.1 — January 2027
+
+Restoring an old version of a published article warns you if it still has facts to complete. Resetting a password by email removes the passkeys of the account. Shipped with Creopse 0.7.1.
+
 ## v0.15.0 — January 2027
 
 Forms made in the admin panel, with their inbox. AI assistant, with your Claude or OpenAI key: article drafts, help with writing, translation, alternative texts and page descriptions. Redirects and missing pages. Title, description and sharing image of each page, which can also be hidden from the search engines. One address per language, if you choose so. The media library shows where a file is used. Webhooks to other tools. Sign-in with the fingerprint or the face, or with an authenticator app. The server now refuses a form of the site that lacks a required field: try each one once after the update. Shipped with Creopse 0.7.0.
