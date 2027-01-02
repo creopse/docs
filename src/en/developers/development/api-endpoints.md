@@ -10,7 +10,7 @@ Creopse exposes a complete REST API under `/api` — it's what the admin interfa
 
 The API is described in the [OpenAPI](https://www.openapis.org) 3.1 format: every address, what it takes, what it answers, its errors and the permission it needs. This page only gives an overview.
 
-- [Download `openapi.json`](/openapi.json){download target="_self"}, for the latest version of Creopse;
+- <a href="/docs/openapi.json" download>Download `openapi.json`</a>, for the latest version of Creopse;
 - or take the one of the site, which matches its version exactly: `vendor/creopse/creopse/openapi/openapi.json`.
 
 What it is good for:

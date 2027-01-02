@@ -10,7 +10,7 @@ Creopse expose une API REST complète sous `/api` — c'est elle que consomme l'
 
 L'API est décrite au format [OpenAPI](https://www.openapis.org) 3.1 : toutes les adresses, ce qu'elles reçoivent, ce qu'elles répondent, leurs erreurs et la permission qu'elles demandent. Cette page n'en donne qu'un aperçu.
 
-- [Télécharger `openapi.json`](/openapi.json){download target="_self"}, pour la dernière version de Creopse ;
+- <a href="/docs/openapi.json" download>Télécharger `openapi.json`</a>, pour la dernière version de Creopse ;
 - ou prendre celui du site, qui correspond exactement à sa version : `vendor/creopse/creopse/openapi/openapi.json`.
 
 Ce qu'on peut en faire :
