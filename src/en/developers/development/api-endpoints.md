@@ -73,6 +73,13 @@ The core of the API — consumed both by the admin interface (writes) and by fro
 | `POST` | `/content-model-items/list` | `manage-content` |
 | `GET` | `/content-model-items/search/{query?}/{contentModelId?}` | `manage-content` |
 | `PUT` | `/content-model-items/related/{contentModelItem}` | `manage-content` |
+| `GET` | `/site-forms/{name}` | Public |
+| `POST` | `/site-forms/{name}/messages` | Public |
+| `GET` | `/forms` | `manage-content`, `use-visual-editor` or `manage-form-messages` |
+| `POST` `PUT` `DELETE` | `/forms`, `/forms/{form}` | `manage-content` |
+| `GET` `PUT` | `/form-messages`, `/form-messages/{formMessage}` | `manage-form-messages` |
+| `POST` | `/form-messages/delete` | `manage-form-messages` |
+| `GET` | `/form-messages/{formMessage}/files/{key}`, `/forms/{form}/export` | `manage-form-messages` |
 | `GET` | `/permalinks`, `/permalinks/{permalink}` | Public |
 | `POST` `PUT` `DELETE` | `/permalinks`, `/permalinks/{permalink}` | `manage-content` |
 
