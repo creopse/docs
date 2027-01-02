@@ -180,6 +180,7 @@ Voir [Authentification](./authentication#roles-et-permissions) pour le détail d
 | `POST` | `/media-files/list`, `/media-files/paths/list` | idem |
 | `GET` | `/media-files/upload/limits` — taille maximale en octets et extensions refusées | `upload-media` |
 | `POST` | `/media-files/upload`, `/media-files/replace/{mediaFile}` | `upload-media` |
+| `PUT` | `/media-files/{mediaFile}` — le texte alternatif, `alt` | `upload-media` |
 | `POST` | `/media-files/delete` | `delete-media` |
 | `DELETE` | `/media-files/{mediaFile}` (+ `force`, réservé aux fichiers de la corbeille, et `force/all`) | `delete-media` |
 | `PUT` | `/media-files/restore/{mediaFile}` | `delete-media` |

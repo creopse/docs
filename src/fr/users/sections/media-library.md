@@ -19,6 +19,17 @@ La médiathèque centralise toutes les images, vidéos, audios et documents de v
 
 Le bouton **Ajouter** en haut à droite ouvre le téléversement d'un nouveau fichier.
 
+## Décrire une image
+
+Les informations d'une image ont un champ **Texte alternatif**, un par langue. Il dit ce que l'image montre aux personnes qui ne la voient pas, et aux moteurs de recherche. Écrivez une phrase courte, comme vous la décririez au téléphone, sans commencer par « Image de ».
+
+![Texte alternatif](/images/screenshots/fr/light/image-alt.png#light-only)
+![Texte alternatif](/images/screenshots/fr/dark/image-alt.png#dark-only)
+
+Il s'écrit une seule fois : le site l'utilise partout où l'image est affichée, y compris dans les textes des articles. Laissez-le vide pour une image purement décorative.
+
+Pour retrouver les images à décrire, ouvrez l'onglet **Images** de la médiathèque et cochez **Sans texte alternatif**.
+
 ## Actions sur un fichier
 
 Chaque vignette propose ces actions : voir les informations du fichier, copier son adresse, le modifier si c'est une image, et le supprimer.

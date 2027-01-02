@@ -19,6 +19,17 @@ The media library centralizes all of your site's images, videos, audio files, an
 
 The **Add** button at the top right opens the upload dialog for a new file.
 
+## Describe an image
+
+The information of an image has an **Alternative text** field, one per language. It says what the image shows to the people who do not see it, and to the search engines. Write a short sentence, as you would describe it on the phone, without starting with "Image of".
+
+![Alternative text](/images/screenshots/en/light/image-alt.png#light-only)
+![Alternative text](/images/screenshots/en/dark/image-alt.png#dark-only)
+
+It is written once: the site uses it wherever the image is shown, in the texts of the articles too. Leave it empty for an image that is purely decorative.
+
+To find the images left to describe, open the **Images** tab of the media library and tick **Without alternative text**.
+
 ## Actions on a file
 
 Each thumbnail offers these actions: view the file's information, copy its address, edit it when it is an image, and delete it.

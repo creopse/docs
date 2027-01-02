@@ -15,6 +15,17 @@ The media library centralizes the site's images, videos, audio files, and docume
 - The **Months** filter and the **Search** field narrow down the list further.
 - The **Trash** tab groups deleted files (deletion is reversible).
 
+## Describe an image
+
+The information of an image has an **Alternative text** field, one per language. It says what the image shows to the people who do not see it, and to the search engines. Write a short sentence, as you would describe it on the phone, without starting with "Image of".
+
+![Alternative text](/images/screenshots/en/light/image-alt.png#light-only)
+![Alternative text](/images/screenshots/en/dark/image-alt.png#dark-only)
+
+It is written once: the site uses it wherever the image is shown, in the texts of the articles too. Leave it empty for an image that is purely decorative. In the templates, see the [images](../development/utilities#alternative-text).
+
+To find the images left to describe, open the **Images** tab of the media library and tick **Without alternative text**.
+
 ## Actions
 
 **Add** uploads a new file. Each file then offers these actions: view its information, copy its address, edit it when it is an image, and delete it. A checkbox on each file lets you apply an action to several selected files at once.
