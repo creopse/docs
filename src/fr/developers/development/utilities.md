@@ -31,12 +31,14 @@ Les composables/hooks portent le même nom et la même signature sur les deux st
 | `tr` | `(data, lang?) => string` | Traduit un champ `i18n-text`. |
 | `rHtml` | `(data, lang?) => string` | Traduit et résout un champ `i18n-editor` (toujours via `v-html`/`dangerouslySetInnerHTML`). |
 | `fileUrl` | `(path) => string` | URL absolue d'un fichier (`storage/<path>`). |
+| `imageAlt` | `(path, lang?) => string` | [Texte alternatif](#texte-alternatif) d'une image de la médiathèque, `''` sans texte. |
 | `getImage` | `(path, size?) => Promise<string>` | URL de la copie demandée (`small`/`medium`/`large`/`original`), en WebP si elle existe, repli sur l'original. Interroge le serveur : pour afficher une image, préférez [`Image`](#images). |
 | `getVideoThumbnail` | `(path) => string` | URL de la miniature d'une vidéo. |
 | `resolveUrl` | `(path) => string` | Résout une URL relative vers l'URL de base de l'API. |
 | `openLink` | `(entity) => void` | Ouvre un lien (id de menu, URL brute, ou route Inertia) — voir [Liens et boutons CTA](./sections-widgets#liens-et-boutons-cta). |
 | `languages` | `Language[]` | Langues disponibles (`fr`, `en`). |
-| `updateLang` | `(val, reload?, updateUserPrefs?) => Promise<void>` | Change la langue active. |
+| `updateLang` | `(val, reload?, updateUserPrefs?) => Promise<void>` | Change la langue active, et ouvre la page à son adresse dans cette langue si le site en a [une par langue](./seo#une-adresse-par-langue). |
+| `localizePath` | `(path, lang?) => string` | Chemin d'une page dans une langue, par défaut celle affichée : `/contact` donne `/en/contact`. |
 | `socialNetworks` | `{ name; icon }[]` | Liste des réseaux sociaux supportés (boucle Header/Footer). |
 | `detectSocialNetwork` | `(url) => { name; icon } \| null` | Détecte le réseau social d'une URL. |
 | `isXlScreen` / `isLgScreen` / `isMdScreen` / `isSmScreen` / `is2XlScreen` | `Ref<boolean>` (Vue) | Points de rupture responsive courants. |
@@ -145,11 +147,11 @@ Avec `sizes`, indiquez la largeur d'affichage de l'image : le navigateur choisit
 ::: code-group
 
 ```vue [Vue]
-<Image :src="data.cover" alt="" sizes="(max-width: 768px) 100vw, 50vw" />
+<Image :src="data.cover" sizes="(max-width: 768px) 100vw, 50vw" />
 ```
 
 ```tsx [React]
-<Image src={data.cover} alt="" sizes="(max-width: 768px) 100vw, 50vw" />
+<Image src={data.cover} sizes="(max-width: 768px) 100vw, 50vw" />
 ```
 
 :::
@@ -159,6 +161,18 @@ Avec `sizes`, donnez une largeur à l'image en CSS (`width: 100%`, par exemple).
 :::
 
 Une balise `<img>` avec `fileUrl(...)` continue d'afficher l'image d'origine. Les GIF gardent leur animation et n'ont pas de copie WebP. Les réglages sont dans la [configuration](./configuration#images).
+
+### Texte alternatif
+
+Le composant `Image` affiche le texte écrit dans la médiathèque, dans la langue du visiteur, et `rHtml` l'ajoute aux images des contenus qui n'en ont pas. Donnez un `alt` pour le remplacer, ou `alt=""` pour une image décorative. Avec une balise `<img>`, demandez-le :
+
+```vue
+<img :src="fileUrl(data.cover)" :alt="imageAlt(data.cover)" />
+```
+
+Le serveur joint à chaque page les textes des images qu'elle reçoit, dans la prop partagée `imageAlts`. Pour une image chargée ensuite par l'API, le texte est dans le champ `alt` du fichier.
+
+### Images déjà présentes
 
 Les copies des images déjà présentes sont créées par `php artisan creopse:update`, ou par cette commande :
 
@@ -177,6 +191,7 @@ php artisan creopse:generate-thumbnails
 | Icône SVG d'un champ `icon` (donnée en base) | `<ContentIcon :data="..." :size="42" />` | `<ContentIcon data={...} size={42} />` (`@arkn/react-icon-picker`) |
 | Icône statique (MDI, Bootstrap Icons...) | `<Icon icon="mdi:..." />` | `<Icon icon="mdi:..." />` (`@iconify/react`) |
 | Barre collante | `<StickyTop>` / `<StickyBottom>` | `<StickyTop>` / `<StickyBottom>` |
+| Piège à robots d'un formulaire | `<SpamTrap />` | `<SpamTrap />` |
 | Troncature de texte avec « lire plus » | `<ReadMore :text="..." />` | `<ReadMore text={...} />` |
 
 ::: warning

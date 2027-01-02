@@ -4,7 +4,7 @@ layout: doc
 
 # Paramètres
 
-Configurez les options générales de votre site, réparties en onglets : **Général**, **Apparence**, **Contenu**, **Traduction**, **Sécurité** et **E-mails**. Un plugin qui a des paramètres ajoute son propre onglet.
+Configurez les options générales de votre site, réparties en onglets : **Général**, **Apparence**, **Contenu**, **Traduction**, **Assistant IA**, **Sécurité**, **E-mails** et **Webhooks**. Un plugin qui a des paramètres ajoute son propre onglet.
 
 ![Paramètres](/images/screenshots/fr/light/settings.png#light-only)
 ![Paramètres](/images/screenshots/fr/dark/settings.png#dark-only)
@@ -18,19 +18,31 @@ Sous **Commentaires et newsletter**, deux choix, activés sur un nouveau site :
 - **Valider les commentaires avant de les publier** : un commentaire ne paraît sur le site qu'une fois publié par vous, voir [Gestion des actualités](./news-management#commentaires).
 - **Confirmer les adresses de la newsletter** : la personne qui s'inscrit reçoit un e-mail avec un lien, et n'est abonnée qu'après l'avoir utilisé. Il faut un serveur d'envoi : sans lui, les adresses sont ajoutées directement.
 
+Sous **Langues du site**, **Une adresse par langue** aide les moteurs de recherche à trouver le site dans chaque langue. La langue par défaut garde ses adresses, l'autre ajoute son code : `/contact` et `/en/contact`. Le choix est désactivé au départ : demandez à votre développeur si votre site est prêt avant de l'activer, et ne changez plus la langue par défaut ensuite, car les adresses déjà connues des moteurs changeraient.
+
 ## Apparence
 
 Éléments graphiques de l'administration (logo, icône, et leurs versions monochromes) et personnalisation des pages d'authentification (image et couleur d'arrière-plan, en mode clair et sombre).
 
 ## Traduction
 
-Avec une clé d'API Google Translate ou DeepL, un bouton traduit les champs multilingues. Google est utilisé si les deux clés sont renseignées.
+Un bouton traduit les champs multilingues avec le service de votre choix : Google Translate ou DeepL, avec une clé d'API de leur part, ou l'assistant IA.
+
+## Assistant IA
+
+L'[assistant IA](./assistant) propose des textes : brouillons, corrections, textes alternatifs des images. Il lui faut une clé d'Anthropic (Claude) ou d'OpenAI, payée à l'usage. Fixez la dépense maximale par mois : une fois atteinte, l'assistant s'arrête jusqu'au mois suivant.
 
 ## E-mails
 
 Tant que le serveur d'envoi n'est pas réglé, aucun e-mail ne part : ni les liens de mot de passe, ni les codes de connexion. Le tableau de bord le rappelle.
 
 Renseignez les informations SMTP données par votre hébergeur ou votre service d'envoi, puis l'adresse qui recevra l'e-mail d'essai. **Essayer et enregistrer** envoie d'abord cet e-mail, puis demande votre mot de passe. Si l'essai échoue, rien n'est enregistré et la raison s'affiche.
+
+## Webhooks
+
+Un webhook prévient un autre outil, comme votre CRM, un tableur, Zapier ou Make, dès qu'un message de formulaire arrive ou qu'un contenu change. Collez l'adresse que cet outil vous donne, choisissez ce qu'il suit, puis appuyez sur **Tester** pour vérifier qu'un message arrive.
+
+**Historique** montre ce qui a été envoyé et la réponse. Un message qui n'arrive pas est renvoyé tout seul plusieurs fois.
 
 ## Actions globales
 

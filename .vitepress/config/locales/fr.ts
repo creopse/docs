@@ -184,6 +184,10 @@ function developerDocs(): DefaultTheme.SidebarItem[] {
               link: 'admin-panel/content-management/permalinks',
             },
             {
+              text: 'Redirections',
+              link: 'admin-panel/content-management/redirects',
+            },
+            {
               text: 'Newsletter',
               link: 'admin-panel/content-management/newsletter',
             },
@@ -205,9 +209,12 @@ function developerDocs(): DefaultTheme.SidebarItem[] {
           text: 'Gestion des utilisateurs et rôles',
           link: 'admin-panel/user-role-management',
         },
+        { text: 'Formulaires', link: 'admin-panel/forms' },
         { text: 'Gestion des médias', link: 'admin-panel/media-management' },
         { text: 'Plugins', link: 'admin-panel/plugins' },
         { text: 'Personalisation', link: 'admin-panel/customization' },
+        { text: 'Assistant IA', link: 'admin-panel/assistant' },
+        { text: 'Webhooks', link: 'admin-panel/webhooks' },
       ],
     },
     {
@@ -246,6 +253,7 @@ function userGuide(): DefaultTheme.SidebarItem[] {
         { text: 'Gestion de contenu', link: 'sections/content-management' },
         { text: 'Editeur visuel', link: 'sections/visual-editor' },
         { text: 'Gestion des news', link: 'sections/news-management' },
+        { text: 'Assistant IA', link: 'sections/assistant' },
         { text: 'Gestion des utilisateurs', link: 'sections/user-management' },
         { text: "Gestion d'accès", link: 'sections/access-management' },
         { text: 'Informations du compte', link: 'sections/account-info' },

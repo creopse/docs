@@ -31,12 +31,14 @@ Composables/hooks share the same name and signature across both stacks — only 
 | `tr` | `(data, lang?) => string` | Translates an `i18n-text` field. |
 | `rHtml` | `(data, lang?) => string` | Translates and resolves an `i18n-editor` field (always through `v-html`/`dangerouslySetInnerHTML`). |
 | `fileUrl` | `(path) => string` | Absolute URL of a file (`storage/<path>`). |
+| `imageAlt` | `(path, lang?) => string` | [Alternative text](#alternative-text) of an image of the library, `''` without one. |
 | `getImage` | `(path, size?) => Promise<string>` | URL of the requested copy (`small`/`medium`/`large`/`original`), in WebP if it exists, falling back to the original. It asks the server: to show an image, prefer [`Image`](#images). |
 | `getVideoThumbnail` | `(path) => string` | URL of a video's thumbnail. |
 | `resolveUrl` | `(path) => string` | Resolves a relative path to the API's base URL. |
 | `openLink` | `(entity) => void` | Opens a link (menu id, raw URL, or Inertia route) — see [Links and CTA buttons](./sections-widgets#links-and-cta-buttons). |
 | `languages` | `Language[]` | Available languages (`fr`, `en`). |
-| `updateLang` | `(val, reload?, updateUserPrefs?) => Promise<void>` | Changes the active language. |
+| `updateLang` | `(val, reload?, updateUserPrefs?) => Promise<void>` | Changes the active language, and opens the page at its address in this language if the site has [one per language](./seo#one-address-per-language). |
+| `localizePath` | `(path, lang?) => string` | Path of a page in a language, the displayed one by default: `/contact` gives `/fr/contact`. |
 | `socialNetworks` | `{ name; icon }[]` | List of supported social networks (Header/Footer loop). |
 | `detectSocialNetwork` | `(url) => { name; icon } \| null` | Detects the social network of a URL. |
 | `isXlScreen` / `isLgScreen` / `isMdScreen` / `isSmScreen` / `is2XlScreen` | `Ref<boolean>` (Vue) | Common responsive breakpoints. |
@@ -145,11 +147,11 @@ With `sizes`, tell how wide the image is shown: the browser then picks the copy 
 ::: code-group
 
 ```vue [Vue]
-<Image :src="data.cover" alt="" sizes="(max-width: 768px) 100vw, 50vw" />
+<Image :src="data.cover" sizes="(max-width: 768px) 100vw, 50vw" />
 ```
 
 ```tsx [React]
-<Image src={data.cover} alt="" sizes="(max-width: 768px) 100vw, 50vw" />
+<Image src={data.cover} sizes="(max-width: 768px) 100vw, 50vw" />
 ```
 
 :::
@@ -159,6 +161,18 @@ With `sizes`, give the image a width in CSS (`width: 100%`, for example). Otherw
 :::
 
 An `<img>` tag with `fileUrl(...)` still shows the original image. GIFs keep their animation and have no WebP copy. The settings are in the [configuration](./configuration#images).
+
+### Alternative text
+
+The `Image` component shows the text written in the media library, in the language of the visitor, and `rHtml` adds it to the images of the contents that have none. Give an `alt` to replace it, or `alt=""` for a decorative image. With an `<img>` tag, ask for it:
+
+```vue
+<img :src="fileUrl(data.cover)" :alt="imageAlt(data.cover)" />
+```
+
+The server adds to each page the texts of the images it receives, in the shared prop `imageAlts`. For an image loaded later from the API, the text is in the `alt` field of the file.
+
+### Images already there
 
 The copies of the images already there are created by `php artisan creopse:update`, or by this command:
 
@@ -177,6 +191,7 @@ php artisan creopse:generate-thumbnails
 | SVG icon of an `icon` field (data stored in the database) | `<ContentIcon :data="..." :size="42" />` | `<ContentIcon data={...} size={42} />` (`@arkn/react-icon-picker`) |
 | Static icon (MDI, Bootstrap Icons...) | `<Icon icon="mdi:..." />` | `<Icon icon="mdi:..." />` (`@iconify/react`) |
 | Sticky bar | `<StickyTop>` / `<StickyBottom>` | `<StickyTop>` / `<StickyBottom>` |
+| Trap for robots in a form | `<SpamTrap />` | `<SpamTrap />` |
 | Text truncation with "read more" | `<ReadMore :text="..." />` | `<ReadMore text={...} />` |
 
 ::: warning

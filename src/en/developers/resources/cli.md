@@ -250,7 +250,7 @@ Manages media files and their database records. A **file** lives on disk, a **re
 | Subcommand | Alias | Description |
 | --- | --- | --- |
 | `upload <path>` | `add` | Uploads a local file |
-| `replace <id> <path>` | | Replaces the underlying file of a record |
+| `replace <id> <path>` | | Replaces the file of a record, in the contents that use it too |
 | `remove-file <path>` | | Removes a file from disk (`-f, --force`) |
 | `remove-record <id>` | | Removes a `MediaFile` record (`--permanent`, `-f, --force`) |
 | `restore <id>` | | Restores a soft-deleted record |

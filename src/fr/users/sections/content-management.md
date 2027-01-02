@@ -27,10 +27,19 @@ La liste de gauche affiche toutes les pages du site (recherche, ajout, réorgani
 - ses sections, dans l'ordre d'affichage, chacune avec une case **Afficher** pour la publier ou la masquer sans la supprimer ;
 - un bouton **Données & Paramètres** par section pour en modifier le contenu ;
 - **Insérer ou retirer des sections** pour composer la page ;
+- **Référencement** pour choisir le titre, la description et l'image que montrent Google et les réseaux sociaux, avec un aperçu, ou pour cacher la page des moteurs de recherche ;
 - **Ouvrir l'éditeur visuel** pour modifier le contenu directement sur le rendu de la page — voir [Éditeur visuel](./visual-editor).
 
 ![Gestion des pages](/images/screenshots/fr/light/page-management.png#light-only)
 ![Gestion des pages](/images/screenshots/fr/dark/page-management.png#dark-only)
+
+## Redirections
+
+**Redirections** envoie l'ancienne adresse d'une page vers la nouvelle, pour que les liens connus des visiteurs et des moteurs de recherche continuent de fonctionner. L'onglet **Pages introuvables** liste les adresses que les visiteurs demandent et qui ne mènent à rien : **Rediriger** envoie l'une d'elles vers la page de votre choix.
+
+## Formulaires
+
+L'écran **Formulaires**, dans le menu principal, crée les formulaires du site. Pour en afficher un, ajoutez la section **Formulaire** à une page et choisissez-le. Ce que les visiteurs envoient arrive dans l'onglet **Messages** : ouvrez un message pour le lire, ajouter une note, y répondre ou le marquer comme traité.
 
 ## Historique
 

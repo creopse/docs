@@ -177,6 +177,42 @@ This pattern is optional and only makes sense for a low-volume model consumed by
 This pattern relies on Pinia, specific to the Vue stack — there is no standardized equivalent on the React side of the current Creopse ecosystem. On a React project, a shared state mechanism (Context, Zustand...) needs to be set up on a case-by-case basis.
 :::
 
+## Visitor forms
+
+A form sends its content to a `user-editable` model with `submitUserContentModelItem`. The server checks it against the structure of the model:
+
+| Check | Rule |
+| --- | --- |
+| `required` field | Can't be empty. A required `checkbox` has to be checked |
+| `number` | Has to be a number |
+| `text` whose key is `email`, `mail`, or ends with `Email` | Has to be a valid address |
+| Texts and `single-select` | Can't hold a list |
+| The whole form | Neither empty, nor over 256 KB |
+
+A field missing from the structure is accepted, and so is a value missing from the `options`. Only the size of the collections is checked.
+
+A refused form gets a `422` answer, with the errors of each field in `data`. Past 10 forms per minute or 60 per hour, the answer is `429`: see [Configuration](./configuration#forms-of-the-site). Both call the `onError` function:
+
+```ts
+submitUserContentModelItem('', 'contact-form-messages', { ...form }, {}, onSuccess, (error) => {
+  // { data: { email: ['…'] }, errorCode: 'form/invalid_data' } for a 422
+  fieldErrors.value = error?.data ?? {}
+})
+```
+
+### Trap for robots
+
+`SpamTrap`, placed in the form, adds a field that the visitors don't see. When a robot fills it, the form isn't saved and nobody is notified. The robot still gets a success answer, and the Laravel log keeps a trace.
+
+```vue
+<form @submit.prevent="submit">
+  <SpamTrap />
+  <!-- fields -->
+</form>
+```
+
+In React, import it from `@creopse/react`. This trap doesn't stop a robot that calls the API directly: only the checks and the limit then apply.
+
 ## Permalinks
 
 `--has-permalink true` alone is not enough to make a detail page reachable: see [Permalinks](./permalinks) to actually wire the model's URL prefix to its detail [page](./pages).

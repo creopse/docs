@@ -104,6 +104,27 @@ return [
 
 ---
 
+#### Forms of the site
+
+```php
+return [
+  'forms' => [
+    'per_minute' => env('CREOPSE_FORMS_PER_MINUTE', 10),
+    'per_hour' => env('CREOPSE_FORMS_PER_HOUR', 60),
+    'max_size_kb' => env('CREOPSE_FORMS_MAX_SIZE_KB', 256),
+    'check_required' => env('CREOPSE_FORMS_CHECK_REQUIRED', true),
+  ],
+]
+```
+
+- **`per_minute`, `per_hour`**: how many forms one visitor can send, news comments included. Counted by account, or by IP address for a guest. `0` removes the limit. Behind a proxy (Cloudflare, a load balancer), declare it as trusted in Laravel: otherwise all the visitors have the same address and share the same limit.
+- **`max_size_kb`**: the largest content of a form, in kilobytes. `0` removes it.
+- **`check_required`**: refuses a form that leaves a required field of the structure empty.
+
+See [Visitor forms](./content-models#visitor-forms).
+
+---
+
 #### HTTP response compression
 
 Controls automatic HTTP response compression. When enabled, the middleware negotiates the best available algorithm (Brotli > Gzip > Deflate) based on the client's `Accept-Encoding` header. Brotli requires the `ext-brotli` PECL extension and an HTTPS connection. Gzip and Deflate require the `ext-zlib` extension (bundled with PHP by default).
@@ -200,6 +221,10 @@ Summary of all environment variables exposed by Creopse.
 | Variable                         | Associated config            | Default value |
 | -------------------------------- | ---------------------------- | ------------- |
 | `CREOPSE_RATE_LIMIT`             | `rate_limit`                 | `600`         |
+| `CREOPSE_FORMS_PER_MINUTE`       | `forms.per_minute`           | `10`          |
+| `CREOPSE_FORMS_PER_HOUR`         | `forms.per_hour`             | `60`          |
+| `CREOPSE_FORMS_MAX_SIZE_KB`      | `forms.max_size_kb`          | `256`         |
+| `CREOPSE_FORMS_CHECK_REQUIRED`   | `forms.check_required`       | `true`        |
 | `CREOPSE_COMPRESSION`            | `compression.enabled`        | `true`        |
 | `CREOPSE_COMPRESSION_LEVEL`      | `compression.level`          | `5`           |
 | `CREOPSE_COMPRESSION_MIN_LENGTH` | `compression.min_length`     | `1024`        |

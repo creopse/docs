@@ -27,10 +27,19 @@ The list on the left shows all of your site's pages (search, add, reorder). Sele
 - its sections, in display order, each with a **Display** checkbox to publish or hide it without deleting it;
 - a **Data & Settings** button per section to edit its content;
 - **Insert or remove sections** to compose the page;
+- **Search engines** to choose the title, the description and the image that Google and the social networks show, with a preview, or to hide the page from the search engines;
 - **Open the visual editor** to edit the content directly on the page's rendering — see [Visual Editor](./visual-editor).
 
 ![Page Management](/images/screenshots/en/light/page-management.png#light-only)
 ![Page Management](/images/screenshots/en/dark/page-management.png#dark-only)
+
+## Redirects
+
+**Redirects** sends the old address of a page to the new one, so that the links that visitors and search engines know keep working. The **Missing pages** tab lists the addresses that visitors ask for and that lead to nothing: **Redirect** sends one to the page of your choice.
+
+## Forms
+
+The **Forms** screen, in the main menu, makes the forms of the site. To show one, add the **Form** section to a page and choose it. What the visitors send comes to the **Messages** tab: open a message to read it, add a note, answer it or mark it as done.
 
 ## History
 

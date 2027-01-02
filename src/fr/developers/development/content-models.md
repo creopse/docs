@@ -177,6 +177,42 @@ Ce pattern est optionnel et n'a de sens que pour un modèle à faible volume con
 Ce pattern repose sur Pinia, spécifique à la stack Vue — il n'existe pas d'équivalent standardisé côté React sur l'écosystème Creopse actuel. Sur un projet React, un mécanisme de state partagé (Context, Zustand...) doit être mis en place au cas par cas.
 :::
 
+## Formulaires des visiteurs
+
+Un formulaire envoie son contenu à un modèle `user-editable` avec `submitUserContentModelItem`. Le serveur vérifie chaque envoi à partir de la structure du modèle :
+
+| Vérification | Règle |
+| --- | --- |
+| Champ `required` | Ne peut pas être vide. Une case `checkbox` obligatoire doit être cochée |
+| `number` | Doit être un nombre |
+| `text` dont la clé est `email`, `mail` ou se termine par `Email` | Doit être une adresse valide |
+| Textes et `single-select` | Ne peuvent pas contenir une liste |
+| Ensemble du formulaire | Ni vide, ni au-delà de 256 Ko |
+
+Un champ absent de la structure est accepté, tout comme une valeur absente des `options`. Les collections ne sont vérifiées que sur leur taille.
+
+Un envoi refusé reçoit une réponse `422`, avec les erreurs de chaque champ dans `data`. Au-delà de 10 envois par minute ou 60 par heure, la réponse est `429` : voir [Configuration](./configuration#formulaires-du-site). Dans les deux cas, la fonction `onError` est appelée :
+
+```ts
+submitUserContentModelItem('', 'contact-form-messages', { ...form }, {}, onSuccess, (error) => {
+  // { data: { email: ['…'] }, errorCode: 'form/invalid_data' } pour un 422
+  fieldErrors.value = error?.data ?? {}
+})
+```
+
+### Piège à robots
+
+Placer `SpamTrap` dans le formulaire ajoute un champ que les visiteurs ne voient pas. Quand un robot le remplit, l'envoi n'est pas enregistré et personne n'est notifié. Le robot reçoit quand même une réponse de succès, et le journal de Laravel en garde une trace.
+
+```vue
+<form @submit.prevent="submit">
+  <SpamTrap />
+  <!-- champs -->
+</form>
+```
+
+En React, l'importer depuis `@creopse/react`. Ce piège n'arrête pas un robot qui appelle directement l'API : seules la vérification et la limite s'appliquent alors.
+
 ## Permaliens
 
 `--has-permalink true` seul ne suffit pas à rendre une page de détail accessible : voir [Permaliens](./permalinks) pour câbler effectivement le préfixe d'URL du modèle vers sa [page](./pages) de détail.

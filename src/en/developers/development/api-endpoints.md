@@ -6,6 +6,30 @@ layout: doc
 
 Creopse exposes a complete REST API under `/api` — it's what the admin interface itself consumes, but also any external client (mobile app, third-party integration) that wants to serve the content somewhere other than through the built-in frontend.
 
+## OpenAPI description
+
+The API is described in the [OpenAPI](https://www.openapis.org) 3.1 format: every address, what it takes, what it answers, its errors and the permission it needs. This page only gives an overview.
+
+- <a href="/docs/openapi.json" download>Download `openapi.json`</a>, for the latest version of Creopse;
+- or take the one of the site, which matches its version exactly: `vendor/creopse/creopse/openapi/openapi.json`.
+
+What it is good for:
+
+- **Trying the API** in Postman, Insomnia or Bruno: import the file, then set the address of the site in the `site` variable and a token in the authentication.
+- **Generating a client or types.** In TypeScript, for instance:
+
+```bash
+npx openapi-typescript vendor/creopse/creopse/openapi/openapi.json -o src/types/api.ts
+```
+
+```ts
+import type { components } from './types/api'
+
+type Article = components['schemas']['NewsArticle']
+```
+
+The operations open to everyone are those whose security is optional. The installation routes are left out, as well as those added by the site or its plugins. The tests of the package compare the description with every answer of the API: it follows the code.
+
 ## Conventions
 
 ### Response format
@@ -33,6 +57,8 @@ See [Authentication](./authentication) for the full picture. In short: `auth:san
 ### Rate limiting
 
 Every route under `/api` is subject to a limit (`CREOPSE_RATE_LIMIT`, default `600`/minute), applied per IP or per authenticated user depending on `rate_limit_by` — see [Configuration](./configuration#rate-limiting).
+
+The visitor forms (`POST /content-model/user-items` and `POST /news-comments`) also have their own limit: 10 per minute and 60 per hour — see [Forms of the site](./configuration#forms-of-the-site).
 
 ### CORS
 
@@ -71,6 +97,13 @@ The core of the API — consumed both by the admin interface (writes) and by fro
 | `POST` | `/content-model-items/list` | `manage-content` |
 | `GET` | `/content-model-items/search/{query?}/{contentModelId?}` | `manage-content` |
 | `PUT` | `/content-model-items/related/{contentModelItem}` | `manage-content` |
+| `GET` | `/site-forms/{name}` | Public |
+| `POST` | `/site-forms/{name}/messages` | Public |
+| `GET` | `/forms` | `manage-content`, `use-visual-editor` or `manage-form-messages` |
+| `POST` `PUT` `DELETE` | `/forms`, `/forms/{form}` | `manage-content` |
+| `GET` `PUT` | `/form-messages`, `/form-messages/{formMessage}` | `manage-form-messages` |
+| `POST` | `/form-messages/delete` | `manage-form-messages` |
+| `GET` | `/form-messages/{formMessage}/files/{key}`, `/forms/{form}/export` | `manage-form-messages` |
 | `GET` | `/permalinks`, `/permalinks/{permalink}` | Public |
 | `POST` `PUT` `DELETE` | `/permalinks`, `/permalinks/{permalink}` | `manage-content` |
 
@@ -178,6 +211,7 @@ See [Authentication](./authentication#roles-and-permissions) for guards and name
 | `POST` | `/media-files/list`, `/media-files/paths/list` | same as above |
 | `GET` | `/media-files/upload/limits` — maximum size in bytes and refused extensions | `upload-media` |
 | `POST` | `/media-files/upload`, `/media-files/replace/{mediaFile}` | `upload-media` |
+| `PUT` | `/media-files/{mediaFile}` — the alternative text, `alt` | `upload-media` |
 | `POST` | `/media-files/delete` | `delete-media` |
 | `DELETE` | `/media-files/{mediaFile}` (+ `force`, only for files in the trash, and `force/all`) | `delete-media` |
 | `PUT` | `/media-files/restore/{mediaFile}` | `delete-media` |

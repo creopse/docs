@@ -15,7 +15,7 @@ composer update creopse/creopse
 This command stays within the same series: a site that requires `^0.5` does not receive 0.6. To move to another series, read the [changelog](https://github.com/creopse/laravel-package/blob/master/CHANGELOG.md) first, then require the new version:
 
 ```bash
-composer require "creopse/creopse:^0.6" -W
+composer require "creopse/creopse:^0.7" -W
 ```
 
 ## 2. Update the site

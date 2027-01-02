@@ -123,6 +123,10 @@ function developerDocs(): DefaultTheme.SidebarItem[] {
               link: 'admin-panel/content-management/permalinks',
             },
             {
+              text: 'Redirects',
+              link: 'admin-panel/content-management/redirects',
+            },
+            {
               text: 'Newsletter',
               link: 'admin-panel/content-management/newsletter',
             },
@@ -144,9 +148,12 @@ function developerDocs(): DefaultTheme.SidebarItem[] {
           text: 'User & Role management',
           link: 'admin-panel/user-role-management',
         },
+        { text: 'Forms', link: 'admin-panel/forms' },
         { text: 'Media management', link: 'admin-panel/media-management' },
         { text: 'Plugins', link: 'admin-panel/plugins' },
         { text: 'Customization', link: 'admin-panel/customization' },
+        { text: 'AI assistant', link: 'admin-panel/assistant' },
+        { text: 'Webhooks', link: 'admin-panel/webhooks' },
       ],
     },
     {
@@ -176,6 +183,7 @@ function userGuide(): DefaultTheme.SidebarItem[] {
         { text: 'Content management', link: 'sections/content-management' },
         { text: 'Visual editor', link: 'sections/visual-editor' },
         { text: 'News management', link: 'sections/news-management' },
+        { text: 'AI assistant', link: 'sections/assistant' },
         { text: 'User management', link: 'sections/user-management' },
         { text: 'Access management', link: 'sections/access-management' },
         { text: 'Account info', link: 'sections/account-info' },

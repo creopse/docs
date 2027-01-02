@@ -6,6 +6,30 @@ layout: doc
 
 Creopse expose une API REST complète sous `/api` — c'est elle que consomme l'interface d'administration, mais aussi n'importe quel client externe (application mobile, intégration tierce) qui voudrait diffuser le contenu ailleurs que via le frontend intégré.
 
+## Description OpenAPI
+
+L'API est décrite au format [OpenAPI](https://www.openapis.org) 3.1 : toutes les adresses, ce qu'elles reçoivent, ce qu'elles répondent, leurs erreurs et la permission qu'elles demandent. Cette page n'en donne qu'un aperçu.
+
+- <a href="/docs/openapi.json" download>Télécharger `openapi.json`</a>, pour la dernière version de Creopse ;
+- ou prendre celui du site, qui correspond exactement à sa version : `vendor/creopse/creopse/openapi/openapi.json`.
+
+Ce qu'on peut en faire :
+
+- **Essayer l'API** dans Postman, Insomnia ou Bruno : importer le fichier, puis mettre l'adresse du site dans la variable `site` et un token dans l'authentification.
+- **Générer un client ou des types.** En TypeScript, par exemple :
+
+```bash
+npx openapi-typescript vendor/creopse/creopse/openapi/openapi.json -o src/types/api.ts
+```
+
+```ts
+import type { components } from './types/api'
+
+type Article = components['schemas']['NewsArticle']
+```
+
+Les opérations ouvertes à tous sont celles dont la sécurité est facultative. Les routes d'installation n'y sont pas, ni celles qu'ajoutent le site ou ses plugins. Les tests du package comparent la description à chaque réponse de l'API : elle suit le code.
+
 ## Conventions
 
 ### Format de réponse
@@ -33,6 +57,8 @@ Voir [Authentification](./authentication) pour le détail. En résumé : `auth:s
 ### Limitation de requêtes
 
 Toutes les routes sous `/api` sont soumises à une limite (`CREOPSE_RATE_LIMIT`, défaut `600`/minute), appliquée par IP ou par utilisateur authentifié selon `rate_limit_by` — voir [Configuration](./configuration#seuil-de-requetes).
+
+Les formulaires des visiteurs (`POST /content-model/user-items` et `POST /news-comments`) ont en plus leur propre limite : 10 par minute et 60 par heure — voir [Formulaires du site](./configuration#formulaires-du-site).
 
 ### CORS
 
@@ -71,6 +97,13 @@ Le cœur de l'API — consommé aussi bien par l'interface d'administration (éc
 | `POST` | `/content-model-items/list` | `manage-content` |
 | `GET` | `/content-model-items/search/{query?}/{contentModelId?}` | `manage-content` |
 | `PUT` | `/content-model-items/related/{contentModelItem}` | `manage-content` |
+| `GET` | `/site-forms/{name}` | Public |
+| `POST` | `/site-forms/{name}/messages` | Public |
+| `GET` | `/forms` | `manage-content`, `use-visual-editor` ou `manage-form-messages` |
+| `POST` `PUT` `DELETE` | `/forms`, `/forms/{form}` | `manage-content` |
+| `GET` `PUT` | `/form-messages`, `/form-messages/{formMessage}` | `manage-form-messages` |
+| `POST` | `/form-messages/delete` | `manage-form-messages` |
+| `GET` | `/form-messages/{formMessage}/files/{key}`, `/forms/{form}/export` | `manage-form-messages` |
 | `GET` | `/permalinks`, `/permalinks/{permalink}` | Public |
 | `POST` `PUT` `DELETE` | `/permalinks`, `/permalinks/{permalink}` | `manage-content` |
 
@@ -178,6 +211,7 @@ Voir [Authentification](./authentication#roles-et-permissions) pour le détail d
 | `POST` | `/media-files/list`, `/media-files/paths/list` | idem |
 | `GET` | `/media-files/upload/limits` — taille maximale en octets et extensions refusées | `upload-media` |
 | `POST` | `/media-files/upload`, `/media-files/replace/{mediaFile}` | `upload-media` |
+| `PUT` | `/media-files/{mediaFile}` — le texte alternatif, `alt` | `upload-media` |
 | `POST` | `/media-files/delete` | `delete-media` |
 | `DELETE` | `/media-files/{mediaFile}` (+ `force`, réservé aux fichiers de la corbeille, et `force/all`) | `delete-media` |
 | `PUT` | `/media-files/restore/{mediaFile}` | `delete-media` |
