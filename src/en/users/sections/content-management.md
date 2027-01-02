@@ -32,6 +32,10 @@ The list on the left shows all of your site's pages (search, add, reorder). Sele
 ![Page Management](/images/screenshots/en/light/page-management.png#light-only)
 ![Page Management](/images/screenshots/en/dark/page-management.png#dark-only)
 
+## Redirects
+
+**Redirects** sends the old address of a page to the new one, so that the links that visitors and search engines know keep working. The **Missing pages** tab lists the addresses that visitors ask for and that lead to nothing: **Redirect** sends one to the page of your choice.
+
 ## History
 
 The **History** button of a page, a section, an article or a content model entry lists its last versions: who changed it, when, and what. **Differences** shows what would come back, **Restore** puts the version back. You can undo it from the same list.

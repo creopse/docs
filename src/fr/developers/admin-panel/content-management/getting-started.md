@@ -18,6 +18,7 @@ La section **Gestion de contenu** de l'interface d'administration regroupe tout 
 | [Pages](./pages) | Création des pages et assemblage de leurs sections. |
 | [Modèles de contenu](./content-models) | Structures de données réutilisables (services, projets...) et leurs entrées. |
 | [Permaliens](./permalinks) | Association entre un contenu et son URL publique. |
+| [Redirections](./redirects) | Anciennes adresses envoyées vers les nouvelles, et pages que les visiteurs cherchent en vain. |
 | [Newsletter](./newsletter) | Abonnés (emails, numéros) et campagnes d'envoi. |
 | [Publicités](./ads) | Emplacements publicitaires du site. |
 | [Vidéos](./videos) | Catégories et éléments vidéo. |

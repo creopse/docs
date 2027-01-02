@@ -32,6 +32,10 @@ La liste de gauche affiche toutes les pages du site (recherche, ajout, réorgani
 ![Gestion des pages](/images/screenshots/fr/light/page-management.png#light-only)
 ![Gestion des pages](/images/screenshots/fr/dark/page-management.png#dark-only)
 
+## Redirections
+
+**Redirections** envoie l'ancienne adresse d'une page vers la nouvelle, pour que les liens connus des visiteurs et des moteurs de recherche continuent de fonctionner. L'onglet **Pages introuvables** liste les adresses que les visiteurs demandent et qui ne mènent à rien : **Rediriger** envoie l'une d'elles vers la page de votre choix.
+
 ## Historique
 
 Le bouton **Historique** d'une page, d'une section, d'un article ou d'un élément de modèle de contenu liste ses dernières versions : qui l'a modifié, quand, et quoi. **Différences** montre ce qui reviendrait, **Restaurer** remet la version en place. Vous pouvez annuler depuis la même liste.
