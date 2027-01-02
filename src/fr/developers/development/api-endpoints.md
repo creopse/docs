@@ -6,6 +6,30 @@ layout: doc
 
 Creopse expose une API REST complète sous `/api` — c'est elle que consomme l'interface d'administration, mais aussi n'importe quel client externe (application mobile, intégration tierce) qui voudrait diffuser le contenu ailleurs que via le frontend intégré.
 
+## Description OpenAPI
+
+L'API est décrite au format [OpenAPI](https://www.openapis.org) 3.1 : toutes les adresses, ce qu'elles reçoivent, ce qu'elles répondent, leurs erreurs et la permission qu'elles demandent. Cette page n'en donne qu'un aperçu.
+
+- [Télécharger `openapi.json`](/openapi.json){download target="_self"}, pour la dernière version de Creopse ;
+- ou prendre celui du site, qui correspond exactement à sa version : `vendor/creopse/creopse/openapi/openapi.json`.
+
+Ce qu'on peut en faire :
+
+- **Essayer l'API** dans Postman, Insomnia ou Bruno : importer le fichier, puis mettre l'adresse du site dans la variable `site` et un token dans l'authentification.
+- **Générer un client ou des types.** En TypeScript, par exemple :
+
+```bash
+npx openapi-typescript vendor/creopse/creopse/openapi/openapi.json -o src/types/api.ts
+```
+
+```ts
+import type { components } from './types/api'
+
+type Article = components['schemas']['NewsArticle']
+```
+
+Les opérations ouvertes à tous sont celles dont la sécurité est facultative. Les routes d'installation n'y sont pas, ni celles qu'ajoutent le site ou ses plugins. Les tests du package comparent la description à chaque réponse de l'API : elle suit le code.
+
 ## Conventions
 
 ### Format de réponse
