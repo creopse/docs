@@ -56,6 +56,13 @@ Le bouton **Référencement** ouvre ce que Google et les réseaux sociaux montre
 - L'enregistrement s'applique immédiatement, sans brouillon, et ajoute une version à l'historique de la page.
 - Le bouton est désactivé tant que l'ordre ou l'affichage des sections n'est pas enregistré.
 
+### Cacher une page
+
+**Cacher cette page des moteurs de recherche** demande à Google et aux autres de ne pas la montrer : une page de remerciement, une offre réservée, une page en préparation. Elle reste ouverte à tous ceux qui ont son adresse : ce n'est pas une protection.
+
+- Une page qui affiche des articles ou des éléments d'un modèle de contenu les cache tous.
+- Une page cachée porte la mention **Cachée des moteurs de recherche** à côté de son nom.
+
 Les moteurs de recherche et les réseaux sociaux gardent ce qu'ils ont lu : un changement peut mettre plusieurs jours à apparaître.
 
 ## Historique

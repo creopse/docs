@@ -17,6 +17,10 @@ Depuis la 0.3, Creopse donne aux moteurs de recherche et aux réseaux sociaux ce
 
 Pour écrire vos propres règles, créez `public/robots.txt` ou `public/sitemap.xml` : votre fichier remplace celui de Creopse.
 
+## Pages cachées
+
+Une page [cachée des moteurs de recherche](../admin-panel/content-management/pages#cacher-une-page) est absente du plan du site, et toutes ses adresses répondent avec l'en-tête `X-Robots-Tag: noindex`. Le template n'a rien à faire. Ne l'interdisez pas en plus dans `robots.txt` : les moteurs ne liraient plus cet en-tête. Si un cache ou un proxy sert vos pages, il doit le transmettre.
+
 ## Balises des pages
 
 La vue `creopse::head` écrit la description, l'adresse canonique, les balises Open Graph et Twitter, et les données structurées (`Article` pour un article, `WebSite` pour l'accueil). `resources/views/app.blade.php` l'inclut :

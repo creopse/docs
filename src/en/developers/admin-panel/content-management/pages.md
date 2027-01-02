@@ -56,6 +56,13 @@ The **Search engines** button opens what Google and the social networks show of 
 - Saving applies at once, without a draft, and adds a version to the history of the page.
 - The button is off while the order or the visibility of the sections is not saved.
 
+### Hide a page
+
+**Hide this page from search engines** asks Google and the others not to show it: a thank-you page, a private offer, a page being prepared. Anyone who has its address can still open it: this is not a protection.
+
+- A page that shows articles or items of a content model hides them all.
+- A hidden page has **Hidden from search engines** next to its name.
+
 The search engines and the social networks keep what they read: a change can take days to show.
 
 ## History
