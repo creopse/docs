@@ -92,20 +92,50 @@ php artisan creopse:admin-two-factor off
 ```
 :::
 
-When a code is needed, the sign-in answers `403` with the error code `auth/code_required`. The data of the response holds `token` and `email` (the masked address). Then call:
+When a code is needed, the sign-in answers `403` with the error code `auth/code_required`. The data of the response holds `token`, `method` (`email`, or `app` for an [authenticator app](#authenticator-app)) and, for an email, `email` (the masked address). Then call:
 
 | Method | Route | Description |
 | --- | --- | --- |
 | `POST` | `/auth/login/code` | Finishes the sign-in with `token` and `code`. `rememberDevice: true` remembers the browser. The response is the one of `/auth/login`. |
-| `POST` | `/auth/login/code/resend` | Sends a new code for this `token`. |
+| `POST` | `/auth/login/code/resend` | Sends a new code for this `token`, unless `method` is `app`. |
 
 A site or an app where these accounts sign in must handle this step before the setting is turned on.
+
+## Authenticator app
+
+Each account can ask for the code of an app (Google Authenticator, 1Password, etc.) in place of the email. It is turned on from **Account Information** in the admin interface.
+
+- The choice belongs to the account: the code is asked for everywhere, even when the setting for the code by email is off. No code is then sent by email.
+- Turning it on asks for the password, then a first code. It forgets the remembered browsers and gives 8 recovery codes, shown only once. Each one replaces the code of the app once.
+- Each code works once, with a tolerance of 30 seconds. After 20 wrong codes in 24 hours, only the recovery codes are accepted.
+- An email tells the account when the app is turned on or removed, and when a recovery code is used.
+- The clock of the server must be right: the codes depend on it.
+
+If someone has lost their phone and their recovery codes, this command, run on the server, removes the app from their account. Check who they are first.
+
+```bash
+php artisan creopse:remove-authenticator jane@example.com
+```
+
+::: warning
+The secret of the app is encrypted with `APP_KEY`. If this key changes, the codes and the recovery codes no longer work: the app has to be removed from each account with this command.
+:::
+
+| Method | Route | Description |
+| --- | --- | --- |
+| `GET` | `/auth/authenticator` | Tells whether an app is on (`enabled`) and how many recovery codes are left. |
+| `POST` | `/auth/authenticator/start` | Gives the `secret` and the `uri` of the QR code (`currentPassword` required). Valid for 15 minutes. |
+| `POST` | `/auth/authenticator` | Turns the app on with a first `code`, and gives the `recoveryCodes`. |
+| `POST` | `/auth/authenticator/recovery-codes` | Replaces the recovery codes (`currentPassword` required). |
+| `POST` | `/auth/authenticator/remove` | Removes the app (`currentPassword` required). |
+
+All of them require being signed in. At sign-in, `POST /auth/login/code` takes the code of the app as well as a recovery code.
 
 ## Passkeys
 
 A passkey signs an account in with the fingerprint, the face or the code of its device, in addition to the password, which keeps working. Everyone adds their own from **Account Information** in the admin interface, then uses them from the login page.
 
-- The device checks the person each time: no [code by email](#code-received-by-email) is asked for afterwards.
+- The device checks the person each time: no code is asked for afterwards, neither by [email](#code-received-by-email) nor from the [app](#authenticator-app).
 - The password is asked for before adding one, and an email tells the owner of the account. An account can have 20.
 - The site only keeps the public part of the key.
 - Changing the password does not remove the passkeys. When in doubt, check their list too.
@@ -214,10 +244,10 @@ The authentication-specific `errorCode` values:
 | `auth/method_disabled` | Google, Apple, or phone sign-in isn't configured. |
 | `auth/wrong_password` | Wrong current password (password or email change). |
 | `auth/invalid_token` | Invalid provider token, or invalid email verification link. |
-| `auth/code_verification_failed` | Wrong code, received by SMS or by email. |
+| `auth/code_verification_failed` | Wrong code, received by SMS or by email, or given by an app. |
 | `auth/code_expired` | Code expired, already used or discarded after too many attempts — request a new one. |
-| `auth/code_required` | A code received by email is needed to finish the sign-in. |
-| `auth/too_many_codes` | Too many codes requested, or a new code requested too early. |
+| `auth/code_required` | A code, received by email or given by an app, is needed to finish the sign-in. |
+| `auth/too_many_codes` | Too many codes requested or wrong, or a new code requested too early. |
 | `auth/passkey_refused` | The passkey could not be verified. |
 | `auth/passkey_expired` | The request has expired or was already used — start again. |
 | `auth/passkey_unknown` | The passkey is no longer linked to an account. |

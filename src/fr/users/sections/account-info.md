@@ -13,7 +13,7 @@ Les champs sensibles (identifiant, email, mot de passe) sont verrouillés par d�
 
 ## Se connecter avec l'empreinte ou le visage
 
-Une **clé d'accès** remplace le mot de passe par l'empreinte, le visage ou le code de votre appareil. Le code par e-mail n'est alors plus demandé. Votre mot de passe continue de fonctionner.
+Une **clé d'accès** remplace le mot de passe par l'empreinte, le visage ou le code de votre appareil. Aucun code n'est alors demandé. Votre mot de passe continue de fonctionner.
 
 1. Dans **Clés d'accès**, cliquez sur **Ajouter une clé d'accès**.
 2. Confirmez votre mot de passe et donnez un nom à l'appareil, par exemple « téléphone ».
@@ -25,3 +25,16 @@ Sur la page de connexion, cliquez ensuite sur **Se connecter avec une clé d'acc
 ![Clés d'accès](/images/screenshots/fr/dark/passkeys.png#dark-only)
 
 Si vous perdez un appareil, supprimez sa clé d'accès dans cette liste. Vous recevez un e-mail chaque fois qu'une clé est ajoutée à votre compte : si ce n'est pas vous, supprimez-la et changez votre mot de passe.
+
+## Protéger la connexion avec une application de codes
+
+Une application de votre téléphone, comme Google Authenticator ou 1Password, donne un code à saisir après votre mot de passe. Quelqu'un qui connaît votre mot de passe ne peut alors pas se connecter.
+
+1. Dans **Application de codes**, cliquez sur **Activer une application** et confirmez votre mot de passe.
+2. Scannez le QR code avec l'application, puis saisissez le code qu'elle affiche.
+3. Enregistrez les codes de secours affichés ensuite, ailleurs que sur ce téléphone.
+
+![Application de codes](/images/screenshots/fr/light/authenticator.png#light-only)
+![Application de codes](/images/screenshots/fr/dark/authenticator.png#dark-only)
+
+Si vous n'avez plus votre téléphone, cliquez sur **Utiliser un code de secours** au moment de vous connecter. Chaque code ne sert qu'une fois. Si vous n'en avez plus, demandez à la personne qui gère le serveur du site de retirer l'application de votre compte.

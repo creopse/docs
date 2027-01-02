@@ -92,20 +92,50 @@ php artisan creopse:admin-two-factor off
 ```
 :::
 
-Quand un code est nécessaire, la connexion répond `403` avec le code d'erreur `auth/code_required`. Les données de la réponse contiennent `token` et `email` (l'adresse, masquée). Il faut alors appeler :
+Quand un code est nécessaire, la connexion répond `403` avec le code d'erreur `auth/code_required`. Les données de la réponse contiennent `token`, `method` (`email`, ou `app` pour une [application de codes](#application-de-codes)) et, pour un e-mail, `email` (l'adresse, masquée). Il faut alors appeler :
 
 | Méthode | Route | Description |
 | --- | --- | --- |
 | `POST` | `/auth/login/code` | Termine la connexion avec `token` et `code`. `rememberDevice: true` mémorise le navigateur. La réponse est celle de `/auth/login`. |
-| `POST` | `/auth/login/code/resend` | Envoie un nouveau code pour ce `token`. |
+| `POST` | `/auth/login/code/resend` | Envoie un nouveau code pour ce `token`, sauf si `method` vaut `app`. |
 
 Un site ou une application où ces comptes se connectent doit gérer cette étape avant l'activation du réglage.
+
+## Application de codes
+
+Chaque compte peut demander, à la place de l'e-mail, le code d'une application (Google Authenticator, 1Password, etc.). Il l'active depuis les **Informations du compte** de l'interface d'administration.
+
+- Le choix appartient au compte : le code est demandé partout, même quand le réglage du code par e-mail est désactivé. Aucun e-mail de code n'est alors envoyé.
+- L'activation demande le mot de passe, puis un premier code. Elle oublie les navigateurs mémorisés et donne 8 codes de secours, affichés une seule fois. Chacun remplace une fois le code de l'application.
+- Chaque code ne sert qu'une fois, avec une tolérance de 30 secondes. Au-delà de 20 codes erronés en 24 heures, seuls les codes de secours sont acceptés.
+- Un e-mail prévient le compte quand l'application est activée ou retirée, et quand un code de secours sert.
+- L'heure du serveur doit être juste : les codes en dépendent.
+
+Si quelqu'un a perdu son téléphone et ses codes de secours, cette commande, sur le serveur, retire l'application de son compte. Vérifiez d'abord son identité.
+
+```bash
+php artisan creopse:remove-authenticator jane@example.com
+```
+
+::: warning
+Le secret de l'application est chiffré avec `APP_KEY`. Si cette clé change, les codes et les codes de secours ne fonctionnent plus : il faut retirer l'application de chaque compte avec cette commande.
+:::
+
+| Méthode | Route | Description |
+| --- | --- | --- |
+| `GET` | `/auth/authenticator` | Dit si une application est activée (`enabled`) et le nombre de codes de secours restants. |
+| `POST` | `/auth/authenticator/start` | Donne le `secret` et l'adresse `uri` du QR code (`currentPassword` requis). Valable 15 minutes. |
+| `POST` | `/auth/authenticator` | Active l'application avec un premier `code`, et donne les `recoveryCodes`. |
+| `POST` | `/auth/authenticator/recovery-codes` | Remplace les codes de secours (`currentPassword` requis). |
+| `POST` | `/auth/authenticator/remove` | Retire l'application (`currentPassword` requis). |
+
+Toutes demandent d'être connecté. À la connexion, `POST /auth/login/code` accepte le code de l'application comme un code de secours.
 
 ## Clés d'accès
 
 Une clé d'accès (*passkey*) connecte un compte avec l'empreinte, le visage ou le code de son appareil, en plus du mot de passe, qui continue de fonctionner. Chacun ajoute les siennes depuis les **Informations du compte** de l'interface d'administration, puis les utilise depuis la page de connexion.
 
-- L'appareil vérifie la personne à chaque fois : aucun [code par e-mail](#code-recu-par-e-mail) n'est demandé ensuite.
+- L'appareil vérifie la personne à chaque fois : aucun code n'est demandé ensuite, ni par [e-mail](#code-recu-par-e-mail), ni de l'[application](#application-de-codes).
 - Le mot de passe est demandé avant d'en ajouter une, et un e-mail prévient le titulaire du compte. Un compte peut en avoir 20.
 - Le site ne garde que la partie publique de la clé.
 - Un changement de mot de passe ne supprime pas les clés d'accès. En cas de doute, vérifiez aussi leur liste.
@@ -214,10 +244,10 @@ Les valeurs d'`errorCode` propres à l'authentification :
 | `auth/method_disabled` | La connexion Google, Apple ou téléphone n'est pas configurée. |
 | `auth/wrong_password` | Mot de passe actuel incorrect (changement de mot de passe ou d'email). |
 | `auth/invalid_token` | Token du fournisseur invalide, ou lien de vérification d'email invalide. |
-| `auth/code_verification_failed` | Code incorrect, reçu par SMS ou par e-mail. |
+| `auth/code_verification_failed` | Code incorrect, reçu par SMS ou par e-mail, ou donné par une application. |
 | `auth/code_expired` | Code expiré, déjà utilisé ou invalidé après trop d'essais — en demander un nouveau. |
-| `auth/code_required` | Un code reçu par e-mail est nécessaire pour terminer la connexion. |
-| `auth/too_many_codes` | Trop de codes demandés, ou nouveau code demandé trop tôt. |
+| `auth/code_required` | Un code, reçu par e-mail ou donné par une application, est nécessaire pour terminer la connexion. |
+| `auth/too_many_codes` | Trop de codes demandés ou erronés, ou nouveau code demandé trop tôt. |
 | `auth/passkey_refused` | La clé d'accès n'a pas pu être vérifiée. |
 | `auth/passkey_expired` | La demande a expiré ou a déjà servi — recommencer. |
 | `auth/passkey_unknown` | La clé d'accès n'est plus liée à un compte. |
