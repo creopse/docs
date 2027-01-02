@@ -1,0 +1,1 @@
+const s="/docs/images/screenshots/en/light/media-library.png",e="/docs/images/screenshots/en/dark/media-library.png",a="/docs/images/screenshots/en/light/image-alt.png",o="/docs/images/screenshots/en/dark/image-alt.png",n="/docs/images/screenshots/en/light/media-usages.png",t="/docs/images/screenshots/en/dark/media-usages.png";export{s as _,e as a,a as b,o as c,n as d,t as e};
