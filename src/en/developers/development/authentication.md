@@ -101,9 +101,34 @@ When a code is needed, the sign-in answers `403` with the error code `auth/code_
 
 A site or an app where these accounts sign in must handle this step before the setting is turned on.
 
+## Passkeys
+
+A passkey signs an account in with the fingerprint, the face or the code of its device, in addition to the password, which keeps working. Everyone adds their own from **Account Information** in the admin interface, then uses them from the login page.
+
+- The device checks the person each time: no [code by email](#code-received-by-email) is asked for afterwards.
+- The password is asked for before adding one, and an email tells the owner of the account. An account can have 20.
+- The site only keeps the public part of the key.
+- Changing the password does not remove the passkeys. When in doubt, check their list too.
+
+::: warning
+Browsers only accept passkeys over HTTPS, on a domain name (or on `localhost`). A passkey only works for the domain it was created on. To use the same ones on `example.com` and `admin.example.com`, set `CREOPSE_PASSKEYS_DOMAIN=example.com` in `.env` before adding the first ones: changing it later makes the existing passkeys unusable.
+:::
+
+| Method | Route | Description | Access |
+| --- | --- | --- | --- |
+| `POST` | `/auth/passkeys/login/options` | Gives a `token` and the `options` to pass to `navigator.credentials.get()`. | Public |
+| `POST` | `/auth/passkeys/login` | Signs in with `token` and `credential`, the answer of the browser. `guard` and `remember` as for `/auth/login`, and the same response. | Public |
+| `GET` | `/auth/passkeys` | Lists the passkeys of the account. | Authenticated |
+| `POST` | `/auth/passkeys/options` | Gives a `token` and the `options` to pass to `navigator.credentials.create()` (`currentPassword` required). | Authenticated |
+| `POST` | `/auth/passkeys` | Adds a passkey with `token`, `credential` and, optionally, `name`. | Authenticated |
+| `PUT` | `/auth/passkeys/{id}` | Renames a passkey (`name`). | Authenticated |
+| `DELETE` | `/auth/passkeys/{id}` | Deletes a passkey. | Authenticated |
+
+`options` and `credential` are JSON texts, in the format of [WebAuthn](https://www.w3.org/TR/webauthn-3/) where bytes are written in base64url. Each `token` works once, for 5 minutes.
+
 ## Sign-in log
 
-The same tab shows the log of the accounts that manage the site: successful and refused sign-ins, codes, remembered devices, changes of password and email address. It can also be read with `GET /login-logs`, with the `manage-app-settings` permission. Events are kept for a year, then deleted by the [Laravel scheduler](https://laravel.com/docs/scheduling), which must therefore run on the server.
+The same tab shows the log of the accounts that manage the site: successful and refused sign-ins, codes, passkeys added or deleted, remembered devices, changes of password and email address. It can also be read with `GET /login-logs`, with the `manage-app-settings` permission. Events are kept for a year, then deleted by the [Laravel scheduler](https://laravel.com/docs/scheduling), which must therefore run on the server.
 
 ## Logging in through a third-party provider
 
@@ -193,6 +218,10 @@ The authentication-specific `errorCode` values:
 | `auth/code_expired` | Code expired, already used or discarded after too many attempts — request a new one. |
 | `auth/code_required` | A code received by email is needed to finish the sign-in. |
 | `auth/too_many_codes` | Too many codes requested, or a new code requested too early. |
+| `auth/passkey_refused` | The passkey could not be verified. |
+| `auth/passkey_expired` | The request has expired or was already used — start again. |
+| `auth/passkey_unknown` | The passkey is no longer linked to an account. |
+| `auth/too_many_passkeys` | The account already has 20 passkeys. |
 
 ## Configuration
 
@@ -202,4 +231,4 @@ The authentication-specific `errorCode` values:
 | `config/sanctum.php` | Stateful domains (`SANCTUM_STATEFUL_DOMAINS`), guards checked (`web`, `admin`), token expiration. |
 | `config/permission.php` | `spatie/laravel-permission` configuration (tables, cache). |
 | `config/services.php` | Google, Apple, and Twilio credentials. |
-| `config/creopse.php` | `phone_auth_provider` (`CREOPSE_PHONE_AUTH_PROVIDER`). |
+| `config/creopse.php` | `phone_auth_provider` (`CREOPSE_PHONE_AUTH_PROVIDER`), `passkeys.domain` (`CREOPSE_PASSKEYS_DOMAIN`). |

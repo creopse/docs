@@ -101,9 +101,34 @@ Quand un code est nécessaire, la connexion répond `403` avec le code d'erreur 
 
 Un site ou une application où ces comptes se connectent doit gérer cette étape avant l'activation du réglage.
 
+## Clés d'accès
+
+Une clé d'accès (*passkey*) connecte un compte avec l'empreinte, le visage ou le code de son appareil, en plus du mot de passe, qui continue de fonctionner. Chacun ajoute les siennes depuis les **Informations du compte** de l'interface d'administration, puis les utilise depuis la page de connexion.
+
+- L'appareil vérifie la personne à chaque fois : aucun [code par e-mail](#code-recu-par-e-mail) n'est demandé ensuite.
+- Le mot de passe est demandé avant d'en ajouter une, et un e-mail prévient le titulaire du compte. Un compte peut en avoir 20.
+- Le site ne garde que la partie publique de la clé.
+- Un changement de mot de passe ne supprime pas les clés d'accès. En cas de doute, vérifiez aussi leur liste.
+
+::: warning
+Les navigateurs n'acceptent les clés d'accès qu'en HTTPS, sur un nom de domaine (ou sur `localhost`). Une clé ne fonctionne que pour le domaine où elle a été créée. Pour que les mêmes servent sur `example.com` et `admin.example.com`, indiquez `CREOPSE_PASSKEYS_DOMAIN=example.com` dans `.env` avant d'ajouter les premières : changer ce réglage ensuite rend les clés existantes inutilisables.
+:::
+
+| Méthode | Route | Description | Accès |
+| --- | --- | --- | --- |
+| `POST` | `/auth/passkeys/login/options` | Donne un `token` et les `options` à passer à `navigator.credentials.get()`. | Public |
+| `POST` | `/auth/passkeys/login` | Connecte avec `token` et `credential`, la réponse du navigateur. `guard` et `remember` comme pour `/auth/login`, et même réponse. | Public |
+| `GET` | `/auth/passkeys` | Liste les clés d'accès du compte. | Authentifié |
+| `POST` | `/auth/passkeys/options` | Donne un `token` et les `options` à passer à `navigator.credentials.create()` (`currentPassword` requis). | Authentifié |
+| `POST` | `/auth/passkeys` | Ajoute une clé avec `token`, `credential` et, au choix, `name`. | Authentifié |
+| `PUT` | `/auth/passkeys/{id}` | Renomme une clé (`name`). | Authentifié |
+| `DELETE` | `/auth/passkeys/{id}` | Supprime une clé. | Authentifié |
+
+`options` et `credential` sont des textes JSON, au format de [WebAuthn](https://www.w3.org/TR/webauthn-3/) où les octets sont écrits en base64url. Chaque `token` sert une fois, pendant 5 minutes.
+
 ## Journal des connexions
 
-Le même onglet affiche le journal des comptes qui gèrent le site : connexions réussies et refusées, codes, appareils mémorisés, changements de mot de passe et d'adresse e-mail. Il est aussi lisible par `GET /login-logs`, avec la permission `manage-app-settings`. Les événements sont conservés un an, puis supprimés par le [planificateur de Laravel](https://laravel.com/docs/scheduling), qui doit donc être actif sur le serveur.
+Le même onglet affiche le journal des comptes qui gèrent le site : connexions réussies et refusées, codes, clés d'accès ajoutées ou supprimées, appareils mémorisés, changements de mot de passe et d'adresse e-mail. Il est aussi lisible par `GET /login-logs`, avec la permission `manage-app-settings`. Les événements sont conservés un an, puis supprimés par le [planificateur de Laravel](https://laravel.com/docs/scheduling), qui doit donc être actif sur le serveur.
 
 ## Connexion via un fournisseur tiers
 
@@ -193,6 +218,10 @@ Les valeurs d'`errorCode` propres à l'authentification :
 | `auth/code_expired` | Code expiré, déjà utilisé ou invalidé après trop d'essais — en demander un nouveau. |
 | `auth/code_required` | Un code reçu par e-mail est nécessaire pour terminer la connexion. |
 | `auth/too_many_codes` | Trop de codes demandés, ou nouveau code demandé trop tôt. |
+| `auth/passkey_refused` | La clé d'accès n'a pas pu être vérifiée. |
+| `auth/passkey_expired` | La demande a expiré ou a déjà servi — recommencer. |
+| `auth/passkey_unknown` | La clé d'accès n'est plus liée à un compte. |
+| `auth/too_many_passkeys` | Le compte a déjà 20 clés d'accès. |
 
 ## Configuration
 
@@ -202,4 +231,4 @@ Les valeurs d'`errorCode` propres à l'authentification :
 | `config/sanctum.php` | Domaines stateful (`SANCTUM_STATEFUL_DOMAINS`), guards vérifiés (`web`, `admin`), expiration des tokens. |
 | `config/permission.php` | Configuration de `spatie/laravel-permission` (tables, cache). |
 | `config/services.php` | Identifiants Google, Apple et Twilio. |
-| `config/creopse.php` | `phone_auth_provider` (`CREOPSE_PHONE_AUTH_PROVIDER`). |
+| `config/creopse.php` | `phone_auth_provider` (`CREOPSE_PHONE_AUTH_PROVIDER`), `passkeys.domain` (`CREOPSE_PASSKEYS_DOMAIN`). |
